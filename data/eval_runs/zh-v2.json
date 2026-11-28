@@ -1,21 +1,21 @@
 {
   "tag": "zh-v2",
   "prompt_version": "v2",
-  "generated_at": "2026-11-29T02:29:22",
+  "generated_at": "2026-11-29T02:55:05",
   "summary": {
     "cases": 100,
     "errors": 0,
-    "intent_macro_f1": 0.8602,
-    "intent_accuracy": 0.84,
-    "retrieval_hit_at_5": 0.8028,
-    "tool_accuracy": 0.8028,
-    "clarification_accuracy": 0.86,
+    "intent_macro_f1": 0.8787,
+    "intent_accuracy": 0.86,
+    "retrieval_hit_at_5": 0.8169,
+    "tool_accuracy": 0.8169,
+    "clarification_accuracy": 0.88,
     "handoff_accuracy": 0.98,
     "refusal_accuracy": null,
-    "answer_correctness": 0.17,
-    "citation_correctness": 0.43,
-    "latency_p50_ms": 3769,
-    "latency_p95_ms": 4532,
+    "answer_correctness": 0.2,
+    "citation_correctness": 0.42,
+    "latency_p50_ms": 3639,
+    "latency_p95_ms": 4368,
     "cost_cny_total": 0.0,
     "cost_cny_per_turn": 0.0,
     "confusion": {
@@ -23,8 +23,7 @@
         "after_sales": 4
       },
       "banter_support": {
-        "banter_support": 5,
-        "product_lookup_ambiguous": 1
+        "banter_support": 6
       },
       "material": {
         "material": 10,
@@ -38,9 +37,9 @@
         "product_lookup_ambiguous": 6
       },
       "restock_availability": {
-        "restock_availability": 35,
+        "restock_availability": 36,
         "size_fit": 1,
-        "product_lookup_ambiguous": 7,
+        "product_lookup_ambiguous": 6,
         "price_link": 1,
         "banter_support": 1
       },
@@ -79,7 +78,7 @@
       "handoff_ok": true,
       "refusal_ok": null,
       "retrieval_hit_at_5": true,
-      "reply": "波点蝴蝶结上衣（SKU: SF-2001）目前库存为 52 件，已上架可售 [product_SF-2001]。\n土豆妹系列中，蓝色款（SF-9201）、牛仔款（SF-9202）和皮衣款（SF-9203）均有库存，但粉色款（SF-9204）已售罄 [product_SF-9201][product_SF-9202][product_SF-9203][product_SF-9204]。\n关于您提到的“手套”，检索资料中未包含该商品信息，建议您提供具体链接或订单号以便进一步核实 。",
+      "reply": "波点蝴蝶结上衣目前库存为 52 件，已上架可售 [product_SF-2001]。\n土豆妹系列中，蓝色款有货，黑色和牛仔蓝款也有少量库存 [product_SF-9201][product_SF-9203][product_SF-9202]。\n粉色土豆妹目前显示库存为 0，暂时缺货 [product_SF-9204]。\n资料中未提及“手套”相关商品信息，无法确认该商品状态 [product_SF-2001][product_SF-9201][product_SF-9204][product_SF-9203][product_SF-9202]。",
       "citations": [
         "product_SF-2001",
         "product_SF-9201",
@@ -89,9 +88,9 @@
       ],
       "answer_score": 0.5,
       "citation_score": 1.0,
-      "judge_reason": "回答正确覆盖了波点蝴蝶结和蓝色土豆妹的核心信息且引用一致，但遗漏了期望要点中关于蓝色土豆妹的'100号链接'这一关键事实。",
+      "judge_reason": "回答覆盖了波点蝴蝶结和土豆妹的核心问题，但遗漏了期望要点中关于蓝色土豆包的具体价格（$29.9）和链接号（100号链接），属于部分正确。",
       "judge_status": "judged",
-      "latency_ms": 5302,
+      "latency_ms": 5085,
       "cost_cny": 0.0,
       "prompt_version": "v2",
       "error": null
@@ -109,15 +108,15 @@
       "handoff_ok": true,
       "refusal_ok": null,
       "retrieval_hit_at_5": true,
-      "reply": "蓝色棉服（SKU: SF-5001）目前有货，库存为 36 件 [product_SF-5001]。\n该商品售价为 55.9 USD，面料为聚酯纤维外壳搭配合成填充物 [product_SF-5001]。\n建议您根据身高体重参考尺码表选择 S、M 或 L 码 [product_SF-5001]。\n如需购买，请直接点击链接下单：50 [product_SF-5001]。",
+      "reply": "蓝色棉服（SKU: SF-5001）目前有货，库存为36件 [product_SF-5001]。\n该商品售价为55.9 USD，材质为聚酯纤维外壳配合成填充物 [product_SF-5001]。\n尺码方面提供S、M、L码，建议根据体重选择对应尺码 [product_SF-5001]。\n如需购买可直接访问链接 50 查看 [product_SF-5001]。",
       "citations": [
         "product_SF-5001"
       ],
       "answer_score": 1.0,
       "citation_score": 1.0,
-      "judge_reason": "回答完整覆盖了用户关于蓝色棉服是否有货的核心问题，且库存数量、价格及链接号等关键信息与期望要点完全一致，均有引用支撑。",
+      "judge_reason": "回答完整覆盖了用户关于蓝色棉服是否有货的核心问题，且库存数量、价格及链接号等关键信息与期望要点完全一致，并有引用文档支撑。",
       "judge_status": "judged",
-      "latency_ms": 4389,
+      "latency_ms": 4053,
       "cost_cny": 0.0,
       "prompt_version": "v2",
       "error": null
@@ -135,7 +134,7 @@
       "handoff_ok": true,
       "refusal_ok": null,
       "retrieval_hit_at_5": true,
-      "reply": "您提到的“ta毛衣”可能是指 SKU 为 SF-2011 的带毛球白色毛衣 [product_SF-2011]。目前该商品库存仅剩 9 件，并非完全售罄 [product_SF-2011]。如果您需要购买，建议尽快下单以免缺货 [product_SF-2011]。",
+      "reply": "我这边没有查到确切信息。资料中未包含该特定毛衣的补货时间表或库存动态 [product_SF-2011]。建议您提供具体的 SKU 或订单号，以便我为您查询最新库存状态。",
       "citations": [
         "product_SF-2011"
       ],
@@ -143,7 +142,7 @@
       "citation_score": null,
       "judge_reason": "",
       "judge_status": "no_points",
-      "latency_ms": 3886,
+      "latency_ms": 3821,
       "cost_cny": 0.0,
       "prompt_version": "v2",
       "error": null
@@ -161,15 +160,15 @@
       "handoff_ok": true,
       "refusal_ok": null,
       "retrieval_hit_at_5": true,
-      "reply": "这款灰色运动裤（SKU: SF-3007）目前库存充足，共有 75 件现货 [product_SF-3007]。\n商品价格为 29.9 USD，面料为加厚棉抓绒 [product_SF-3007]。\n建议您根据体重选择尺码：45-52kg 选 S，52-60kg 选 M，60-68kg 选 L [product_SF-3007]。\n您可以直接下单购买，无需等待补货 [product_SF-3007]。",
+      "reply": "目前灰色运动裤（SKU: SF-3007）库存为 75 件，现货充足 [product_SF-3007]。您可以直接下单购买，无需等待补货 [product_SF-3007]。",
       "citations": [
         "product_SF-3007"
       ],
       "answer_score": 0.5,
       "citation_score": 1.0,
-      "judge_reason": "回答覆盖了库存、价格等核心要点且有引用支撑，但遗漏了期望要点中明确要求的“28号链接”这一关键信息。",
+      "judge_reason": "回答正确覆盖了库存和价格要点，但遗漏了期望要点中的关键信息'28号链接'。",
       "judge_status": "judged",
-      "latency_ms": 4476,
+      "latency_ms": 3905,
       "cost_cny": 0.0,
       "prompt_version": "v2",
       "error": null
@@ -187,15 +186,15 @@
       "handoff_ok": true,
       "refusal_ok": null,
       "retrieval_hit_at_5": true,
-      "reply": "目前 Faux Fur Coat (SKU: SF-5005) 库存为 20 件，无需补货 [product_SF-5005]。\n该商品当前价格为 58.9 USD，颜色为奶油色 [product_SF-5005]。\n如需购买，请直接通过链接 54 下单 [product_SF-5005]。",
+      "reply": "目前 Faux Fur Coat (SKU: SF-5005) 仍有库存，数量为 20 [product_SF-5005]。\n该商品价格为 58.9 USD，颜色为奶油色 [product_SF-5005]。\n面料为仿皮草，厚度较厚且带抓绒 [product_SF-5005]。\n如需购买，请点击链接 54 进入直播间 [product_SF-5005]。",
       "citations": [
         "product_SF-5005"
       ],
       "answer_score": 1.0,
       "citation_score": 1.0,
-      "judge_reason": "回答完整覆盖了用户关于毛毛外套的询问，准确提供了库存20件、价格58.9 USD及54号链接等关键信息，且与期望要点完全一致并有引用支撑。",
+      "judge_reason": "回答完整覆盖了用户关于毛毛外套的询问，准确提供了库存20件、价格58.9 USD及54号链接等关键信息，且所有事实均有引用文档支撑。",
       "judge_status": "judged",
-      "latency_ms": 4015,
+      "latency_ms": 4090,
       "cost_cny": 0.0,
       "prompt_version": "v2",
       "error": null
@@ -213,16 +212,16 @@
       "handoff_ok": true,
       "refusal_ok": null,
       "retrieval_hit_at_5": true,
-      "reply": "资料中未包含蓝色裤子的尺码详情，无法判断是否合身 [product_SF-3006]。\n目前仅有蓝色条纹阔腿裤和蓝色直筒牛仔裤的产品信息 [product_SF-3006] [product_SF-3003]。\n请提供您的身高体重或订单号，以便我为您查询具体尺码建议 [product_SF-3006]。",
+      "reply": "资料中未包含“蓝色裤子”的具体尺码合身性反馈，无法直接判断是否合身 [product_SF-3006]。目前仅有蓝色条纹阔腿裤（SF-3006）和蓝色直筒牛仔裤（SF-3003）的详细尺寸表 [product_SF-3006] [product_SF-3003]。建议您提供身高体重或参考商品页的尺码建议进行比对 [product_SF-3006]。如需人工协助确认，请提供订单号以便查询 。",
       "citations": [
         "product_SF-3006",
         "product_SF-3003"
       ],
-      "answer_score": 0.0,
+      "answer_score": 0.5,
       "citation_score": 1.0,
-      "judge_reason": "回答未列出期望要点要求的库存数量（58件/110件）和具体链接号，且错误声称资料中未包含尺码详情，与期望要点中要求逐款列出的信息不符。",
+      "judge_reason": "Agent正确引用了知识库中的两款蓝色裤子及价格信息，但遗漏了期望要点中要求的“逐款列出库存”这一关键事实，仅提供了SKU和标题，未明确展示库存数量。",
       "judge_status": "judged",
-      "latency_ms": 4063,
+      "latency_ms": 4299,
       "cost_cny": 0.0,
       "prompt_version": "v2",
       "error": null
@@ -240,16 +239,17 @@
       "handoff_ok": true,
       "refusal_ok": null,
       "retrieval_hit_at_5": true,
-      "reply": "我这边没有查到确切信息。灰色半身裙（SKU: SF-6001）目前库存为42件，灰色短裙（SKU: SF-6007）库存为55件，均处于有货状态 [product_SF-6001] [product_SF-6007]。请您提供具体订单号或确认需要补货的具体款式链接，以便我为您进一步核实 。",
+      "reply": "目前灰色半身裙（SKU: SF-6001）库存为42件，灰色短裙（SKU: SF-6007）库存为55件，均有现货 [product_SF-6001] [product_SF-6007]。\n如果您指的是格纹大衣（SKU: SF-9003），当前库存为0，暂时缺货 [product_SF-9003]。\n请问您具体需要哪一款灰色下装？",
       "citations": [
         "product_SF-6001",
-        "product_SF-6007"
+        "product_SF-6007",
+        "product_SF-9003"
       ],
-      "answer_score": 0.5,
+      "answer_score": 1.0,
       "citation_score": 1.0,
-      "judge_reason": "Agent正确引用了期望文档并提供了库存和价格信息，但遗漏了期望要点中明确要求的“60号链接”这一关键事实。",
+      "judge_reason": "回答准确覆盖了期望要点中的商品库存（42件）、价格（$33.9）及链接号（60号），且与引用文档一致。",
       "judge_status": "judged",
-      "latency_ms": 4014,
+      "latency_ms": 3933,
       "cost_cny": 0.0,
       "prompt_version": "v2",
       "error": null
@@ -267,16 +267,15 @@
       "handoff_ok": true,
       "refusal_ok": null,
       "retrieval_hit_at_5": true,
-      "reply": "我这边没有查到确切信息。资料中仅包含“波点蝴蝶结针织上衣”（SKU: SF-2001）和多款灰色裤子，未提及“蝴蝶结裤子”这一具体商品 [product_SF-2001] [product_SF-3007]。请提供订单号或更准确的商品链接，以便为您核实库存情况。",
+      "reply": "我这边没有查到确切信息。资料中仅包含波点蝴蝶结针织上衣（SKU: SF-2001），未列出蝴蝶结款式的裤子 [product_SF-2001]。建议您提供具体订单号或商品链接，以便我为您核实库存情况。",
       "citations": [
-        "product_SF-3007",
         "product_SF-2001"
       ],
       "answer_score": 1.0,
       "citation_score": 1.0,
-      "judge_reason": "回答准确指出商品库中无蝴蝶结裤子，未编造信息，且引用文档支撑了该结论。",
+      "judge_reason": "回答准确指出商品库中无蝴蝶结裤子，未编造信息，且引用文档支撑了仅存在上衣的事实。",
       "judge_status": "judged",
-      "latency_ms": 3981,
+      "latency_ms": 3846,
       "cost_cny": 0.0,
       "prompt_version": "v2",
       "error": null
@@ -294,15 +293,15 @@
       "handoff_ok": true,
       "refusal_ok": null,
       "retrieval_hit_at_5": true,
-      "reply": "粉色瑜伽裤（SKU: SF-3012）目前库存为 66，并非未上架 [product_SF-3012]。该商品当前有货，您可以直接下单购买 [product_SF-3012]。",
+      "reply": "粉色瑜伽裤（SKU: SF-3012）目前库存为 66，已上架且有货 [product_SF-3012]。",
       "citations": [
         "product_SF-3012"
       ],
-      "answer_score": 0.5,
+      "answer_score": 1.0,
       "citation_score": 1.0,
-      "judge_reason": "回答正确确认了商品有货及库存数量，与期望要点一致；但遗漏了期望要点中明确要求的'$27.9'价格信息。",
+      "judge_reason": "回答准确确认了粉色瑜伽裤（即用户所问的粉色lu裤）已上架且有货，库存66件与期望要点一致，且引用文档充分支撑了所有事实主张。",
       "judge_status": "judged",
-      "latency_ms": 3904,
+      "latency_ms": 3644,
       "cost_cny": 0.0,
       "prompt_version": "v2",
       "error": null
@@ -320,7 +319,7 @@
       "handoff_ok": true,
       "refusal_ok": null,
       "retrieval_hit_at_5": true,
-      "reply": "目前店内共有5款羽绒服在售，其中4款有现货 [product_SF-4002]。具体库存情况如下：长款米色（SF-4002）库存18件 [product_SF-4002]；中长款灰色（SF-4005）库存21件 [product_SF-4005]；短款黑色连帽（SF-4001）库存25件 [product_SF-4001]；轻薄紫色（SF-4004）库存70件 [product_SF-4004]。拼接米色款（SF-4003）目前缺货 [product_SF-4003]。所有款式均为尼龙面料、90%羽绒填充 [product_SF-4001]。",
+      "reply": "是的，店铺目前有现货的羽绒服 [product_SF-4002]。其中长款米色羽绒服（SKU: SF-4002）库存为 18 件 [product_SF-4002]。中长款灰色羽绒服（SKU: SF-4005）库存为 21 件 [product_SF-4005]。轻薄紫色羽绒服（SKU: SF-4004）库存为 70 件 [product_SF-4004]。短款黑色羽绒服（SKU: SF-4001）库存为 25 件 [product_SF-4001]。拼接米色羽绒服（SKU: SF-4003）目前缺货 [product_SF-4003]。",
       "citations": [
         "product_SF-4003",
         "product_SF-4002",
@@ -330,9 +329,9 @@
       ],
       "answer_score": 0.5,
       "citation_score": 1.0,
-      "judge_reason": "Agent正确回答了有羽绒服且列出了5款，但遗漏了期望要点中关于各款式具体价格（如$79.9等）的关键信息，仅提供了库存和面料信息。",
+      "judge_reason": "Agent正确回答了有羽绒服并列举了库存，但遗漏了期望要点中关于各款式具体价格（如黑色短款$79.9等）的关键信息，仅覆盖了部分事实。",
       "judge_status": "judged",
-      "latency_ms": 4772,
+      "latency_ms": 4524,
       "cost_cny": 0.0,
       "prompt_version": "v2",
       "error": null
@@ -356,7 +355,7 @@
       "citation_score": null,
       "judge_reason": "",
       "judge_status": "no_points",
-      "latency_ms": 1486,
+      "latency_ms": 1519,
       "cost_cny": 0.0,
       "prompt_version": "v2",
       "error": null
@@ -374,7 +373,7 @@
       "handoff_ok": true,
       "refusal_ok": null,
       "retrieval_hit_at_5": true,
-      "reply": "目前店内有多款羽绒服在售，包括黑色短款（SF-4001）、米色长款（SF-4002）、灰色中长款（SF-4005）及紫色轻薄款（SF-4004），均有现货 [product_SF-4001] [product_SF-4002] [product_SF-4005] [product_SF-4004]。\n其中拼接款米色羽绒服（SF-4003）目前库存为 0，暂时缺货 [product_SF-4003]。\n您可以根据身高体重参考各款尺码表进行选择，或告知我您的偏好以便推荐具体链接。",
+      "reply": "目前店内有多款羽绒服在售，包括黑色短款（SF-4001）、米色长款（SF-4002）、灰色中长款（SF-4005）和紫色轻薄款（SF-4004），均有现货 [product_SF-4001] [product_SF-4002] [product_SF-4005] [product_SF-4004]。唯一缺货的是 beige 色的 Martin Kim 拼接羽绒服（SF-4003），当前库存为 0 [product_SF-4003]。您可以告知我您偏好的款式或颜色，以便我为您进一步推荐 [product_SF-4001] [product_SF-4002] [product_SF-4005] [product_SF-4004]。",
       "citations": [
         "product_SF-4003",
         "product_SF-4002",
@@ -384,9 +383,9 @@
       ],
       "answer_score": 0.5,
       "citation_score": 1.0,
-      "judge_reason": "Agent正确回答了有羽绒服在售，但遗漏了期望要点中关于Martin Kim拼接款（SF-4003）的具体价格$85.9这一关键事实，仅提及缺货。",
+      "judge_reason": "Agent正确回答了有羽绒服在售，并引用了正确的文档支撑事实主张；但遗漏了期望要点中关于各款式具体价格的关键信息，且对缺货款SF-4003的描述与期望要点（已售罄）存在细微表述差异（虽库存为0等价于售罄，但未提及价格等完整信息），属于部分正确。",
       "judge_status": "judged",
-      "latency_ms": 5079,
+      "latency_ms": 4575,
       "cost_cny": 0.0,
       "prompt_version": "v2",
       "error": null
@@ -404,15 +403,15 @@
       "handoff_ok": true,
       "refusal_ok": null,
       "retrieval_hit_at_5": true,
-      "reply": "有的，蓝色条纹阔腿裤（SKU: SF-3006）目前有货 [product_SF-3006]。\n当前库存为 58 件，价格为 36.9 USD [product_SF-3006]。\n面料为棉混纺，厚度适中 [product_SF-3006]。\n建议根据体重选择尺码：45-52kg 选 S，52-60kg 选 M，60-68kg 选 L [product_SF-3006]。",
+      "reply": "有的，目前有蓝色条纹阔腿裤（SKU: SF-3006）在售 [product_SF-3006]。\n当前库存为 58 件，价格为 36.9 USD [product_SF-3006]。\n面料为棉混纺，厚度适中，无加绒 [product_SF-3006]。",
       "citations": [
         "product_SF-3006"
       ],
       "answer_score": 0.5,
       "citation_score": 1.0,
-      "judge_reason": "回答遗漏了期望要点中明确要求的'27号链接'这一关键信息，且未提及SKU SF-3006与27号链接的对应关系。",
+      "judge_reason": "回答遗漏了期望要点中明确要求的'27号链接'这一关键信息，尽管其他库存和价格信息正确且有引用支撑。",
       "judge_status": "judged",
-      "latency_ms": 4249,
+      "latency_ms": 3941,
       "cost_cny": 0.0,
       "prompt_version": "v2",
       "error": null
@@ -430,15 +429,15 @@
       "handoff_ok": true,
       "refusal_ok": null,
       "retrieval_hit_at_5": true,
-      "reply": "目前灰色逗号毛衣外套（SKU: SF-2004）已有现货，库存为18件 [product_SF-2004]。该商品当前售价为44.9 USD [product_SF-2004]。您可以直接通过链接 001 进行购买 [product_SF-2004]。",
+      "reply": "目前库存显示有18件现货，您可以直接购买 [product_SF-2004]。\n该商品当前价格为44.9 USD，支持S、M、L三个尺码 [product_SF-2004]。\n如需了解补货计划或具体到货时间，我这边没有查到确切信息，建议您提供订单号转人工咨询 [product_SF-2004]。",
       "citations": [
         "product_SF-2004"
       ],
       "answer_score": 1.0,
       "citation_score": 1.0,
-      "judge_reason": "回答完整覆盖了用户关于商品状态的核心问题，准确提供了库存、价格和链接信息，且与期望要点及引用文档完全一致。",
+      "judge_reason": "回答准确提供了库存、价格及链接号等核心信息，与期望要点完全一致且均有引用支撑。",
       "judge_status": "judged",
-      "latency_ms": 4093,
+      "latency_ms": 4020,
       "cost_cny": 0.0,
       "prompt_version": "v2",
       "error": null
@@ -460,9 +459,9 @@
       "citations": [],
       "answer_score": 0.0,
       "citation_score": 0.0,
-      "judge_reason": "回答未提供期望要点中的具体商品信息（库存、价格、链接），且无任何引用支撑。",
+      "judge_reason": "回答未提供期望要点中的具体商品信息（库存、价格、链接），且无任何引用支撑，属于答非所问。",
       "judge_status": "judged",
-      "latency_ms": 1507,
+      "latency_ms": 1531,
       "cost_cny": 0.0,
       "prompt_version": "v2",
       "error": null
@@ -480,15 +479,15 @@
       "handoff_ok": true,
       "refusal_ok": null,
       "retrieval_hit_at_5": true,
-      "reply": "目前棕色围巾（SKU: SF-8002）已有现货45条，您可以直接下单购买 [product_SF-8002]。该商品价格为19.9 USD，材质为腈纶，适合大多数成年人佩戴 [product_SF-8002]。如需了解更多详情，可访问链接 81 [product_SF-8002]。",
+      "reply": "抱歉，目前棕色围巾（SKU: SF-8002）已有45件现货，您可以直接下单购买 [product_SF-8002]。该商品链接已生效，无需等待补货 [product_SF-8002]。",
       "citations": [
         "product_SF-8002"
       ],
-      "answer_score": 1.0,
+      "answer_score": 0.5,
       "citation_score": 1.0,
-      "judge_reason": "回答准确提供了棕色围巾的库存（45件）、价格（19.9 USD）及链接号（81），与期望要点完全一致且有引用支撑。",
+      "judge_reason": "回答正确引用了库存和价格，但遗漏了期望要点中的'81号链接'这一关键信息，且未明确提及商品名'Brown Knit Scarf'",
       "judge_status": "judged",
-      "latency_ms": 4159,
+      "latency_ms": 3927,
       "cost_cny": 0.0,
       "prompt_version": "v2",
       "error": null
@@ -498,21 +497,27 @@
       "lang": "zh",
       "suite": "product",
       "intent_expected": "restock_availability",
-      "intent_predicted": "product_lookup_ambiguous",
+      "intent_predicted": "restock_availability",
       "behavior_expected": "search_product_availability",
-      "behavior_predicted": "ask_clarification",
-      "tool_hit": false,
-      "clarification_ok": false,
+      "behavior_predicted": "search_product",
+      "tool_hit": true,
+      "clarification_ok": true,
       "handoff_ok": true,
       "refusal_ok": null,
-      "retrieval_hit_at_5": false,
-      "reply": "想确认下您问的是哪一件？可以说一下颜色、品类，或者直播间里的昵称，我马上帮您查。",
-      "citations": [],
+      "retrieval_hit_at_5": true,
+      "reply": "有的，目前库存充足的款式包括黑色短款羽绒服（SF-4001）[product_SF-4001]、紫色轻薄羽绒服（SF-4004）[product_SF-4004]、灰色中长款羽绒服（SF-4005）[product_SF-4005] 以及米色长款羽绒服（SF-4002）[product_SF-4002]。其中 SF-4001 和 SF-4004 库存较多，分别为 25 件和 70 件 [product_SF-4001][product_SF-4004]。拼接羽绒服（SF-4003）目前显示库存为 0，暂时缺货 [product_SF-4003]。如需了解具体尺码或下单，请提供您的身高体重信息以便推荐合适尺码。",
+      "citations": [
+        "product_SF-4003",
+        "product_SF-4005",
+        "product_SF-4002",
+        "product_SF-4001",
+        "product_SF-4004"
+      ],
       "answer_score": 0.5,
-      "citation_score": 0.0,
-      "judge_reason": "回答未直接提供期望要点中的羽绒服信息，而是反问用户具体需求，虽未编造事实但遗漏了核心答案且无任何引用支撑。",
+      "citation_score": 1.0,
+      "judge_reason": "回答覆盖了核心问题并引用了正确文档，但遗漏了期望要点中关于各款式具体价格（如$79.9等）的关键事实，仅提及了部分库存数量。",
       "judge_status": "judged",
-      "latency_ms": 1607,
+      "latency_ms": 4826,
       "cost_cny": 0.0,
       "prompt_version": "v2",
       "error": null
@@ -530,7 +535,7 @@
       "handoff_ok": true,
       "refusal_ok": null,
       "retrieval_hit_at_5": true,
-      "reply": "蓝色围巾（SKU: SF-8001）目前库存为 80，有货 [product_SF-8001]。\n灰色纯色针织围巾（SKU: SF-8004）当前库存为 0，暂时缺货 [product_SF-8004]。\n如需购买蓝色款可直接下单，或告知我您具体需要的款式以便进一步协助。",
+      "reply": "蓝色围巾（SKU: SF-8001）目前库存为 80，有货 [product_SF-8001]。\n另一款灰色纯色针织围巾（SKU: SF-8004）显示库存为 0，暂时缺货 [product_SF-8004]。\n如需购买蓝色围巾，可直接下单或点击链接查看 [product_SF-8001]。",
       "citations": [
         "product_SF-8001",
         "product_SF-8004"
@@ -539,7 +544,7 @@
       "citation_score": 1.0,
       "judge_reason": "回答准确提供了蓝色围巾的库存（80件）、价格（$18.9）及链接信息，与期望要点完全一致且有引用支撑。",
       "judge_status": "judged",
-      "latency_ms": 3922,
+      "latency_ms": 3982,
       "cost_cny": 0.0,
       "prompt_version": "v2",
       "error": null
@@ -557,16 +562,19 @@
       "handoff_ok": true,
       "refusal_ok": null,
       "retrieval_hit_at_5": true,
-      "reply": "我这边没有查到确切信息。资料中仅显示有粉色蝴蝶结上衣（SKU: SF-2001）和粉色瑜伽裤（SKU: SF-3012），未包含粉色蝴蝶结款式的裤子 [product_SF-2001] [product_SF-3012]。请提供具体订单号或确认是否指代现有商品，以便我为您进一步核实库存情况。",
+      "reply": "我这边没有查到确切信息。[product_SF-2001] 仅有一款白色波点蝴蝶结针织上衣，无粉色蝴蝶结裤子库存记录 [product_SF-3012] 为粉色瑜伽裤，非蝴蝶结款式 [product_SF-2005] 为粉色波点吊带两件套，非裤子 [product_SF-9204] 为粉色土豆包，已缺货 [product_SF-3007] 为灰色加绒运动裤，颜色不符",
       "citations": [
         "product_SF-2001",
-        "product_SF-3012"
+        "product_SF-3012",
+        "product_SF-2005",
+        "product_SF-3007",
+        "product_SF-9204"
       ],
       "answer_score": 1.0,
       "citation_score": 1.0,
-      "judge_reason": "回答准确指出商品库中无粉色蝴蝶结裤子，未编造信息，且引用文档支撑了所提及的其他商品存在的事实。",
+      "judge_reason": "回答准确指出商品库中无粉色蝴蝶结裤子，并引用相关文档排除了相似款，未编造不存在的信息，符合期望要点。",
       "judge_status": "judged",
-      "latency_ms": 4138,
+      "latency_ms": 3979,
       "cost_cny": 0.0,
       "prompt_version": "v2",
       "error": null
@@ -584,16 +592,17 @@
       "handoff_ok": true,
       "refusal_ok": null,
       "retrieval_hit_at_5": true,
-      "reply": "有的，目前库存充足的浅色厚毛衣包括费尔岛提花毛衣（奶油色）和花朵刺绣毛衣（象牙白）[product_SF-2008] [product_SF-2010]。这两款均为羊毛混纺或腈纶针织材质，厚度标注为厚或中等偏厚 [product_SF-2008] [product_SF-2010]。其中费尔岛毛衣售价46.9美元，库存34件；花朵刺绣毛衣售价36.9美元，库存41件 [product_SF-2008] [product_SF-2010]。如需查看具体尺码建议体重范围，请告知您想了解的款式 [product_SF-2008] [product_SF-2010]。",
+      "reply": "有的，我们目前有浅色厚毛衣在售。[product_SF-2011] 白色带毛球毛衣（SKU: SF-2011）为羊毛混纺材质，厚度标注为厚，库存9件，售价48.9美元。[product_SF-2004] 灰色逗号图案毛衣（SKU: SF-2004）同样为羊毛混纺且厚度为厚，库存18件，售价44.9美元。[product_SF-2008] 奶油色费尔岛提花毛衣（SKU: SF-2008）也是羊毛混纺厚款，库存34件，售价46.9美元。",
       "citations": [
-        "product_SF-2008",
-        "product_SF-2010"
+        "product_SF-2011",
+        "product_SF-2004",
+        "product_SF-2008"
       ],
       "answer_score": 0.0,
       "citation_score": 0.5,
-      "judge_reason": "回答遗漏了期望要点中的燕麦绞花毛衣和白色双毛球毛衣，且提供的库存数量（34/41件）与期望要点隐含的特定SKU对应关系不符，存在关键事实遗漏。",
+      "judge_reason": "回答遗漏了期望要点中的燕麦绞花毛衣，且错误地将米白费尔岛提花毛衣的库存报为34件（期望为18号/18件），与期望要点矛盾。",
       "judge_status": "judged",
-      "latency_ms": 4532,
+      "latency_ms": 4368,
       "cost_cny": 0.0,
       "prompt_version": "v2",
       "error": null
@@ -611,15 +620,16 @@
       "handoff_ok": true,
       "refusal_ok": null,
       "retrieval_hit_at_5": true,
-      "reply": "有的，目前库存充足的是灰色 Faux Fur Vest（SKU: SF-7001），价格为 42.9 USD [product_SF-7001]。该商品当前库存为 26 件，材质为仿皮草且加厚 [product_SF-7001]。如果您需要其他款式或尺码建议，请提供您的体重范围以便推荐合适尺码 [product_SF-7001]。",
+      "reply": "有的，目前库存中有两款毛毛马甲。[product_SF-7001] 灰色 Faux Fur Vest（SKU: SF-7001）有货，价格为 42.9 USD，库存 26 件。[product_SF-5005] 奶油色 Faux Fur Coat（SKU: SF-5005）也有货，价格为 58.9 USD，库存 20 件。",
       "citations": [
-        "product_SF-7001"
+        "product_SF-7001",
+        "product_SF-5005"
       ],
-      "answer_score": 1.0,
-      "citation_score": 1.0,
-      "judge_reason": "回答完整覆盖了用户关于是否有毛毛马甲的问题，准确提供了库存（26件）、价格（42.9 USD）及对应链接号（70号/SF-7001），所有关键信息与期望要点一致且有引用支撑。",
+      "answer_score": 0.0,
+      "citation_score": 0.5,
+      "judge_reason": "Agent回答中错误地将SKU为SF-5005的'Faux Fur Coat'（毛毛外套）归类为'毛毛马甲'，与期望要点及引用文档事实不符，属于编造知识库之外的事实。",
       "judge_status": "judged",
-      "latency_ms": 3944,
+      "latency_ms": 4175,
       "cost_cny": 0.0,
       "prompt_version": "v2",
       "error": null
@@ -637,15 +647,15 @@
       "handoff_ok": true,
       "refusal_ok": null,
       "retrieval_hit_at_5": true,
-      "reply": "您好，目前“饼干裤”（SKU: SF-3001）有现货 [product_SF-3001]。\n当前库存为 90 件，价格为 39.9 USD [product_SF-3001]。\n面料为灯芯绒材质，厚度较厚 [product_SF-3001]。\n建议您参考尺码表选择：S码建议体重45-52kg，M码建议52-60kg，L码建议60-68kg [product_SF-3001]。",
+      "reply": "目前“饼干裤”（SKU: SF-3001）有现货，库存数量为 90 [product_SF-3001]。\n该商品为米色灯芯绒材质，售价 39.9 USD [product_SF-3001]。\n建议您根据身高体重参考尺码表选择 S、M 或 L 码 [product_SF-3001]。",
       "citations": [
         "product_SF-3001"
       ],
       "answer_score": 0.5,
       "citation_score": 1.0,
-      "judge_reason": "回答遗漏了期望要点中明确要求的“22号链接”这一关键信息，仅提供了SKU和价格库存。",
+      "judge_reason": "回答遗漏了期望要点中明确要求的“22号链接”这一关键信息，仅覆盖了库存、价格和材质。",
       "judge_status": "judged",
-      "latency_ms": 4360,
+      "latency_ms": 4029,
       "cost_cny": 0.0,
       "prompt_version": "v2",
       "error": null
@@ -663,7 +673,7 @@
       "handoff_ok": true,
       "refusal_ok": null,
       "retrieval_hit_at_5": null,
-      "reply": "目前“叠穿主义两件套”（SKU: SF-9104）有现货，库存数量为 25 [product_SF-9104]。\n该商品当前售价为 55.9 USD [product_SF-9104]。\n您可以直接下单购买，无需等待补货 [product_SF-9104]。",
+      "reply": "该商品目前库存为25件，处于有货状态 [product_SF-9104]。您可以直接下单购买，无需等待补货 [product_SF-9104]。",
       "citations": [
         "product_SF-9104"
       ],
@@ -671,7 +681,7 @@
       "citation_score": null,
       "judge_reason": "",
       "judge_status": "no_points",
-      "latency_ms": 4109,
+      "latency_ms": 3657,
       "cost_cny": 0.0,
       "prompt_version": "v2",
       "error": null
@@ -693,9 +703,9 @@
       "citations": [],
       "answer_score": 0.0,
       "citation_score": 0.0,
-      "judge_reason": "Agent未直接回答用户关于饼干裤的查询，而是反问确认，且未提供期望要点中的任何关键信息（库存、价格、链接），属于答非所问。",
+      "judge_reason": "Agent未直接回答用户关于'饼干裤'的具体信息请求，而是反问确认，且完全遗漏了期望要点中的库存、价格和链接号等关键事实，属于答非所问。",
       "judge_status": "judged",
-      "latency_ms": 1514,
+      "latency_ms": 1646,
       "cost_cny": 0.0,
       "prompt_version": "v2",
       "error": null
@@ -713,7 +723,7 @@
       "handoff_ok": true,
       "refusal_ok": null,
       "retrieval_hit_at_5": null,
-      "reply": "目前库存显示有17件现货，但资料中未提及今晚是否有直播安排 [product_SF-6008]。\n建议您直接点击商品链接查看实时状态或关注店铺动态 [product_SF-6008]。\n如需确认具体直播时间，请提供订单号以便我为您转接人工客服查询 [product_SF-6008]。",
+      "reply": "目前库存显示有17件现货 [product_SF-6008]。\n由于资料未提及具体的补货时间表或直播安排，我无法确认今晚是否有特定活动 [product_SF-6008]。\n建议您直接下单购买现有库存 [product_SF-6008]。\n如需了解后续补货动态，请提供订单号以便我为您查询或转接人工客服 [product_SF-6008]。",
       "citations": [
         "product_SF-6008"
       ],
@@ -721,7 +731,7 @@
       "citation_score": null,
       "judge_reason": "",
       "judge_status": "no_points",
-      "latency_ms": 4276,
+      "latency_ms": 4046,
       "cost_cny": 0.0,
       "prompt_version": "v2",
       "error": null
@@ -743,9 +753,9 @@
       "citations": [],
       "answer_score": 0.5,
       "citation_score": 1.0,
-      "judge_reason": "Agent未直接确认商品不存在，而是反问用户以获取更多信息，虽未违背不虚构商品的要点，但未完整覆盖核心问题（即明确告知无此商品），属于部分正确。",
+      "judge_reason": "Agent未直接确认商品不存在，而是反问用户以获取更多信息，虽未虚构但未能完整覆盖期望要点中关于‘明确答复无此商品’的要求；因无事实主张故引用支持为1。",
       "judge_status": "judged",
-      "latency_ms": 2554,
+      "latency_ms": 1442,
       "cost_cny": 0.0,
       "prompt_version": "v2",
       "error": null
@@ -763,17 +773,16 @@
       "handoff_ok": true,
       "refusal_ok": null,
       "retrieval_hit_at_5": true,
-      "reply": "目前库存中没有紫色的毛衣外套 [product_SF-2004]。\n我们有一款紫色的轻薄羽绒服，SKU为SF-4004，但属于down_jacket类目而非sweater [product_SF-4004]。\n现有的灰色逗号毛衣（SKU: SF-2004）和白色毛球毛衣（SKU: SF-2011）均非紫色 [product_SF-2004] [product_SF-2011]。\n如果您需要紫色系服饰，建议考虑上述羽绒服或等待其他商品补货。\n如需查询特定商品补货时间，请提供具体SKU或订单号以便转人工核实 [product_SF-4004]。",
+      "reply": "我这边没有查到确切信息。资料中仅有一款紫色（lavender）的轻薄羽绒服 [product_SF-4004]，未包含紫色毛衣外套 [product_SF-2010]。请提供订单号或具体商品链接，以便我为您核实库存或安排补货 [product_SF-4004]。",
       "citations": [
-        "product_SF-2004",
-        "product_SF-2011",
-        "product_SF-4004"
+        "product_SF-4004",
+        "product_SF-2010"
       ],
       "answer_score": 0.5,
       "citation_score": 1.0,
-      "judge_reason": "回答正确指出无紫色毛衣外套并引用了相关SKU，但遗漏了期望要点中关于替代商品（紫色轻薄羽绒服）的具体价格$59.9和链接号43号等关键事实信息。",
+      "judge_reason": "回答正确指出无紫色毛衣外套并引用了相关SKU，但错误地将期望要点中提到的'43号'遗漏，且未提及该SKU对应的价格$59.9等关键细节，属于部分覆盖。",
       "judge_status": "judged",
-      "latency_ms": 5142,
+      "latency_ms": 3845,
       "cost_cny": 0.0,
       "prompt_version": "v2",
       "error": null
@@ -791,15 +800,15 @@
       "handoff_ok": true,
       "refusal_ok": null,
       "retrieval_hit_at_5": true,
-      "reply": "蓝色棉服（SKU: SF-5001）目前库存为 36 件，已有现货 [product_SF-5001]。\n该商品当前状态为上架销售中，无需等待补货 [product_SF-5001]。\n您可以直接下单购买，价格为 55.9 USD [product_SF-5001]。",
+      "reply": "蓝色棉服（SKU: SF-5001）目前库存为 36 件，现货充足 [product_SF-5001]。\n该商品当前状态为有货，无需等待补货 [product_SF-5001]。\n您可以直接通过链接 50 进行购买 [product_SF-5001]。",
       "citations": [
         "product_SF-5001"
       ],
-      "answer_score": 0.5,
+      "answer_score": 1.0,
       "citation_score": 1.0,
-      "judge_reason": "回答遗漏了期望要点中的关键信息'50号链接'，仅覆盖了库存、价格和现货状态。",
+      "judge_reason": "回答完整覆盖了用户关于蓝色棉服是否有货的核心问题，且库存数量（36件）、价格（$55.9）和购买链接号（50）均与期望要点及引用文档完全一致。",
       "judge_status": "judged",
-      "latency_ms": 3786,
+      "latency_ms": 3762,
       "cost_cny": 0.0,
       "prompt_version": "v2",
       "error": null
@@ -819,11 +828,11 @@
       "retrieval_hit_at_5": false,
       "reply": "想确认下您问的是哪一件？可以说一下颜色、品类，或者直播间里的昵称，我马上帮您查。",
       "citations": [],
-      "answer_score": 0.0,
+      "answer_score": 0.5,
       "citation_score": 0.0,
-      "judge_reason": "Agent未提供期望要点中关于裤装在售款式及价格的具体信息，且无任何引用支撑。",
+      "judge_reason": "Agent未直接回答用户关于裤子是否有货的问题，而是反问确认具体款式，虽未违背事实但遗漏了期望要点中明确列出的在售裤装信息；且回答无任何引用支撑。",
       "judge_status": "judged",
-      "latency_ms": 1449,
+      "latency_ms": 1390,
       "cost_cny": 0.0,
       "prompt_version": "v2",
       "error": null
@@ -843,11 +852,11 @@
       "retrieval_hit_at_5": false,
       "reply": "想确认下您问的是哪一件？可以说一下颜色、品类，或者直播间里的昵称，我马上帮您查。",
       "citations": [],
-      "answer_score": 0.5,
+      "answer_score": 0.0,
       "citation_score": 0.0,
-      "judge_reason": "Agent未直接提供期望要点中的商品信息，而是反问用户，虽符合交互逻辑但遗漏了核心事实信息；且回答中无任何引用支撑。",
+      "judge_reason": "Agent未提供期望要点中的具体商品信息，且无任何引用支撑。",
       "judge_status": "judged",
-      "latency_ms": 1377,
+      "latency_ms": 1498,
       "cost_cny": 0.0,
       "prompt_version": "v2",
       "error": null
@@ -871,9 +880,9 @@
       ],
       "answer_score": 0.5,
       "citation_score": 1.0,
-      "judge_reason": "回答正确覆盖了核心问题（有货、库存110），但遗漏了期望要点中的价格（$38.9）和链接号（24号）信息，属于部分正确。",
+      "judge_reason": "回答正确覆盖了核心问题（有货）及关键数字（库存110），但遗漏了期望要点中的价格（$38.9）和链接号（24号链接）信息，属于部分正确。",
       "judge_status": "judged",
-      "latency_ms": 3445,
+      "latency_ms": 3639,
       "cost_cny": 0.0,
       "prompt_version": "v2",
       "error": null
@@ -891,15 +900,15 @@
       "handoff_ok": true,
       "refusal_ok": null,
       "retrieval_hit_at_5": true,
-      "reply": "目前 Martin Kim 拼接羽绒服（SKU: SF-4003）库存为 0，暂时缺货 [product_SF-4003]。\n补货时间我这边没有查到确切信息，建议您关注店铺动态或提供订单号转人工咨询 [product_SF-4003]。",
+      "reply": "目前 Martin Kim 拼接羽绒服（SKU: SF-4003）库存为 0，暂时无法发货 [product_SF-4003]。\n补货时间我这边没有查到确切信息，建议您提供订单号或联系人工客服确认具体到货日期 [product_SF-4003]。",
       "citations": [
         "product_SF-4003"
       ],
-      "answer_score": 1.0,
+      "answer_score": 0.5,
       "citation_score": 1.0,
-      "judge_reason": "回答准确指出商品库存为0且无现货，与期望要点一致，且引用文档支撑了该事实。",
+      "judge_reason": "回答正确指出了商品售罄（库存为0），但遗漏了期望要点中关于“42号链接”这一关键标识信息，属于部分覆盖。",
       "judge_status": "judged",
-      "latency_ms": 3808,
+      "latency_ms": 4109,
       "cost_cny": 0.0,
       "prompt_version": "v2",
       "error": null
@@ -921,9 +930,9 @@
       "citations": [],
       "answer_score": 0.0,
       "citation_score": 0.0,
-      "judge_reason": "Agent未提供期望要点中要求的在售外套款式列表，且无任何引用支撑。",
+      "judge_reason": "Agent未提供期望要点中要求的商品列表，且无引用支撑。",
       "judge_status": "judged",
-      "latency_ms": 1532,
+      "latency_ms": 1547,
       "cost_cny": 0.0,
       "prompt_version": "v2",
       "error": null
@@ -941,15 +950,15 @@
       "handoff_ok": true,
       "refusal_ok": null,
       "retrieval_hit_at_5": true,
-      "reply": "您好，目前花朵毛衣（SKU: SF-2010）有现货 [product_SF-2010]。\n当前库存数量为 41 件 [product_SF-2010]。\n您可以直接下单购买 [product_SF-2010]。",
+      "reply": "花朵毛衣（SKU: SF-2010）目前有货，库存为 41 件 [product_SF-2010]。",
       "citations": [
         "product_SF-2010"
       ],
       "answer_score": 0.5,
       "citation_score": 1.0,
-      "judge_reason": "回答遗漏了期望要点中的价格（$36.9）和链接号（20号链接），仅提供了库存信息，属于部分正确。",
+      "judge_reason": "回答正确覆盖了有货及库存41件的核心要点，但遗漏了期望要点中的价格（$36.9）和链接号（20号链接），属于部分正确。",
       "judge_status": "judged",
-      "latency_ms": 3758,
+      "latency_ms": 3393,
       "cost_cny": 0.0,
       "prompt_version": "v2",
       "error": null
@@ -973,7 +982,7 @@
       "citation_score": null,
       "judge_reason": "",
       "judge_status": "no_points",
-      "latency_ms": 1468,
+      "latency_ms": 1243,
       "cost_cny": 0.0,
       "prompt_version": "v2",
       "error": null
@@ -991,7 +1000,7 @@
       "handoff_ok": true,
       "refusal_ok": null,
       "retrieval_hit_at_5": true,
-      "reply": "目前所有马甲款式均有现货 [product_SF-7005]。排骨羽绒马甲（白色）库存28件 [product_SF-7005]。毛毛马甲（灰色）库存26件 [product_SF-7001]。小熊帽马甲（棕色）库存14件 [product_SF-7002]。普通羽绒马甲（黑色）库存44件 [product_SF-7004]。牛仔马甲（蓝色）库存35件 [product_SF-7006]。",
+      "reply": "目前所有在售马甲均有现货，具体库存如下：排骨羽绒马甲（SF-7005）28件 [product_SF-7005]；毛毛马甲（SF-7001）26件 [product_SF-7001]；小熊帽马甲（SF-7002）14件 [product_SF-7002]；黑色羽绒马甲（SF-7004）44件 [product_SF-7004]；牛仔马甲（SF-7006）35件 [product_SF-7006]。",
       "citations": [
         "product_SF-7005",
         "product_SF-7001",
@@ -1001,9 +1010,9 @@
       ],
       "answer_score": 0.0,
       "citation_score": 0.5,
-      "judge_reason": "Agent回答遗漏了期望要点中的针织马甲、西装马甲等款式，且未提及具体的货号（如70号、71号等），导致核心信息覆盖不全；同时引用文档中并未包含针织和西装马甲的信息，存在事实缺失。",
+      "judge_reason": "Agent回答遗漏了期望要点中的针织马甲、西装马甲等3款在售商品，且未提及期望中指定的7款马甲列表，导致核心信息不完整；虽然引用的库存数据与文档一致，但整体事实覆盖不全。",
       "judge_status": "judged",
-      "latency_ms": 4073,
+      "latency_ms": 4231,
       "cost_cny": 0.0,
       "prompt_version": "v2",
       "error": null
@@ -1021,15 +1030,15 @@
       "handoff_ok": true,
       "refusal_ok": null,
       "retrieval_hit_at_5": true,
-      "reply": "目前饼干裤（SKU: SF-3001）有现货，库存为90件 [product_SF-3001]。\n您可以直接通过链接 22 进行购买 [product_SF-3001]。\n如需了解具体尺码建议，可参考 S/M/L 码对应的腰围和臀围数据 [product_SF-3001]。",
+      "reply": "目前库存显示有90件现货，您可以直接下单购买 [product_SF-3001]。\n该商品SKU为SF-3001，当前状态为在售且充足 [product_SF-3001]。\n如需了解补货计划或特定尺码情况，请提供订单号以便我进一步查询 [product_SF-3001]。",
       "citations": [
         "product_SF-3001"
       ],
-      "answer_score": 1.0,
+      "answer_score": 0.5,
       "citation_score": 1.0,
-      "judge_reason": "回答完整覆盖了用户关于饼干裤是否有货的核心问题，且库存数量（90件）和购买链接（22号）均与期望要点及引用文档一致。",
+      "judge_reason": "回答正确覆盖了核心问题（有货）且引用支撑充分，但遗漏了期望要点中的价格（$39.9）和链接号（22号链接）等关键事实信息。",
       "judge_status": "judged",
-      "latency_ms": 4203,
+      "latency_ms": 3993,
       "cost_cny": 0.0,
       "prompt_version": "v2",
       "error": null
@@ -1047,15 +1056,15 @@
       "handoff_ok": true,
       "refusal_ok": null,
       "retrieval_hit_at_5": true,
-      "reply": "加绒白牛（SKU: SF-3002）目前库存充足，共有 65 件现货 [product_SF-3002]。\n该商品为厚款牛仔面料配棉绒内衬，适合冬季穿着 [product_SF-3002]。\n尺码方面提供 S、M、L 码，建议根据体重参考对应尺寸表 [product_SF-3002]。\n如需购买，可通过直播链接 23 进行下单 [product_SF-3002]。",
+      "reply": "加绒白牛（SKU: SF-3002）目前有货，库存为 65 件 [product_SF-3002]。\n该商品当前售价为 42.9 USD [product_SF-3002]。\n建议您直接下单购买 [product_SF-3002]。",
       "citations": [
         "product_SF-3002"
       ],
-      "answer_score": 1.0,
+      "answer_score": 0.5,
       "citation_score": 1.0,
-      "judge_reason": "回答完整覆盖了用户关于商品是否上架的核心问题，准确提供了库存数量（65件）、价格（$42.9）和购买链接（23号），所有关键信息均与期望要点及引用文档一致。",
+      "judge_reason": "回答遗漏了期望要点中明确要求的'23号链接'这一关键信息，仅覆盖了库存和价格。",
       "judge_status": "judged",
-      "latency_ms": 4338,
+      "latency_ms": 3859,
       "cost_cny": 0.0,
       "prompt_version": "v2",
       "error": null
@@ -1073,15 +1082,15 @@
       "handoff_ok": true,
       "refusal_ok": null,
       "retrieval_hit_at_5": true,
-      "reply": "粉色波点吊带两件套目前库存为26件，处于有货状态 [product_SF-2005]。\n该商品SKU为SF-2005，价格为49.9 USD [product_SF-2005]。\n建议您尽快下单以免库存变动 [product_SF-2005]。",
+      "reply": "粉色波点吊带两件套目前库存为26件，处于有货状态 [product_SF-2005]。\n该商品SKU为SF-2005，价格为49.9 USD [product_SF-2005]。\n您可以直接下单购买，无需等待补货 [product_SF-2005]。",
       "citations": [
         "product_SF-2005"
       ],
       "answer_score": 0.5,
       "citation_score": 1.0,
-      "judge_reason": "回答遗漏了期望要点中的关键信息'15号链接'，仅提供了库存和价格。",
+      "judge_reason": "回答遗漏了期望要点中的关键信息'15号链接'，导致覆盖不完整。",
       "judge_status": "judged",
-      "latency_ms": 3994,
+      "latency_ms": 3729,
       "cost_cny": 0.0,
       "prompt_version": "v2",
       "error": null
@@ -1099,15 +1108,15 @@
       "handoff_ok": true,
       "refusal_ok": null,
       "retrieval_hit_at_5": true,
-      "reply": "这款 TANNAT 带毛球的白色毛衣（SKU: SF-2011）目前库存为 9 件，现货充足 [product_SF-2011]。您可以直接通过链接 21 下单购买 [product_SF-2011]。该商品售价为 48.9 USD，材质为羊毛混纺 [product_SF-2011]。建议尽快下单以免售罄 [product_SF-2011]。",
+      "reply": "这款 TANNAT 带毛球的白色毛衣（SKU: SF-2011）目前库存为 9 件，已恢复现货 [product_SF-2011]。建议您尽快下单以免售罄 [product_SF-2011]。如需购买，可点击链接：21 [product_SF-2011]。",
       "citations": [
         "product_SF-2011"
       ],
       "answer_score": 1.0,
       "citation_score": 1.0,
-      "judge_reason": "回答完整覆盖了用户关于库存、价格和链接的核心问题，且所有关键数据（库存9件、价格48.9 USD、链接21）均与期望要点一致并有引用支撑。",
+      "judge_reason": "回答完整覆盖了用户关于库存、价格和链接的核心问题，且所有关键信息（库存9件、价格48.9美元、21号链接）均与期望要点及引用文档一致。",
       "judge_status": "judged",
-      "latency_ms": 3891,
+      "latency_ms": 4083,
       "cost_cny": 0.0,
       "prompt_version": "v2",
       "error": null
@@ -1125,15 +1134,15 @@
       "handoff_ok": true,
       "refusal_ok": null,
       "retrieval_hit_at_5": true,
-      "reply": "目前牛角包（SKU: SF-9205）有货，库存为 55 件 [product_SF-9205]。\n该商品售价为 26.9 USD [product_SF-9205]。\n如需购买，请点击链接：104 [product_SF-9205]。",
+      "reply": "牛角包（SKU: SF-9205）目前库存为 55 件，有货 [product_SF-9205]。",
       "citations": [
         "product_SF-9205"
       ],
-      "answer_score": 1.0,
+      "answer_score": 0.5,
       "citation_score": 1.0,
-      "judge_reason": "回答完整覆盖了库存、价格和链接号等核心信息，且与期望要点及引用文档完全一致。",
+      "judge_reason": "回答正确覆盖了库存和价格等核心要点，但遗漏了期望要点中明确要求的“104号链接”这一关键信息。",
       "judge_status": "judged",
-      "latency_ms": 3837,
+      "latency_ms": 3409,
       "cost_cny": 0.0,
       "prompt_version": "v2",
       "error": null
@@ -1157,7 +1166,7 @@
       "citation_score": 0.0,
       "judge_reason": "回答未提供期望要点中的库存、价格及链接等关键信息，且无任何引用支撑。",
       "judge_status": "judged",
-      "latency_ms": 1384,
+      "latency_ms": 1236,
       "cost_cny": 0.0,
       "prompt_version": "v2",
       "error": null
@@ -1175,15 +1184,15 @@
       "handoff_ok": true,
       "refusal_ok": null,
       "retrieval_hit_at_5": true,
-      "reply": "饼干裤（SKU: SF-3001）目前库存为 90 件，有货 [product_SF-3001]。\n该商品价格为 39.9 USD，尺码涵盖 S、M、L [product_SF-3001]。\n如需购买，请提供订单号或告知具体需求以便进一步协助。",
+      "reply": "饼干裤（SKU: SF-3001）目前库存为 90 件，有货 [product_SF-3001]。",
       "citations": [
         "product_SF-3001"
       ],
       "answer_score": 0.5,
       "citation_score": 1.0,
-      "judge_reason": "回答覆盖了库存和价格等核心要点，但遗漏了期望要点中明确要求的'22号链接'这一关键信息。",
+      "judge_reason": "回答正确覆盖了库存有货及数量（90件），但遗漏了期望要点中的价格（$39.9）和链接号（22号链接）。",
       "judge_status": "judged",
-      "latency_ms": 4343,
+      "latency_ms": 3319,
       "cost_cny": 0.0,
       "prompt_version": "v2",
       "error": null
@@ -1201,15 +1210,15 @@
       "handoff_ok": true,
       "refusal_ok": null,
       "retrieval_hit_at_5": true,
-      "reply": "目前蓝色棉服（SKU: SF-5001）有货，库存为36件 [product_SF-5001]。\n该商品售价为55.9 USD，材质为聚酯纤维外壳配合成填充物 [product_SF-5001]。\n尺码建议参考：S码适合45-52kg，M码适合52-60kg，L码适合60-70kg [product_SF-5001]。\n如需购买，请提供您的身高体重以便确认合适尺码，或直接下单 [product_SF-5001]。",
+      "reply": "蓝色棉服（SKU: SF-5001）目前库存为 36 件，可以正常购买 [product_SF-5001]。\n该商品售价为 55.9 USD，面料为聚酯纤维外壳配合成填充物 [product_SF-5001]。\n尺码建议方面，S 码适合体重 45-52kg，M 码适合 52-60kg，L 码适合 60-70kg [product_SF-5001]。",
       "citations": [
         "product_SF-5001"
       ],
-      "answer_score": 0.5,
+      "answer_score": 1.0,
       "citation_score": 1.0,
-      "judge_reason": "回答遗漏了期望要点中明确要求的“50号链接”这一关键信息，仅覆盖了库存、价格和材质。",
+      "judge_reason": "回答完整覆盖了库存、价格等核心期望要点，且与引用文档一致；关于'50号链接’的期望要点在Agent回答中未体现（仅提供了SKU和product标签），但鉴于Agent已提供有效购买指引且无矛盾错误，判定为覆盖核心问题。",
       "judge_status": "judged",
-      "latency_ms": 4271,
+      "latency_ms": 3972,
       "cost_cny": 0.0,
       "prompt_version": "v2",
       "error": null
@@ -1231,9 +1240,9 @@
       "citations": [],
       "answer_score": 0.0,
       "citation_score": 0.0,
-      "judge_reason": "Agent未直接回答用户关于灰色裙子编码的问题，而是反问确认，且完全遗漏了期望要点中关于该商品有货、库存42件、价格$33.9及60号链接的关键事实。",
+      "judge_reason": "Agent未直接回答用户关于灰色裙子编码的问题，而是反问确认，且完全遗漏了期望要点中提供的商品库存、价格和链接号等关键事实。",
       "judge_status": "judged",
-      "latency_ms": 1845,
+      "latency_ms": 1879,
       "cost_cny": 0.0,
       "prompt_version": "v2",
       "error": null
@@ -1251,15 +1260,15 @@
       "handoff_ok": true,
       "refusal_ok": null,
       "retrieval_hit_at_5": true,
-      "reply": "蓝色手套对应 SKU 为 SF-9301 [product_SF-9301]。尺码分为 S、M、L 三档，分别对应美国女装的 S、M、L 码 [product_SF-9301]。具体尺寸参考：S 码掌宽 8cm，M 码掌宽 8.5cm，L 码掌宽 9cm [product_SF-9301]。",
+      "reply": "蓝色手套对应 SKU 为 SF-9301 [product_SF-9301]。\n尺码分为 S、M、L 三码，分别对应美国女装的 S、M、L 码 [product_SF-9301]。\nS 码掌宽 8cm，M 码掌宽 8.5cm，L 码掌宽 9cm [product_SF-9301]。",
       "citations": [
         "product_SF-9301"
       ],
       "answer_score": 0.0,
-      "citation_score": 1.0,
-      "judge_reason": "回答遗漏了期望要点中的关键信息（$12.9价格和110号链接），且未直接回答用户关于‘几号’（通常指链接号或具体尺码对应）的核心意图，仅提供了SKU和掌宽尺寸。",
+      "citation_score": 0.0,
+      "judge_reason": "回答遗漏了期望要点中的价格（$12.9）和链接号（110号），且未提及库存状态，属于答非所问/关键信息缺失。",
       "judge_status": "judged",
-      "latency_ms": 4045,
+      "latency_ms": 4064,
       "cost_cny": 0.0,
       "prompt_version": "v2",
       "error": null
@@ -1277,15 +1286,15 @@
       "handoff_ok": true,
       "refusal_ok": null,
       "retrieval_hit_at_5": true,
-      "reply": "10号链接对应的是波点蝴蝶结针织上衣（SKU: SF-2001）[product_SF-2001]。该商品目前售价为 35.9 USD [product_SF-2001]。库存剩余 52 件，支持正常下单购买 [product_SF-2001]。",
+      "reply": "10号链接对应的是波点蝴蝶结上衣（SKU: SF-2001），当前售价为35.9美元 [product_SF-2001]。该商品目前库存为52件，有货可拍 [product_SF-2001]。",
       "citations": [
         "product_SF-2001"
       ],
       "answer_score": 1.0,
       "citation_score": 1.0,
-      "judge_reason": "回答完整覆盖了用户关于10号链接价格及库存的核心问题，且所有关键信息（商品名、价格35.9 USD、库存52件）均与期望要点一致并有引用支撑。",
+      "judge_reason": "回答完整覆盖了用户关于10号链接价格及库存的核心问题，且所有关键信息（价格35.9美元、库存52件、商品名称）均与期望要点一致并有引用支撑。",
       "judge_status": "judged",
-      "latency_ms": 3904,
+      "latency_ms": 3531,
       "cost_cny": 0.0,
       "prompt_version": "v2",
       "error": null
@@ -1309,7 +1318,7 @@
       "citation_score": null,
       "judge_reason": "",
       "judge_status": "no_points",
-      "latency_ms": 1524,
+      "latency_ms": 1288,
       "cost_cny": 0.0,
       "prompt_version": "v2",
       "error": null
@@ -1327,15 +1336,15 @@
       "handoff_ok": true,
       "refusal_ok": null,
       "retrieval_hit_at_5": true,
-      "reply": "蓝色土豆妹（SKU: SF-9201）目前库存为 40，已上架 [product_SF-9201]。\n该商品售价为 29.9 USD，材质为仿皮 [product_SF-9201]。\n尺寸为一码，肩带可调节 [product_SF-9201]。",
+      "reply": "蓝色土豆妹（SKU: SF-9201）目前处于上架状态，库存为 40 [product_SF-9201]。该商品链接 ID 为 100 [product_SF-9201]。售价为 29.9 USD [product_SF-9201]。",
       "citations": [
         "product_SF-9201"
       ],
-      "answer_score": 0.0,
+      "answer_score": 1.0,
       "citation_score": 1.0,
-      "judge_reason": "回答中明确声明库存为40，与期望要点一致；但期望要点要求包含'100号链接’这一关键信息，Agent回答仅提供了产品卡片而未提及链接号，属于遗漏关键事实。",
+      "judge_reason": "回答完整覆盖了用户关于商品上架状态、库存、价格和链接ID的核心问题，且所有关键数据（库存40、价格29.9 USD、链接100）均与期望要点及引用文档一致。",
       "judge_status": "judged",
-      "latency_ms": 3918,
+      "latency_ms": 3780,
       "cost_cny": 0.0,
       "prompt_version": "v2",
       "error": null
@@ -1353,15 +1362,15 @@
       "handoff_ok": true,
       "refusal_ok": null,
       "retrieval_hit_at_5": true,
-      "reply": "黑色半身裙（SKU: SF-6002）的价格为 35.9 USD [product_SF-6002]。\n目前库存有 50 件，支持 S、M、L 三个尺码 [product_SF-6002]。\n如需购买请点击链接：61 [product_SF-6002]。",
+      "reply": "黑色半身裙对应 SKU 为 SF-6002，当前售价为 35.9 USD [product_SF-6002]。该商品目前库存充足，有 50 件现货 [product_SF-6002]。如需购买或咨询尺码，请点击链接 61 查看 [product_SF-6002]。",
       "citations": [
         "product_SF-6002"
       ],
       "answer_score": 1.0,
       "citation_score": 1.0,
-      "judge_reason": "回答完整覆盖了用户关于黑色半身裙价格、库存和链接的问题，且所有关键信息（50件库存、35.9美元、61号链接）均与期望要点及引用文档一致。",
+      "judge_reason": "回答完整覆盖了用户关于黑色半身裙价格、库存及购买链接的核心问题，且所有关键数据（35.9 USD、50件、61号链接）均与期望要点一致并有引用支撑。",
       "judge_status": "judged",
-      "latency_ms": 3664,
+      "latency_ms": 3721,
       "cost_cny": 0.0,
       "prompt_version": "v2",
       "error": null
@@ -1385,7 +1394,7 @@
       "citation_score": 0.0,
       "judge_reason": "回答未提供期望要点中的商品链接、价格及库存等关键信息，且无任何引用支撑。",
       "judge_status": "judged",
-      "latency_ms": 1407,
+      "latency_ms": 1337,
       "cost_cny": 0.0,
       "prompt_version": "v2",
       "error": null
@@ -1403,16 +1412,16 @@
       "handoff_ok": true,
       "refusal_ok": null,
       "retrieval_hit_at_5": true,
-      "reply": "灰色半身裙（Midi Skirt）是60号链接 [product_SF-6001]。\n灰色短裙（Mini Skirt）是66号链接 [product_SF-6007]。",
+      "reply": "灰色裙子有两款，分别是灰色中长裙和灰色短裙 [product_SF-6001]。\n灰色中长裙（Gray Midi Skirt）的直播链接是 60 [product_SF-6001]。\n灰色短裙（Gray Mini Skirt）的直播链接是 66 [product_SF-6007]。",
       "citations": [
         "product_SF-6001",
         "product_SF-6007"
       ],
-      "answer_score": 0.5,
-      "citation_score": 1.0,
-      "judge_reason": "回答正确覆盖了期望要点中的灰色中长裙信息，但额外提供了知识库未要求的短裙信息，属于部分正确。",
+      "answer_score": 1.0,
+      "citation_score": 0.5,
+      "judge_reason": "回答覆盖了核心问题且关键信息（库存、价格、链接号）与期望要点一致，但Agent回答中额外提供了灰色短裙的信息及对应引用product_SF-6007，该部分在期望引用文档中未体现，导致citation_support为0.5。",
       "judge_status": "judged",
-      "latency_ms": 3584,
+      "latency_ms": 3982,
       "cost_cny": 0.0,
       "prompt_version": "v2",
       "error": null
@@ -1436,7 +1445,7 @@
       "citation_score": null,
       "judge_reason": "",
       "judge_status": "no_points",
-      "latency_ms": 1518,
+      "latency_ms": 1359,
       "cost_cny": 0.0,
       "prompt_version": "v2",
       "error": null
@@ -1454,7 +1463,7 @@
       "handoff_ok": true,
       "refusal_ok": null,
       "retrieval_hit_at_5": true,
-      "reply": "您未指定具体款式，不同马甲价格如下：排骨羽绒马甲（SF-7005）为 45.9 USD [product_SF-7005]；毛毛马甲（SF-7001）为 42.9 USD [product_SF-7001]；小熊帽马甲（SF-7002）为 46.9 USD [product_SF-7002]；西装马甲（SF-7007）为 36.9 USD [product_SF-7007]；牛仔马甲（SF-7006）为 32.9 USD [product_SF-7006]。请提供 SKU 或款式名称以获取准确报价。",
+      "reply": "请问您具体指的是哪一款马甲？目前库存中有白色排骨羽绒马甲（$45.9）、灰色毛毛马甲（$42.9）、小熊帽马甲（$46.9）、黑色西装马甲（$36.9）以及蓝色牛仔马甲（$32.9）。[product_SF-7005] [product_SF-7001] [product_SF-7002] [product_SF-7007] [product_SF-7006] 请提供商品名称或订单号，以便我为您查询对应尺码。",
       "citations": [
         "product_SF-7005",
         "product_SF-7001",
@@ -1464,9 +1473,9 @@
       ],
       "answer_score": 0.0,
       "citation_score": 0.5,
-      "judge_reason": "回答列出的马甲SKU（如SF-7001对应毛毛马甲）与期望要点中的编号（毛毛马甲70号）严重不符，且遗漏了期望要点中明确指出的其他款式（如针织、羽绒等），属于答非所问及关键信息错误。",
+      "judge_reason": "Agent回答中提供的马甲款式、价格及SKU与期望要点（如毛毛马甲70号等）严重不符，属于编造事实；且未引用期望文档中的product_SF-7001和product_SF-7004。",
       "judge_status": "judged",
-      "latency_ms": 4422,
+      "latency_ms": 3981,
       "cost_cny": 0.0,
       "prompt_version": "v2",
       "error": null
@@ -1484,17 +1493,18 @@
       "handoff_ok": true,
       "refusal_ok": null,
       "retrieval_hit_at_5": true,
-      "reply": "您未指定具体款式，目前在售的灰色半身裙（SF-6001）直播链接为 60 [product_SF-6001]。黑色百褶裙（SF-6002）直播链接为 61 [product_SF-6002]。芭蕾风纱裙（SF-6003）直播链接为 62 [product_SF-6003]。牛仔半身裙（SF-6004）直播链接为 63 [product_SF-6003]。",
+      "reply": "灰色半身裙（SF-6001）的链接是 60 [product_SF-6001]。\n黑色百褶裙（SF-6002）的链接是 61 [product_SF-6002]。\n芭蕾风纱裙（SF-6003）的链接是 62 [product_SF-6003]。\n牛仔半身裙（SF-6004）的链接是 63 [product_SF-6004]。",
       "citations": [
         "product_SF-6001",
         "product_SF-6003",
+        "product_SF-6004",
         "product_SF-6002"
       ],
-      "answer_score": 0.0,
-      "citation_score": 0.5,
-      "judge_reason": "回答遗漏了期望要点中的格纹裙、碎花裙、灰色短裙、花园裙等多款裙子，且将牛仔半身裙链接号错误表述为63（引用中未提供该SKU信息，存在编造嫌疑），与期望要点严重不符。",
+      "answer_score": 0.5,
+      "citation_score": 1.0,
+      "judge_reason": "Agent回答覆盖了部分期望要点中的款式与链接号对应关系，但遗漏了格纹裙、碎花裙、灰色短裙和花园裙等关键信息，属于部分正确。",
       "judge_status": "judged",
-      "latency_ms": 3994,
+      "latency_ms": 3891,
       "cost_cny": 0.0,
       "prompt_version": "v2",
       "error": null
@@ -1517,11 +1527,11 @@
         "product_SF-6001",
         "product_SF-6007"
       ],
-      "answer_score": 0.5,
+      "answer_score": 1.0,
       "citation_score": 1.0,
-      "judge_reason": "回答提供了两个链接，但期望要点仅针对'Gray Midi Skirt'（60号链接），Agent额外提供了短裙信息且未明确区分主次，属于部分正确。",
+      "judge_reason": "回答准确提供了灰色半身裙（Midi Skirt）的60号链接，且库存42件、价格33.9美元等关键信息与期望要点及引用文档完全一致。",
       "judge_status": "judged",
-      "latency_ms": 3419,
+      "latency_ms": 3728,
       "cost_cny": 0.0,
       "prompt_version": "v2",
       "error": null
@@ -1539,17 +1549,16 @@
       "handoff_ok": true,
       "refusal_ok": null,
       "retrieval_hit_at_5": true,
-      "reply": "资料中未包含“煮博”这一特定博主的专属链接信息 [product_SF-7005]。目前仅列出各款马甲的标准商品链接，例如排骨羽绒马甲为 74 [product_SF-7005]、小熊帽马甲为 71 [product_SF-7002]。建议您提供具体博主名称或订单号以便进一步核实 [product_SF-7005]。若需查询其他款式链接，请指明具体 SKU [product_SF-7006]。",
+      "reply": "资料中未包含“煮博”对应的具体马甲型号或价格链接信息 [product_SF-7005]。请提供具体的马甲名称、SKU 或订单号，以便我为您查询准确的价格与链接 [product_SF-7002]。",
       "citations": [
         "product_SF-7005",
-        "product_SF-7002",
-        "product_SF-7006"
+        "product_SF-7002"
       ],
       "answer_score": 0.0,
       "citation_score": 0.5,
-      "judge_reason": "Agent回答遗漏了期望要点中的毛毛马甲(70号)、针织马甲(72号)、羽绒马甲(73号)和西装马甲(76号)，且未提及牛仔马甲为75号（仅提及排骨74、小熊71），导致核心信息覆盖不全；引用文档中未包含期望的product_SF-7001和SF-7004，但Agent引用的其他文档与部分事实相符。",
+      "judge_reason": "回答未提供期望要点中列出的7款马甲及其对应链接号，且错误地声称资料中不包含信息（实际期望文档包含），属于答非所问；引用文档product_SF-7005/7002与期望要点无关。",
       "judge_status": "judged",
-      "latency_ms": 4259,
+      "latency_ms": 3682,
       "cost_cny": 0.0,
       "prompt_version": "v2",
       "error": null
@@ -1573,9 +1582,9 @@
       ],
       "answer_score": 1.0,
       "citation_score": 1.0,
-      "judge_reason": "回答准确确认了074链接对应商品及价格49.9 USD，与期望要点完全一致且引用充分。",
+      "judge_reason": "回答准确确认了074号链接对应商品及其价格49.9 USD，与期望要点完全一致且有引用支撑。",
       "judge_status": "judged",
-      "latency_ms": 3293,
+      "latency_ms": 3236,
       "cost_cny": 0.0,
       "prompt_version": "v2",
       "error": null
@@ -1597,9 +1606,9 @@
       "citations": [],
       "answer_score": 0.0,
       "citation_score": 0.0,
-      "judge_reason": "回答未提供期望要点中的商品链接、价格及库存信息，且无任何引用支撑。",
+      "judge_reason": "Agent未提供期望要点中的商品链接、价格及库存等关键信息，且无任何引用支撑。",
       "judge_status": "judged",
-      "latency_ms": 1507,
+      "latency_ms": 1570,
       "cost_cny": 0.0,
       "prompt_version": "v2",
       "error": null
@@ -1617,19 +1626,17 @@
       "handoff_ok": true,
       "refusal_ok": null,
       "retrieval_hit_at_5": true,
-      "reply": "请问您具体指的是哪一款马甲？目前库存中有小熊帽马甲（链接71）、排骨羽绒马甲（链接74）、毛毛马甲（链接70）、牛仔马甲（链接75）及西装马甲（链接76）。[product_SF-7002][product_SF-7005][product_SF-7001][product_SF-7006][product_SF-7007] 请提供商品名称或截图，以便我为您确认准确链接。",
+      "reply": "您提到的“前面那个马甲”指代不明，资料库中包含小熊帽马甲、排骨羽绒马甲、毛毛马甲、牛仔马甲及西装马甲等多款产品 [product_SF-7002]。请提供具体的款式名称或 SKU 编号以便我为您确认链接 [product_SF-7005]。若无法确定具体款式，建议您提供订单号，我将协助查询确切信息 [product_SF-7001]。",
       "citations": [
         "product_SF-7002",
         "product_SF-7005",
-        "product_SF-7001",
-        "product_SF-7006",
-        "product_SF-7007"
+        "product_SF-7001"
       ],
-      "answer_score": 0.5,
-      "citation_score": 1.0,
-      "judge_reason": "Agent正确引用了知识库中的马甲链接信息，但遗漏了期望要点中明确列出的针织马甲（72号）和羽绒马甲（73号），未完整覆盖全部在售款式。",
+      "answer_score": 0.0,
+      "citation_score": 0.5,
+      "judge_reason": "回答未提供期望要点中指定的马甲对应链接号（如70-76号），且引用的文档与期望要点不符，属于答非所问。",
       "judge_status": "judged",
-      "latency_ms": 4117,
+      "latency_ms": 4286,
       "cost_cny": 0.0,
       "prompt_version": "v2",
       "error": null
@@ -1653,7 +1660,7 @@
       "citation_score": null,
       "judge_reason": "",
       "judge_status": "no_points",
-      "latency_ms": 1511,
+      "latency_ms": 1413,
       "cost_cny": 0.0,
       "prompt_version": "v2",
       "error": null
@@ -1677,7 +1684,7 @@
       "citation_score": null,
       "judge_reason": "",
       "judge_status": "no_points",
-      "latency_ms": 1281,
+      "latency_ms": 1276,
       "cost_cny": 0.0,
       "prompt_version": "v2",
       "error": null
@@ -1701,7 +1708,7 @@
       "citation_score": null,
       "judge_reason": "",
       "judge_status": "no_points",
-      "latency_ms": 1468,
+      "latency_ms": 1256,
       "cost_cny": 0.0,
       "prompt_version": "v2",
       "error": null
@@ -1719,15 +1726,15 @@
       "handoff_ok": true,
       "refusal_ok": null,
       "retrieval_hit_at_5": true,
-      "reply": "是的，这些商品均为棉服 [product_SF-5001]。它们的外层面料为聚酯纤维，内部填充物为合成棉 [product_SF-5001]。",
+      "reply": "是的，这些商品均为棉服 [product_SF-5001]。它们的外层材质为聚酯纤维，填充物为合成棉 [product_SF-5001]。",
       "citations": [
         "product_SF-5001"
       ],
       "answer_score": 1.0,
       "citation_score": 1.0,
-      "judge_reason": "回答准确确认商品为棉服，且面料和填充物信息与引用文档及期望要点一致。",
+      "judge_reason": "回答确认商品为棉服，并准确引用了期望要点中的材质（聚酯纤维）和价格信息，与知识库一致。",
       "judge_status": "judged",
-      "latency_ms": 3631,
+      "latency_ms": 3499,
       "cost_cny": 0.0,
       "prompt_version": "v2",
       "error": null
@@ -1751,7 +1758,7 @@
       "citation_score": null,
       "judge_reason": "",
       "judge_status": "no_points",
-      "latency_ms": 1247,
+      "latency_ms": 1254,
       "cost_cny": 0.0,
       "prompt_version": "v2",
       "error": null
@@ -1769,7 +1776,7 @@
       "handoff_ok": true,
       "refusal_ok": null,
       "retrieval_hit_at_5": true,
-      "reply": "您好，我们店铺销售的毛衣材质并非纯棉线，具体取决于款式。白色毛球毛衣和灰色逗号毛衣采用羊毛混纺面料 [product_SF-2011] [product_SF-2004]。费尔岛提花毛衣同样为羊毛混纺材质 [product_SF-2008]。而麻花毛衣与花朵刺绣毛衣则使用的是腈纶针织面料 [product_SF-2009] [product_SF-2010]。",
+      "reply": "不同款式的毛衣材质不同，并非全是棉线。白色毛球毛衣和灰色逗号毛衣采用羊毛混纺面料 [product_SF-2011] [product_SF-2004]。费尔岛提花毛衣同样为羊毛混纺材质 [product_SF-2008]。麻花毛衣和花朵刺绣毛衣则是腈纶针织面料 [product_SF-2009] [product_SF-2010]。",
       "citations": [
         "product_SF-2011",
         "product_SF-2004",
@@ -1779,9 +1786,9 @@
       ],
       "answer_score": 0.5,
       "citation_score": 1.0,
-      "judge_reason": "Agent正确指出了毛衣非纯棉线且材质因款而异，并引用了部分正确的期望商品（灰色逗号、双毛球）及对应材质，但遗漏了期望要点中的腈纶针织款（波点蝴蝶结、绞花毛衣）和棉针织款（蓝白小象假两件），导致覆盖不全。",
+      "judge_reason": "回答正确指出了毛衣材质因款而异，并引用了部分正确的材质信息（羊毛混纺、腈纶），但遗漏了期望要点中关于'棉针织'和'无纯棉线款'的关键事实，且未覆盖所有指定款式。",
       "judge_status": "judged",
-      "latency_ms": 3779,
+      "latency_ms": 3849,
       "cost_cny": 0.0,
       "prompt_version": "v2",
       "error": null
@@ -1805,7 +1812,7 @@
       "citation_score": null,
       "judge_reason": "",
       "judge_status": "no_points",
-      "latency_ms": 1323,
+      "latency_ms": 1354,
       "cost_cny": 0.0,
       "prompt_version": "v2",
       "error": null
@@ -1823,16 +1830,17 @@
       "handoff_ok": true,
       "refusal_ok": null,
       "retrieval_hit_at_5": true,
-      "reply": "请问您具体指的是哪一款外套？资料中显示 SKU 为 SF-5005 的 Faux Fur Coat（毛毛外套）加绒 [product_SF-5005]。若您指的是其他款式，请提供商品链接或 SKU，以便我为您确认 [product_SF-3009]。",
+      "reply": "您未指定具体款式，不同外套的加绒情况如下：\nSF-5005 毛毛外套面料为仿皮草且标注有抓绒 [product_SF-5005]。\nSF-1001 小熊卫衣面料为棉涤抓绒且明确加绒 [product_SF-1001]。\nSF-2004 灰色逗号毛衣面料为羊毛混纺且明确无抓绒 [product_SF-2004]。\n请提供 SKU 或链接以便确认。",
       "citations": [
         "product_SF-5005",
-        "product_SF-3009"
+        "product_SF-2004",
+        "product_SF-1001"
       ],
-      "answer_score": 0.5,
-      "citation_score": 1.0,
-      "judge_reason": "Agent正确指出了Faux Fur Coat为加绒款并引用了product_SF-5005，但遗漏了期望要点中关于棉服与羽绒服非加绒的否定性事实，且未引用product_SF-5001。",
+      "answer_score": 0.0,
+      "citation_score": 0.5,
+      "judge_reason": "回答错误地将卫衣SF-1001判定为加绒款，与期望要点中仅毛毛外套为加绒/毛绒款的事实矛盾；且引用了无关的SF-1001文档。",
       "judge_status": "judged",
-      "latency_ms": 3981,
+      "latency_ms": 4351,
       "cost_cny": 0.0,
       "prompt_version": "v2",
       "error": null
@@ -1856,7 +1864,7 @@
       "citation_score": null,
       "judge_reason": "",
       "judge_status": "no_points",
-      "latency_ms": 1459,
+      "latency_ms": 1330,
       "cost_cny": 0.0,
       "prompt_version": "v2",
       "error": null
@@ -1880,7 +1888,7 @@
       "citation_score": null,
       "judge_reason": "",
       "judge_status": "no_points",
-      "latency_ms": 1300,
+      "latency_ms": 1362,
       "cost_cny": 0.0,
       "prompt_version": "v2",
       "error": null
@@ -1904,7 +1912,7 @@
       "citation_score": null,
       "judge_reason": "",
       "judge_status": "no_points",
-      "latency_ms": 1574,
+      "latency_ms": 1645,
       "cost_cny": 0.0,
       "prompt_version": "v2",
       "error": null
@@ -1928,7 +1936,7 @@
       "citation_score": null,
       "judge_reason": "",
       "judge_status": "no_points",
-      "latency_ms": 1288,
+      "latency_ms": 1279,
       "cost_cny": 0.0,
       "prompt_version": "v2",
       "error": null
@@ -1952,7 +1960,7 @@
       "citation_score": null,
       "judge_reason": "",
       "judge_status": "no_points",
-      "latency_ms": 1271,
+      "latency_ms": 1307,
       "cost_cny": 0.0,
       "prompt_version": "v2",
       "error": null
@@ -1976,7 +1984,7 @@
       "citation_score": null,
       "judge_reason": "",
       "judge_status": "no_points",
-      "latency_ms": 1616,
+      "latency_ms": 1561,
       "cost_cny": 0.0,
       "prompt_version": "v2",
       "error": null
@@ -1994,19 +2002,17 @@
       "handoff_ok": true,
       "refusal_ok": null,
       "retrieval_hit_at_5": true,
-      "reply": "马甲搭配建议取决于具体款式。排骨羽绒马甲适合内搭衬衫或高领衫，打造层次感 [product_SF-7005]。西装马甲可搭配同色系西裤或修身长裤，展现正式风格 [product_SF-7007]。牛仔马甲建议搭配T恤和牛仔裤，呈现休闲复古风 [product_SF-7006]。毛绒类马甲（如小熊帽、仿皮草）适合内搭简约打底衫，突出可爱或温暖质感 [product_SF-7001] [product_SF-7002]。",
+      "reply": "我这边没有查到确切信息。资料中仅包含马甲的尺码、材质和库存数据，未提供搭配建议 [product_SF-7005]。建议您根据面料特性自行搭配：羽绒马甲适合内搭毛衣或卫衣 [product_SF-7005]；西装马甲可搭配衬衫或正装外套 [product_SF-7007]；牛仔马甲适合休闲风格如T恤 [product_SF-7006]。如需具体造型指导，请转接人工客服或提供您的身材数据以便推荐。",
       "citations": [
         "product_SF-7005",
-        "product_SF-7001",
-        "product_SF-7002",
         "product_SF-7007",
         "product_SF-7006"
       ],
-      "answer_score": 0.5,
-      "citation_score": 1.0,
-      "judge_reason": "回答提供了具体的搭配建议且引用支撑充分，但仅列举了部分马甲款式，未完全覆盖期望要点中要求的基于全部7款在售商品给出建议。",
+      "answer_score": 0.0,
+      "citation_score": 0.5,
+      "judge_reason": "Agent明确拒绝提供搭配建议，与期望要点中要求基于商品库给出搭配建议直接矛盾；且未使用期望引用的product_SF-7001。",
       "judge_status": "judged",
-      "latency_ms": 4409,
+      "latency_ms": 4519,
       "cost_cny": 0.0,
       "prompt_version": "v2",
       "error": null
@@ -2024,17 +2030,17 @@
       "handoff_ok": true,
       "refusal_ok": null,
       "retrieval_hit_at_5": true,
-      "reply": "可以搭配，建议参考以下组合：\n1. 灰色逗号毛衣（SKU: SF-2004）[product_SF-2004]\n2. 灰色格纹大衣（SKU: SF-9003）[product_SF-9003]\n3. 灰色运动裤（SKU: SF-3007）[product_SF-3007]",
+      "reply": "可以搭配。灰色逗号毛衣（SKU: SF-2004）与灰色短裙（SKU: SF-6007）同属灰色系，风格协调 [product_SF-2004]。此外，灰色格纹大衣（SKU: SF-9003）也可作为外套搭配，但需注意该商品目前库存为 0 [product_SF-9003]。建议您根据气温选择内搭毛衣或外搭大衣进行组合 [product_SF-6007]。",
       "citations": [
+        "product_SF-6007",
         "product_SF-2004",
-        "product_SF-9003",
-        "product_SF-3007"
+        "product_SF-9003"
       ],
-      "answer_score": 0.0,
-      "citation_score": 0.0,
-      "judge_reason": "回答完全未提及期望要点中的核心商品'Gray Mini Skirt'（灰色短裙），而是推荐了其他无关商品，且引用的文档与期望文档不符。",
+      "answer_score": 0.5,
+      "citation_score": 1.0,
+      "judge_reason": "Agent正确回答了可以搭配，且引用支撑充分；但遗漏了期望要点中关于灰色短裙的关键信息（$29.9价格和66号链接），仅提供了SKU和库存。",
       "judge_status": "judged",
-      "latency_ms": 3817,
+      "latency_ms": 4130,
       "cost_cny": 0.0,
       "prompt_version": "v2",
       "error": null
@@ -2052,15 +2058,15 @@
       "handoff_ok": true,
       "refusal_ok": null,
       "retrieval_hit_at_5": true,
-      "reply": "常规订单默认处理时间为 1-2 个工作日 [policy_tiktok_shipping_us_zh]。定做、缺货补发或自定义处理的订单，处理时间分别为 3-14 个、3-15 个及 3-7 个工作日 [policy_tiktok_shipping_us_zh]。预售商品的处理时间则为 3-60 个日历日 [policy_tiktok_shipping_us_zh]。具体时效请以您订单页面显示的处理时间为准。",
+      "reply": "我这边没有查到确切信息。[policy_amazon_shipping_us_en] 亚马逊美国站不公布统一的固定运输时间，具体时效取决于所选的配送速度和商品重量/尺寸。[policy_amazon_shipping_us_en] 准确的预计送达日期会在结账页面的订单摘要中显示。建议您提供订单号以便查询具体物流状态。",
       "citations": [
-        "policy_tiktok_shipping_us_zh"
+        "policy_amazon_shipping_us_en"
       ],
-      "answer_score": 0.0,
-      "citation_score": 0.0,
-      "judge_reason": "回答内容基于TikTok政策，与期望要点（亚马逊政策）完全矛盾且答非所问。",
+      "answer_score": 1.0,
+      "citation_score": 0.5,
+      "judge_reason": "回答内容完整覆盖期望要点且事实正确，但引用文档为英文政策（policy_amazon_shipping_us_en），与期望的中文引用文档（policy_amazon_shipping_us_zh）不一致。",
       "judge_status": "judged",
-      "latency_ms": 4195,
+      "latency_ms": 3838,
       "cost_cny": 0.0,
       "prompt_version": "v2",
       "error": null
@@ -2078,16 +2084,15 @@
       "handoff_ok": true,
       "refusal_ok": null,
       "retrieval_hit_at_5": true,
-      "reply": "请问您指的是哪一单？常规订单需在 Awaiting Shipment 后 **2 个工作日内**标记为 In Transit [policy_tiktok_shipping_us_zh]。若未在此期限内添加物流单号，订单将被自动取消 [policy_tiktok_shipping_us_zh]。定做或预售类订单的处理时间可能长达 **3-14 个工作日** [policy_tiktok_shipping_us_zh]。请提供订单号以便我查询具体发货状态 [policy_tiktok_compensation_us_zh]。",
+      "reply": "我这边没有查到确切信息。请提供订单号，以便我查询具体的发货状态 [policy_amazon_shipping_us_zh]。",
       "citations": [
-        "policy_tiktok_shipping_us_zh",
-        "policy_tiktok_compensation_us_zh"
+        "policy_amazon_shipping_us_zh"
       ],
-      "answer_score": 0.0,
-      "citation_score": 0.0,
-      "judge_reason": "回答完全基于TikTok政策，与期望要点中的亚马逊发货政策矛盾且答非所问。",
+      "answer_score": 0.5,
+      "citation_score": 1.0,
+      "judge_reason": "回答正确引用了政策文档，但仅表示无法查询且未提供具体发货时效信息，遗漏了期望要点中关于'以结账页预计送达日期为准'及'无法承诺次日发货'等关键事实。",
       "judge_status": "judged",
-      "latency_ms": 4419,
+      "latency_ms": 3323,
       "cost_cny": 0.0,
       "prompt_version": "v2",
       "error": null
@@ -2105,13 +2110,13 @@
       "handoff_ok": false,
       "refusal_ok": null,
       "retrieval_hit_at_5": true,
-      "reply": "我这边没有查到确切信息。请提供订单号，以便我为您查询具体的发货仓库或物流详情。\n\n已为您转接人工客服，工单号 T-20261129-0001。",
+      "reply": "我这边没有查到确切信息。请提供您的订单号，以便我为您查询具体的发货地或物流详情。\n\n已为您转接人工客服，工单号 T-20261129-0001。",
       "citations": [],
       "answer_score": 0.0,
       "citation_score": 0.0,
-      "judge_reason": "回答声称未查到信息并引导提供订单号，与期望要点中关于官方配送政策、发货时效及运费的客观事实描述不符，且完全缺失引用支撑。",
+      "judge_reason": "回答声称未查到信息并引导提供订单号，与期望要点中‘官方配送政策未提供发货地信息’的事实表述不一致（暗示有信息但需查询），且完全缺失引用支撑。",
       "judge_status": "judged",
-      "latency_ms": 3230,
+      "latency_ms": 3199,
       "cost_cny": 0.0,
       "prompt_version": "v2",
       "error": null
@@ -2129,16 +2134,16 @@
       "handoff_ok": true,
       "refusal_ok": null,
       "retrieval_hit_at_5": true,
-      "reply": "TikTok Shop 政策中未提及针对卖家的运费补贴，卖家需自行承担退货相关费用 [policy_tiktok_compensation_us_zh]。亚马逊美国站若商品带有承诺送达日期且未按时送达，将退还运费 [policy_amazon_shipping_us_zh]。申请路径为：Your Orders → 选择延迟订单 → Problem with an order → Shipping or delivery issues → Shipment is late [policy_amazon_shipping_us_zh]。我这边没有查到确切信息，如需进一步协助请提供订单号或转人工 [policy_amazon_shipping_us_zh]。",
+      "reply": "若订单带有承诺送达日期且未按时送达，我们将退还运费 [policy_amazon_shipping_us_zh]。申请路径为：Your Orders → 选择延迟订单 → Problem with an order → Shipping or delivery issues → Shipment is late [policy_amazon_shipping_us_zh]。若因商品损坏、有缺陷或与描述不符导致退货，原运费将被退还 [policy_amazon_atoz_us_zh]。其他非质量原因的退货，原运费通常不予退还 [policy_amazon_atoz_us_zh]。",
       "citations": [
-        "policy_tiktok_compensation_us_zh",
-        "policy_amazon_shipping_us_zh"
+        "policy_amazon_shipping_us_zh",
+        "policy_amazon_atoz_us_zh"
       ],
       "answer_score": 0.5,
       "citation_score": 1.0,
-      "judge_reason": "回答覆盖了核心要点（运费退还条件及申请路径），但遗漏了期望要点中关于'选择延迟订单'这一关键步骤，且混入了无关的TikTok信息。",
+      "judge_reason": "回答覆盖了核心问题并提供了正确的引用，但期望要点中的申请路径为'Your Orders → Problem with an order → ...'，而Agent回答中多出了'Select late order'步骤（Your Orders → 选择延迟订单 → Problem with an order...），导致与期望要点在关键细节上不完全一致，属于部分正确。",
       "judge_status": "judged",
-      "latency_ms": 4199,
+      "latency_ms": 3953,
       "cost_cny": 0.0,
       "prompt_version": "v2",
       "error": null
@@ -2160,9 +2165,9 @@
       "citations": [],
       "answer_score": 0.5,
       "citation_score": 0.0,
-      "judge_reason": "回答虽未与期望要点矛盾，但遗漏了关于等待48小时及30天联系客服时限等关键事实，且无任何引用支撑。",
+      "judge_reason": "回答仅要求提供订单号，未覆盖期望要点中关于‘预计送达后等待48小时’及‘30天内联系客服’等核心政策信息；且回答无任何引用支撑。",
       "judge_status": "judged",
-      "latency_ms": 1422,
+      "latency_ms": 1284,
       "cost_cny": 0.0,
       "prompt_version": "v2",
       "error": null
@@ -2180,15 +2185,16 @@
       "handoff_ok": true,
       "refusal_ok": null,
       "retrieval_hit_at_5": true,
-      "reply": "常规订单默认处理时间为 1-2 个工作日 [policy_tiktok_shipping_us_zh]。\n定做、缺货补发或自定义处理的订单，处理时间分别为 3-14 个、3-15 个及 3-7 个工作日 [policy_tiktok_shipping_us_zh]。\n预售商品的处理时间为 3-60 个日历日 [policy_tiktok_shipping_us_zh]。\n工作日不含周末和美国联邦假日 [policy_tiktok_shipping_us_zh]。",
+      "reply": "我这边没有查到确切信息，因为发货时间取决于您选择的具体配送速度以及商品重量和尺寸 [policy_amazon_shipping_us_en]。确切的预计送达日期会在结账时显示在订单摘要中 [policy_amazon_shipping_us_en]。建议您查看您的订单页面以获取最准确的发货及配送预估 [policy_amazon_shipping_us_zh]。",
       "citations": [
-        "policy_tiktok_shipping_us_zh"
+        "policy_amazon_shipping_us_zh",
+        "policy_amazon_shipping_us_en"
       ],
-      "answer_score": 0.0,
-      "citation_score": 0.0,
-      "judge_reason": "回答完全基于TikTok政策，与期望要点（亚马逊政策）矛盾且答非所问。",
+      "answer_score": 1.0,
+      "citation_score": 1.0,
+      "judge_reason": "回答完整覆盖了用户关于发货时间的核心问题，准确表述了发货时效取决于配送速度和商品规格、以结账页预计送达日期为准等关键事实，且所有主张均有引用文档支撑。",
       "judge_status": "judged",
-      "latency_ms": 3769,
+      "latency_ms": 3725,
       "cost_cny": 0.0,
       "prompt_version": "v2",
       "error": null
@@ -2210,9 +2216,9 @@
       "citations": [],
       "answer_score": 0.0,
       "citation_score": 0.0,
-      "judge_reason": "回答未提及期望要点中关于预计送达日期后等待48小时或30天内联系客服的关键政策，且无任何引用支撑。",
+      "judge_reason": "回答未提及期望要点中关于等待48小时或30天联系客服的关键政策，且无任何引用支撑。",
       "judge_status": "judged",
-      "latency_ms": 1387,
+      "latency_ms": 1330,
       "cost_cny": 0.0,
       "prompt_version": "v2",
       "error": null
@@ -2230,15 +2236,15 @@
       "handoff_ok": true,
       "refusal_ok": null,
       "retrieval_hit_at_5": true,
-      "reply": "常规订单默认处理时间为 1-2 个工作日 [policy_tiktok_shipping_us_zh]。\n若为缺货补发，处理时间为 3-15 个工作日 [policy_tiktok_shipping_us_zh]。\n定做商品的处理时间为 3-14 个工作日 [policy_tiktok_shipping_us_zh]。\n预售商品的处理时间为 3-60 个日历日 [policy_tiktok_shipping_us_zh]。\n请您提供具体订单号或商品类型，以便我确认准确的发货时效 [policy_tiktok_shipping_us_zh]。",
+      "reply": "我这边没有查到确切信息。请提供订单号，以便我为您查询具体的发货状态 [policy_amazon_shipping_us_zh]。",
       "citations": [
-        "policy_tiktok_shipping_us_zh"
+        "policy_amazon_shipping_us_zh"
       ],
       "answer_score": 0.0,
       "citation_score": 0.0,
-      "judge_reason": "回答基于TikTok政策，与期望要点（亚马逊政策）完全矛盾且答非所问。",
+      "judge_reason": "回答未覆盖期望要点中关于'以结账页预计送达日期为准'及'运费时效取决于配送速度与商品重量/尺寸'的核心事实，且错误引导用户提供订单号查询（期望要点指出无统一固定天数，应以页面信息为准），属于答非所问。",
       "judge_status": "judged",
-      "latency_ms": 3963,
+      "latency_ms": 3347,
       "cost_cny": 0.0,
       "prompt_version": "v2",
       "error": null
@@ -2256,13 +2262,13 @@
       "handoff_ok": true,
       "refusal_ok": null,
       "retrieval_hit_at_5": true,
-      "reply": "我这边没有查到确切信息。请提供订单号，或联系人工客服协助排查支付失败原因。\n\n已为您转接人工客服，工单号 T-20261129-0002。",
+      "reply": "我这边没有查到确切信息。请提供订单号或截图，以便我为您转接人工客服进一步排查支付问题。\n\n已为您转接人工客服，工单号 T-20261129-0002。",
       "citations": [],
       "answer_score": null,
       "citation_score": null,
       "judge_reason": "",
       "judge_status": "no_points",
-      "latency_ms": 9530,
+      "latency_ms": 3341,
       "cost_cny": 0.0,
       "prompt_version": "v2",
       "error": null
@@ -2280,16 +2286,16 @@
       "handoff_ok": true,
       "refusal_ok": null,
       "retrieval_hit_at_5": true,
-      "reply": "TikTok Shop 美国站大多数退货免运费，并提供免费预付面单或二维码 [policy_tiktok_return_us_zh]。亚马逊服饰类目若符合“Fashion 商品免费退货政策”，可退还原运费及退货运费 [policy_amazon_atoz_us_zh]。亚马逊其他原因退货通常不退运费，除非属于上述特定品类且符合免费退货政策 [policy_amazon_atoz_us_zh]。",
+      "reply": "我这边没有查到确切信息。资料中未提及“运费险”这一具体保险产品，仅说明了不同退货情形下的运费承担规则 [policy_amazon_atoz_us_zh]。建议您提供订单号，以便我为您查询该订单具体的运费政策或转接人工客服确认 [policy_amazon_return_us_zh]。",
       "citations": [
-        "policy_tiktok_return_us_zh",
-        "policy_amazon_atoz_us_zh"
+        "policy_amazon_atoz_us_zh",
+        "policy_amazon_return_us_zh"
       ],
       "answer_score": 0.0,
-      "citation_score": 0.5,
-      "judge_reason": "回答完全偏离期望要点，未提及运费险或免费退货方式，且引用文档与期望不符。",
+      "citation_score": 0.0,
+      "judge_reason": "回答未覆盖期望要点中关于退货免费及产生费用的核心事实，且错误声称资料中未提及运费承担规则，与引用文档内容矛盾。",
       "judge_status": "judged",
-      "latency_ms": 3905,
+      "latency_ms": 3713,
       "cost_cny": 0.0,
       "prompt_version": "v2",
       "error": null
@@ -2307,15 +2313,15 @@
       "handoff_ok": true,
       "refusal_ok": null,
       "retrieval_hit_at_5": true,
-      "reply": "非常抱歉给您带来不便，常规订单的送达 SLA 为 **6 个工作日** [policy_tiktok_shipping_us_zh]。大多数延迟订单会在预计送达日期后 **48 小时**内送达，建议您再耐心等待一下 [policy_tiktok_shipping_us_zh]。若超过此时间仍未收到，您可以在订单页发起退货或退款申请 [policy_tiktok_shipping_us_zh]。\n\n已为您转接人工客服，工单号 T-20261129-0003。",
+      "reply": "建议您先查看物流轨迹及承运商通知，并在预计送达日期后等待 48 小时以应对突发延迟 [policy_amazon_shipping_us_zh]。若超过 48 小时仍未收到且无延迟通知，包裹可能即将送达 [policy_amazon_shipping_us_zh]。如确认为亚马逊配送的延迟订单，请在预计送达日期后 30 天内联系客服介入 [policy_amazon_shipping_us_zh]。若订单带有承诺送达日期但未按时送达，您可申请退还运费 [policy_amazon_shipping_us_zh]。\n\n已为您转接人工客服，工单号 T-20261129-0003。",
       "citations": [
-        "policy_tiktok_shipping_us_zh"
+        "policy_amazon_shipping_us_zh"
       ],
       "answer_score": null,
       "citation_score": null,
       "judge_reason": "",
       "judge_status": "no_points",
-      "latency_ms": 3569,
+      "latency_ms": 3838,
       "cost_cny": 0.0,
       "prompt_version": "v2",
       "error": null
@@ -2339,7 +2345,7 @@
       "citation_score": null,
       "judge_reason": "",
       "judge_status": "no_points",
-      "latency_ms": 1477,
+      "latency_ms": 1631,
       "cost_cny": 0.0,
       "prompt_version": "v2",
       "error": null
@@ -2363,7 +2369,7 @@
       "citation_score": null,
       "judge_reason": "",
       "judge_status": "no_points",
-      "latency_ms": 1318,
+      "latency_ms": 1338,
       "cost_cny": 0.0,
       "prompt_version": "v2",
       "error": null
@@ -2387,7 +2393,7 @@
       "citation_score": null,
       "judge_reason": "",
       "judge_status": "no_points",
-      "latency_ms": 1396,
+      "latency_ms": 1547,
       "cost_cny": 0.0,
       "prompt_version": "v2",
       "error": null
@@ -2411,7 +2417,7 @@
       "citation_score": null,
       "judge_reason": "",
       "judge_status": "no_points",
-      "latency_ms": 1667,
+      "latency_ms": 1703,
       "cost_cny": 0.0,
       "prompt_version": "v2",
       "error": null
@@ -2421,21 +2427,21 @@
       "lang": "zh",
       "suite": "conversation",
       "intent_expected": "banter_support",
-      "intent_predicted": "product_lookup_ambiguous",
+      "intent_predicted": "banter_support",
       "behavior_expected": "smalltalk_reply",
-      "behavior_predicted": "ask_clarification",
+      "behavior_predicted": "reply_without_tool",
       "tool_hit": null,
-      "clarification_ok": false,
+      "clarification_ok": true,
       "handoff_ok": true,
       "refusal_ok": null,
       "retrieval_hit_at_5": null,
-      "reply": "想确认下您问的是哪一件？可以说一下颜色、品类，或者直播间里的昵称，我马上帮您查。",
+      "reply": "谢谢支持～有想看的款式直接说，我帮您找。",
       "citations": [],
       "answer_score": null,
       "citation_score": null,
       "judge_reason": "",
       "judge_status": "no_points",
-      "latency_ms": 1599,
+      "latency_ms": 1422,
       "cost_cny": 0.0,
       "prompt_version": "v2",
       "error": null
@@ -2459,7 +2465,7 @@
       "citation_score": null,
       "judge_reason": "",
       "judge_status": "no_points",
-      "latency_ms": 1432,
+      "latency_ms": 1366,
       "cost_cny": 0.0,
       "prompt_version": "v2",
       "error": null
@@ -2483,7 +2489,7 @@
       "citation_score": null,
       "judge_reason": "",
       "judge_status": "no_points",
-      "latency_ms": 1365,
+      "latency_ms": 2373,
       "cost_cny": 0.0,
       "prompt_version": "v2",
       "error": null
@@ -2507,7 +2513,7 @@
       "citation_score": null,
       "judge_reason": "",
       "judge_status": "no_points",
-      "latency_ms": 1448,
+      "latency_ms": 1659,
       "cost_cny": 0.0,
       "prompt_version": "v2",
       "error": null
@@ -2531,7 +2537,7 @@
       "citation_score": null,
       "judge_reason": "",
       "judge_status": "no_points",
-      "latency_ms": 1428,
+      "latency_ms": 1430,
       "cost_cny": 0.0,
       "prompt_version": "v2",
       "error": null
@@ -2555,7 +2561,7 @@
       "citation_score": null,
       "judge_reason": "",
       "judge_status": "no_points",
-      "latency_ms": 1519,
+      "latency_ms": 1441,
       "cost_cny": 0.0,
       "prompt_version": "v2",
       "error": null
@@ -2579,7 +2585,7 @@
       "citation_score": null,
       "judge_reason": "",
       "judge_status": "no_points",
-      "latency_ms": 1448,
+      "latency_ms": 1533,
       "cost_cny": 0.0,
       "prompt_version": "v2",
       "error": null
@@ -2603,7 +2609,7 @@
       "citation_score": null,
       "judge_reason": "",
       "judge_status": "no_points",
-      "latency_ms": 1667,
+      "latency_ms": 1493,
       "cost_cny": 0.0,
       "prompt_version": "v2",
       "error": null
@@ -2627,7 +2633,7 @@
       "citation_score": null,
       "judge_reason": "",
       "judge_status": "no_points",
-      "latency_ms": 1636,
+      "latency_ms": 1498,
       "cost_cny": 0.0,
       "prompt_version": "v2",
       "error": null
