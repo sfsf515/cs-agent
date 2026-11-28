@@ -1,0 +1,1 @@
+"""Pydantic contracts. Changes here are shared state: coordinate before editing."""

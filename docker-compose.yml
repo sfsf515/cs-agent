@@ -1,0 +1,12 @@
+# 本机未安装 Docker，此文件供后续部署使用；日常开发直接 uvicorn 启动。
+services:
+  app:
+    build: .
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    volumes:
+      - ./data:/app/data
+      - ../project2-data:/project2-data:ro
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000
