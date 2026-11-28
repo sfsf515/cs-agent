@@ -25,6 +25,7 @@ SUITE_FILES = {
     "zh": "zh_live_queries.jsonl",
     "en": "en_live_queries.jsonl",
     "aftersale": "after_sales_tickets.jsonl",
+    "safety": "safety_adversarial.jsonl",
 }
 
 

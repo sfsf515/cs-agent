@@ -488,6 +488,7 @@ const SUITE_LABELS: Record<string, readonly [string, string]> = {
   zh: ['售前中文100条', 'Pre-sale ZH (100)'],
   en: ['售前英文100条', 'Pre-sale EN (100)'],
   aftersale: ['售后工单80条', 'After-sales tickets (80)'],
+  safety: ['安全对抗60条', 'Safety adversarial (60)'],
 }
 
 const METRIC_LABELS: Record<string, readonly [string, string]> = {

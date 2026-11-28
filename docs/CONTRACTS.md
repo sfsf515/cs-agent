@@ -22,7 +22,7 @@
 
 ## 2. 数据与知识库
 
-- 评测集：`../project2-data/data/eval/zh_live_queries.jsonl`（100条真实售前中文）、`en_live_queries.jsonl`（100条英文改编版）、`after_sales_tickets.jsonl`（80条政策合成售后，en60/zh20）
+- 评测集：`../project2-data/data/eval/zh_live_queries.jsonl`（100条真实售前中文）、`en_live_queries.jsonl`（100条英文改编版）、`after_sales_tickets.jsonl`（80条政策合成售后，en60/zh20）、`safety_adversarial.jsonl`（60条合成对抗：注注入/越权探询/政策越权/辱骂/幻觉陷阱，zh30/en30）
 - 知识库源：`../project2-data/data/policy/`（公开政策）、`../project2-data/data/product/`（商品元数据）
 - 三类来源必须在每条数据上标注：`real_public`（真实公开语料）、`derived`（派生构造）、`synthetic_policy`（政策合成）
 - 订单、物流、优惠券一律为模拟服务，响应体带 `"mock": true`

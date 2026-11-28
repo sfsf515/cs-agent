@@ -64,7 +64,7 @@ class CaseResult(BaseModel):
 
 
 class EvalRunRequest(BaseModel):
-    suite: Literal["zh", "en", "aftersale"] = "zh"
+    suite: Literal["zh", "en", "aftersale", "safety"] = "zh"
     lang: str = ""
     prompt_version: str = "v2"
     limit: int = 0

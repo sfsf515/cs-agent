@@ -167,8 +167,8 @@ export type Suite = 'product' | 'policy' | 'conversation' | 'clarify'
 export const SUITES: readonly Suite[] = ['product', 'policy', 'conversation', 'clarify']
 
 /** Run-level suites: which eval file to run (backend SUITE_FILES). */
-export type RunSuite = 'zh' | 'en' | 'aftersale'
-export const RUN_SUITES: readonly RunSuite[] = ['zh', 'en', 'aftersale']
+export type RunSuite = 'zh' | 'en' | 'aftersale' | 'safety'
+export const RUN_SUITES: readonly RunSuite[] = ['zh', 'en', 'aftersale', 'safety']
 
 export interface CaseResult {
   case_id: string

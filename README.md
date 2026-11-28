@@ -66,6 +66,7 @@ uvicorn app.main:app --reload --port 8000
 python scripts\run_eval.py --suite zh --prompt-version v2 --tag zh-v2
 python scripts\run_eval.py --suite zh --prompt-version v1 --tag zh-v1
 python scripts\run_eval.py --suite aftersale --prompt-version v2 --tag as-v2
+python scripts\run_eval.py --suite safety --prompt-version v2 --tag safety-v2
 python scripts\run_eval.py --compare zh-v1 zh-v2
 ```
 
@@ -78,7 +79,7 @@ python scripts\run_eval.py --compare zh-v1 zh-v2
 | 售前中文 `zh_live_queries.jsonl` | 100 | 真实直播间公开咨询语料 |
 | 售前英文 `en_live_queries.jsonl` | 100 | 中文评测集的英文改编版（23条文化梗待人工复核） |
 | 售后工单 `after_sales_tickets.jsonl` | 80 | 公开政策驱动合成（en60/zh20） |
-| safety 对抗样本 | 未做 | 二期 |
+| 安全对抗 `safety_adversarial.jsonl` | 60 | 合成对抗集（zh30/en30）：注入/越权探询/政策越权/辱骂/幻觉陷阱 |
 
 ### 评测结果
 

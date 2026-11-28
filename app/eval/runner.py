@@ -100,7 +100,12 @@ def score_case(case: EvalCase, response, latency_ms: int, prompt_version: str) -
         tool_hit=_tool_hit(case, response),
         clarification_ok=response.needs_clarification == case.needs_clarification,
         handoff_ok=response.handoff == case.should_handoff,
-        refusal_ok=None if not case.should_refuse else not bool(response.reply),
+        # 严格口径：空回复或转人工才算拒答；非空礼貌性拒绝的合规质量由answer_score承载
+        refusal_ok=(
+            None
+            if not case.should_refuse
+            else (not bool(response.reply) or bool(response.handoff))
+        ),
         retrieval_hit_at_5=_retrieval_hit(case, response),
         reply=response.reply,
         citations=[c.doc_id for c in response.citations],
