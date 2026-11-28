@@ -7,12 +7,13 @@ from app.schemas.tools import ToolResult, ToolSpec
 TOOLS = [
     ToolSpec(
         name="search_policy",
-        description="检索平台政策：退换货、物流时效、运费承担、补偿规则；可按市场过滤",
+        description="检索平台政策：退换货、物流时效、运费承担、补偿规则；可按平台/市场过滤",
         params_schema={
             "type": "object",
             "properties": {
                 "query": {"type": "string"},
                 "topic": {"type": "string"},
+                "platform": {"type": "string"},
                 "market": {"type": "string"},
                 "limit": {"type": "integer", "default": 5},
             },
@@ -31,7 +32,11 @@ TOPIC_TERMS = {
 
 
 def search_policy(
-    query: str, topic: str | None = None, market: str | None = None, limit: int = 5
+    query: str,
+    topic: str | None = None,
+    platform: str | None = None,
+    market: str | None = None,
+    limit: int = 5,
 ) -> ToolResult:
     from app.rag.retriever import get_retriever
 
@@ -42,7 +47,7 @@ def search_policy(
             final_query = f"{query} {' '.join(terms)}"
 
     hits = get_retriever().search(
-        final_query, top_k=limit, types=["policy"], market=market or None
+        final_query, top_k=limit, types=["policy"], platform=platform or None, market=market or None
     )
     if not hits:
         return ToolResult(ok=True, data={"query": query, "items": [], "note": "no_policy_match"})

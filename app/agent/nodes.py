@@ -269,6 +269,7 @@ def retrieve_policy(state: AgentState) -> AgentState:
         "search_policy",
         query=state.get("message", ""),
         topic=topic,
+        platform=state.get("platform"),
         market=state.get("market"),
         limit=5,
     )

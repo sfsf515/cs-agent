@@ -125,6 +125,7 @@ def run_suite(cases: list[EvalCase], prompt_version: str, *, tag: str = "run") -
 
     results: list[CaseResult] = []
     for index, case in enumerate(cases, 1):
+        platform = case.source_platform if case.source_platform in {"amazon", "tiktok"} else "amazon"
         session_id = f"eval-{tag}-{uuid.uuid4().hex[:10]}"
         started = time.perf_counter()
         try:
@@ -132,7 +133,7 @@ def run_suite(cases: list[EvalCase], prompt_version: str, *, tag: str = "run") -
                 session_id,
                 case.query,
                 lang=case.lang,
-                platform="amazon",
+                platform=platform,
                 market="US",
             )
             latency_ms = int((time.perf_counter() - started) * 1000)
