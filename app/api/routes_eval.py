@@ -100,8 +100,17 @@ def _execute(run_id: str, request: EvalRunRequest) -> None:
     try:
         cases = load_cases(path, limit=request.limit or None)
         results = run_suite(cases, request.prompt_version, tag=f"api-{run_id}")
+        from app.eval.judge import judge_suite
+
+        judge_stats = judge_suite({case.id: case for case in cases}, results)
         summary = summarize(results)
-        save_run(f"api-{run_id}", results, request.prompt_version)
+        save_run(
+            f"api-{run_id}",
+            results,
+            request.prompt_version,
+            judge_stats=judge_stats,
+            queries={case.id: case.query for case in cases},
+        )
         _store(
             EvalRunResponse(
                 run_id=run_id,

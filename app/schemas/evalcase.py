@@ -51,8 +51,12 @@ class CaseResult(BaseModel):
     handoff_ok: bool | None = None
     refusal_ok: bool | None = None
     retrieval_hit_at_5: bool | None = None
+    reply: str = ""
+    citations: list[str] = Field(default_factory=list)
     answer_score: float | None = None
     citation_score: float | None = None
+    judge_reason: str = ""
+    judge_status: str = ""
     latency_ms: int = 0
     cost_cny: float = 0.0
     prompt_version: str = ""

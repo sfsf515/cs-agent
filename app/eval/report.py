@@ -36,7 +36,14 @@ def _fmt(value) -> str:
     return str(value)
 
 
-def render_markdown(tag: str, summary: dict, failures: list[CaseResult]) -> str:
+def render_markdown(
+    tag: str,
+    results: list[CaseResult],
+    summary: dict,
+    failures: list[CaseResult],
+    judge_stats: dict | None = None,
+    queries: dict[str, str] | None = None,
+) -> str:
     lines = [f"# 评测报告 {tag}", ""]
     lines.append(f"- 生成时间：{datetime.now().isoformat(timespec='seconds')}")
     lines.append(f"- 用例数：{summary.get('cases')}")
@@ -46,6 +53,15 @@ def render_markdown(tag: str, summary: dict, failures: list[CaseResult]) -> str:
     for key, label in _METRIC_LABELS.items():
         lines.append(f"| {label} | {_fmt(summary.get(key))} |")
     lines.append("")
+    if judge_stats:
+        skipped = "、".join(f"{k}={v}" for k, v in sorted(judge_stats.get("skipped", {}).items()))
+        note = (
+            f"> 答案/引用正确率为LLM判定（{judge_stats.get('judge_model')}，判定{judge_stats.get('judged')}条"
+            f"{('；跳过：' + skipped) if skipped else ''}）。"
+            "按契约第8节，人工抽检20%与LLM判定两数分列、不合并，样本见文末附录。"
+        )
+        lines.append(note)
+        lines.append("")
     if failures:
         lines.append("## 失败用例（意图判错或转人工判错）")
         lines.append("")
@@ -57,12 +73,35 @@ def render_markdown(tag: str, summary: dict, failures: list[CaseResult]) -> str:
                 f"{row.behavior_expected or '—'} | {row.behavior_predicted or '—'} | "
                 f"{_fmt(row.clarification_ok)} | {_fmt(row.handoff_ok)} |"
             )
+    if judge_stats and judge_stats.get("judged"):
+        judged = [row for row in results if row.judge_status == "judged"]
+        lines.append("")
+        lines.append("## 人工抽检20%样本（每5条抽1条，复核结果在最后一列填写）")
+        lines.append("")
+        lines.append("| 用例 | 问题(截断) | 回答(截断) | 答案分 | 引用分 | 复核 |")
+        lines.append("|---|---|---|---|---|---|")
+        for row in judged[::5][:20]:
+            query_text = (queries or {}).get(row.case_id, "")
+            lines.append(
+                f"| {row.case_id} | {query_text[:60].replace(chr(10), ' ').replace('|', '/')} | "
+                f"{row.reply[:80].replace(chr(10), ' ').replace('|', '/')} | "
+                f"{_fmt(row.answer_score)} | {_fmt(row.citation_score)} |  |"
+            )
     lines.append("")
-    lines.append("> 答案正确率与引用正确率需要知识库答案键，当前为空时显示为 —。")
+    if judge_stats and judge_stats.get("judged"):
+        lines.append("> 未判定用例（no_points/not_applicable类）不并入答案/引用正确率。")
+    else:
+        lines.append("> 答案正确率与引用正确率需要知识库答案键与LLM-judge，当前为空时显示为 —。")
     return "\n".join(lines)
 
 
-def save_run(tag: str, results: list[CaseResult], prompt_version: str) -> Path:
+def save_run(
+    tag: str,
+    results: list[CaseResult],
+    prompt_version: str,
+    judge_stats: dict | None = None,
+    queries: dict[str, str] | None = None,
+) -> Path:
     out_dir = get_settings().data_dir / "eval_runs"
     out_dir.mkdir(parents=True, exist_ok=True)
     summary = summarize(results)
@@ -76,10 +115,11 @@ def save_run(tag: str, results: list[CaseResult], prompt_version: str) -> Path:
         "prompt_version": prompt_version,
         "generated_at": datetime.now().isoformat(timespec="seconds"),
         "summary": summary,
+        "judge": judge_stats or {},
         "results": [row.model_dump() for row in results],
     }
     json_path = out_dir / f"{tag}.json"
     json_path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
     md_path = out_dir / f"{tag}.md"
-    md_path.write_text(render_markdown(tag, summary, failures), encoding="utf-8")
+    md_path.write_text(render_markdown(tag, results, summary, failures, judge_stats, queries), encoding="utf-8")
     return json_path

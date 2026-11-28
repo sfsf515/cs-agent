@@ -102,6 +102,8 @@ def score_case(case: EvalCase, response, latency_ms: int, prompt_version: str) -
         handoff_ok=response.handoff == case.should_handoff,
         refusal_ok=None if not case.should_refuse else not bool(response.reply),
         retrieval_hit_at_5=_retrieval_hit(case, response),
+        reply=response.reply,
+        citations=[c.doc_id for c in response.citations],
         answer_score=None,
         citation_score=None,
         latency_ms=latency_ms,

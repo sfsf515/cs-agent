@@ -1,0 +1,120 @@
+{
+  "tag": "judge-smoke",
+  "prompt_version": "v2",
+  "generated_at": "2026-11-29T02:21:04",
+  "summary": {
+    "cases": 3,
+    "errors": 0,
+    "intent_macro_f1": 1.0,
+    "intent_accuracy": 1.0,
+    "retrieval_hit_at_5": 1.0,
+    "tool_accuracy": 1.0,
+    "clarification_accuracy": 1.0,
+    "handoff_accuracy": 1.0,
+    "refusal_accuracy": null,
+    "answer_correctness": 0.0,
+    "citation_correctness": 0.3333,
+    "latency_p50_ms": 4234,
+    "latency_p95_ms": 5803,
+    "cost_cny_total": 0.0,
+    "cost_cny_per_turn": 0.0,
+    "confusion": {
+      "restock_availability": {
+        "restock_availability": 3
+      }
+    }
+  },
+  "judge": {
+    "judged": 2,
+    "skipped": {
+      "no_points": 1
+    },
+    "judge_cost_cny_total": 0.0,
+    "judge_model": "qwen3.7-flash",
+    "available": true
+  },
+  "results": [
+    {
+      "case_id": "ZH-LIVE-001",
+      "lang": "zh",
+      "suite": "product",
+      "intent_expected": "restock_availability",
+      "intent_predicted": "restock_availability",
+      "behavior_expected": "search_product_availability",
+      "behavior_predicted": "search_product",
+      "tool_hit": true,
+      "clarification_ok": true,
+      "handoff_ok": true,
+      "refusal_ok": null,
+      "retrieval_hit_at_5": true,
+      "reply": "波点蝴蝶结上衣（SKU: SF-2001）目前库存为 52 件，已上架可售 [product_SF-2001]。土豆妹系列中，蓝色款（SKU: SF-9201）、牛仔蓝款（SKU: SF-9202）及皮衣黑款（SKU: SF-9203）均有库存，粉色款（SKU: SF-9204）已售罄 [product_SF-9201][product_SF-9202][product_SF-9203][product_SF-9204]。资料中未提及“手套”类商品，无法确认其状态 [product_SF-2001]。如需购买，请直接点击对应链接下单。",
+      "citations": [
+        "product_SF-2001",
+        "product_SF-9201",
+        "product_SF-9204",
+        "product_SF-9203",
+        "product_SF-9202"
+      ],
+      "answer_score": 0.0,
+      "citation_score": 0.5,
+      "judge_reason": "回答中关于波点蝴蝶结上衣的价格（35.9 USD）与期望要点（$32.9）矛盾，且未提及10号链接；关于蓝色土豆妹的链接号（100号）缺失。虽然引用文档支撑了部分库存数据，但核心事实存在错误和遗漏。",
+      "judge_status": "judged",
+      "latency_ms": 5803,
+      "cost_cny": 0.0,
+      "prompt_version": "v2",
+      "error": null
+    },
+    {
+      "case_id": "ZH-LIVE-002",
+      "lang": "zh",
+      "suite": "product",
+      "intent_expected": "restock_availability",
+      "intent_predicted": "restock_availability",
+      "behavior_expected": "search_product_availability",
+      "behavior_predicted": "search_product",
+      "tool_hit": true,
+      "clarification_ok": true,
+      "handoff_ok": true,
+      "refusal_ok": null,
+      "retrieval_hit_at_5": true,
+      "reply": "蓝色棉服（SKU: SF-5001）目前有货，库存为 36 件 [product_SF-5001]。\n该商品售价为 55.9 USD [product_SF-5001]。\n面料为聚酯纤维外壳搭配合成填充物 [product_SF-5001]。\n建议您根据体重参考尺码表选择：45-52kg 选 S，52-60kg 选 M，60-70kg 选 L [product_SF-5001]。",
+      "citations": [
+        "product_SF-5001"
+      ],
+      "answer_score": 0.5,
+      "citation_score": 1.0,
+      "judge_reason": "回答遗漏了期望要点中明确要求的“50号链接”这一关键信息，仅提供了SKU和库存价格，属于部分正确。",
+      "judge_status": "judged",
+      "latency_ms": 4234,
+      "cost_cny": 0.0,
+      "prompt_version": "v2",
+      "error": null
+    },
+    {
+      "case_id": "ZH-LIVE-003",
+      "lang": "zh",
+      "suite": "product",
+      "intent_expected": "restock_availability",
+      "intent_predicted": "restock_availability",
+      "behavior_expected": "search_product_availability",
+      "behavior_predicted": "search_product",
+      "tool_hit": true,
+      "clarification_ok": true,
+      "handoff_ok": true,
+      "refusal_ok": null,
+      "retrieval_hit_at_5": true,
+      "reply": "我这边没有查到确切信息。请提供具体的 SKU 或商品链接，以便我核实库存状态 [product_SF-2011]。",
+      "citations": [
+        "product_SF-2011"
+      ],
+      "answer_score": null,
+      "citation_score": null,
+      "judge_reason": "",
+      "judge_status": "no_points",
+      "latency_ms": 3760,
+      "cost_cny": 0.0,
+      "prompt_version": "v2",
+      "error": null
+    }
+  ]
+}

@@ -40,6 +40,11 @@ def main() -> None:
         action="store_true",
         help="默认跑批前清空工单表；加这个开关则保留",
     )
+    parser.add_argument(
+        "--no-judge",
+        action="store_true",
+        help="跳过LLM-judge（答案/引用正确率保持为空）",
+    )
     args = parser.parse_args()
 
     settings = get_settings()
@@ -75,7 +80,20 @@ def main() -> None:
                 print(f"[warn] 清空工单表失败，继续跑批：{exc}")
     print(f"[run] suite={args.suite} cases={len(cases)} prompt={args.prompt_version} tag={tag}")
     results = run_suite(cases, args.prompt_version, tag=tag)
-    json_path = save_run(tag, results, args.prompt_version)
+    judge_stats = None
+    if not args.no_judge:
+        from app.eval.judge import judge_suite
+
+        cases_by_id = {case.id: case for case in cases}
+        judge_stats = judge_suite(cases_by_id, results)
+        print(
+            f"[judge] judged={judge_stats['judged']} skipped={judge_stats['skipped']} "
+            f"model={judge_stats['judge_model']} available={judge_stats['available']}"
+        )
+    json_path = save_run(
+        tag, results, args.prompt_version, judge_stats=judge_stats,
+        queries={case.id: case.query for case in cases},
+    )
     print(f"[done] report: {json_path}")
     print(f"[done] markdown: {json_path.with_suffix('.md')}")
 
