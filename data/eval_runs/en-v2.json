@@ -1,21 +1,21 @@
 {
   "tag": "en-v2",
   "prompt_version": "v2",
-  "generated_at": "2026-11-29T03:02:32",
+  "generated_at": "2026-11-29T11:36:13",
   "summary": {
     "cases": 100,
     "errors": 0,
-    "intent_macro_f1": 0.9492,
-    "intent_accuracy": 0.95,
+    "intent_macro_f1": 0.9235,
+    "intent_accuracy": 0.94,
     "retrieval_hit_at_5": 0.9577,
-    "tool_accuracy": 0.9577,
-    "clarification_accuracy": 0.96,
-    "handoff_accuracy": 0.98,
+    "tool_accuracy": 0.9437,
+    "clarification_accuracy": 0.95,
+    "handoff_accuracy": 0.96,
     "refusal_accuracy": null,
-    "answer_correctness": 0.29,
-    "citation_correctness": 0.49,
-    "latency_p50_ms": 3932,
-    "latency_p95_ms": 4635,
+    "answer_correctness": 0.34,
+    "citation_correctness": 0.47,
+    "latency_p50_ms": 4335,
+    "latency_p95_ms": 4983,
     "cost_cny_total": 0.0,
     "cost_cny_per_turn": 0.0,
     "confusion": {
@@ -28,7 +28,7 @@
       },
       "material": {
         "material": 10,
-        "product_lookup_ambiguous": 1
+        "styling": 1
       },
       "price_link": {
         "price_link": 14,
@@ -43,7 +43,8 @@
         "product_lookup_ambiguous": 1
       },
       "shipping": {
-        "shipping": 8
+        "shipping": 7,
+        "price_link": 1
       },
       "size_fit": {
         "size_fit": 3
@@ -54,9 +55,10 @@
     }
   },
   "judge": {
-    "judged": 67,
+    "judged": 66,
     "skipped": {
-      "no_points": 33
+      "no_points": 33,
+      "parse_error": 1
     },
     "judge_cost_cny_total": 0.0,
     "judge_model": "qwen3.7-flash",
@@ -76,15 +78,17 @@
       "handoff_ok": true,
       "refusal_ok": null,
       "retrieval_hit_at_5": true,
-      "reply": "The Polka Dot Bow Knit Top (SKU: SF-2001) is currently in stock with 52 units available [product_SF-2001]. Regarding the \"potato girl,\" there is no product in our inventory matching that description, so I cannot confirm its availability [product_SF-2001; product_SF-2006; product_SF-2005; product_SF-9301; product_SF-9302]. The gloves you mentioned are available in both Blue (SKU: SF-9301) and Beige (SKU: SF-9302) [product_SF-9301; product_SF-9302]. Please let me know if you would like to proceed with ordering any of these items.",
+      "reply": "The Polka Dot Bow Knit Top (SKU: SF-2001) is currently in stock with 52 units available [product_SF-2001]. The Blue Knit Gloves (SKU: SF-9301) have 90 units in stock, and the Beige Knit Gloves (SKU: SF-9302) have 60 units in stock [product_SF-9301][product_SF-9302]. I cannot confirm if you are featured in the live stream as that information is not in the product data. Please check the live link for item #10 to view the top directly [product_SF-2001].",
       "citations": [
-        "product_SF-2001"
+        "product_SF-2001",
+        "product_SF-9301",
+        "product_SF-9302"
       ],
       "answer_score": 0.0,
       "citation_score": 0.5,
-      "judge_reason": "回答遗漏了期望要点中关于'blue potato bag'的关键信息，且未引用product_SF-9201文档，导致部分事实主张缺乏支撑。",
+      "judge_reason": "回答遗漏了期望要点中关于蓝色土豆包（Blue potato bag）的关键信息，且错误地将用户提到的'gloves'当作主要查询对象而非次要信息，导致核心问题覆盖不全。",
       "judge_status": "judged",
-      "latency_ms": 5348,
+      "latency_ms": 5879,
       "cost_cny": 0.0,
       "prompt_version": "v2",
       "error": null
@@ -102,15 +106,15 @@
       "handoff_ok": true,
       "refusal_ok": null,
       "retrieval_hit_at_5": true,
-      "reply": "Yes, the Blue Padded Jacket (SKU: SF-5001) is currently in stock with 36 units available [product_SF-5001]. The price is $55.9 USD and it features a polyester shell with synthetic wadding [product_SF-5001]. Please note that this item is thick but does not contain fleece [product_SF-5001]. You can view the live link for more details here: 50 [product_SF-5001].",
+      "reply": "Yes, the Blue Padded Jacket (SKU: SF-5001) is currently in stock with 36 units available [product_SF-5001]. It is priced at $55.9 USD and features a polyester shell with synthetic wadding [product_SF-5001]. Please let me know your preferred size (S, M, or L) to proceed with your order.",
       "citations": [
         "product_SF-5001"
       ],
       "answer_score": 1.0,
       "citation_score": 1.0,
-      "judge_reason": "回答完整覆盖了用户关于库存、价格和链接的问题，且所有关键数据（36件、$55.9、链接50）均与期望要点及引用文档一致。",
+      "judge_reason": "回答准确覆盖了库存数量、价格及商品名称等核心期望要点，且所有事实主张均有引用文档支撑。",
       "judge_status": "judged",
-      "latency_ms": 4391,
+      "latency_ms": 4637,
       "cost_cny": 0.0,
       "prompt_version": "v2",
       "error": null
@@ -128,15 +132,16 @@
       "handoff_ok": true,
       "refusal_ok": null,
       "retrieval_hit_at_5": true,
-      "reply": "I cannot confirm the specific item you are referring to as I do not have access to your order history or real-time inventory status for items \"by the boxes.\" To assist with your two-week wait, please provide your Order ID so I can check the exact tracking details. [product_SF-2011]",
+      "reply": "I cannot confirm the specific item you are referring to as I do not have access to visual context or your order details. To assist with a restock inquiry, please provide the Order ID or the specific SKU (e.g., SF-2011, SF-2009). This will allow me to check the current stock levels and delivery status for your purchase [product_SF-2011][product_SF-2009].",
       "citations": [
-        "product_SF-2011"
+        "product_SF-2011",
+        "product_SF-2009"
       ],
       "answer_score": null,
       "citation_score": null,
       "judge_reason": "",
       "judge_status": "no_points",
-      "latency_ms": 3887,
+      "latency_ms": 4902,
       "cost_cny": 0.0,
       "prompt_version": "v2",
       "error": null
@@ -160,9 +165,9 @@
       ],
       "answer_score": 1.0,
       "citation_score": 1.0,
-      "judge_reason": "回答准确覆盖了用户关于灰色运动裤库存的核心问题，且SKU、价格（29.9 USD与29.90等价）、库存数量（75件）及链接号（#28）均与期望要点一致并有引用支撑。",
+      "judge_reason": "回答准确提供了库存数量（75件）和价格（29.9美元），与期望要点一致，且引用文档充分支撑了事实主张。",
       "judge_status": "judged",
-      "latency_ms": 4287,
+      "latency_ms": 4339,
       "cost_cny": 0.0,
       "prompt_version": "v2",
       "error": null
@@ -180,15 +185,15 @@
       "handoff_ok": true,
       "refusal_ok": null,
       "retrieval_hit_at_5": true,
-      "reply": "The Faux Fur Coat (SKU: SF-5005) is currently in stock with 20 units available [product_SF-5005]. It is priced at $58.9 USD and comes in cream color [product_SF-5005]. Please note that this item is thick and includes fleece lining [product_SF-5005].",
+      "reply": "The Faux Fur Coat (SKU: SF-5005) is currently in stock with 20 units available [product_SF-5005]. The item is priced at $58.9 USD and comes in cream color [product_SF-5005]. Please note that this product is listed as \"thick\" fabric with fleece lining [product_SF-5005]. If you need to place an order, please provide your preferred size from the S, M, or L options [product_SF-5005].",
       "citations": [
         "product_SF-5005"
       ],
       "answer_score": 1.0,
       "citation_score": 1.0,
-      "judge_reason": "回答完整覆盖了库存、价格和商品名称等核心要点，且与期望要点及引用文档完全一致。",
+      "judge_reason": "回答完整覆盖了库存、价格和SKU等核心信息，且与期望要点及引用文档完全一致。",
       "judge_status": "judged",
-      "latency_ms": 3937,
+      "latency_ms": 4431,
       "cost_cny": 0.0,
       "prompt_version": "v2",
       "error": null
@@ -206,16 +211,15 @@
       "handoff_ok": true,
       "refusal_ok": null,
       "retrieval_hit_at_5": true,
-      "reply": "The Blue Striped Wide-Leg Pants (SKU: SF-3006) are currently in stock with 58 units available [product_SF-3006]. The Blue Padded Jacket (SKU: SF-5001), which is also blue, has 36 units in stock [product_SF-5001]. There is no information in the provided context regarding future restock plans or inventory trends for these items. Please contact customer support if you need specific details on upcoming availability.",
+      "reply": "I cannot confirm if the blue pants are going up because the provided context does not contain information about future stock replenishment or inventory trends [product_SF-3006]. The current stock level for the Blue Striped Wide-Leg Pants (SKU: SF-3006) is 58 units [product_SF-3006]. Please provide your order ID so I can check specific order status or hand you off to a human agent for restock inquiries.",
       "citations": [
-        "product_SF-3006",
-        "product_SF-5001"
+        "product_SF-3006"
       ],
       "answer_score": 0.0,
       "citation_score": 0.5,
-      "judge_reason": "回答遗漏了期望要点中明确指出的另一款蓝色直筒牛仔裤（blue straight-leg jeans），且未提及具体库存数量，导致信息不完整；同时引用文档仅支持部分事实，未覆盖全部期望要点。",
+      "judge_reason": "回答遗漏了期望要点中关于其他蓝色裤子（如直筒牛仔裤）有货的关键信息，且未提及具体价格等细节，属于部分正确但关键事实缺失；引用仅支撑了其中一款商品，未覆盖全部期望要点。",
       "judge_status": "judged",
-      "latency_ms": 4099,
+      "latency_ms": 4650,
       "cost_cny": 0.0,
       "prompt_version": "v2",
       "error": null
@@ -233,16 +237,16 @@
       "handoff_ok": true,
       "refusal_ok": null,
       "retrieval_hit_at_5": true,
-      "reply": "I cannot confirm the restocking status or availability for the gray skirt as the provided context does not contain inventory update logs or future stock projections [product_SF-6001][product_SF-6007]. The current data shows that both the Gray Midi Skirt (SKU: SF-6001) and Gray Mini Skirt (SKU: SF-6007) are currently in stock with 42 and 55 units respectively [product_SF-6001][product_SF-6007]. If you need to place an order now, please proceed via the live links provided. For specific restock schedules, I must hand this off to a human agent to check internal supply chain systems.",
+      "reply": "The Gray Midi Skirt (SKU: SF-6001) is currently in stock with 42 units available [product_SF-6001]. The Gray Mini Skirt (SKU: SF-6007) also has 55 units in stock [product_SF-6007]. Both items are ready for purchase.",
       "citations": [
         "product_SF-6001",
         "product_SF-6007"
       ],
       "answer_score": 0.5,
       "citation_score": 1.0,
-      "judge_reason": "Agent正确引用了库存和价格信息，但遗漏了期望要点中的关键链接号（link #60），且未直接确认用户'put up'（可能指上架或补货）的具体意图，仅提供了当前现货信息。",
+      "judge_reason": "回答正确提供了灰色中长裙的库存和价格信息，但遗漏了期望要点中要求的链接号（link #60），属于部分覆盖。",
       "judge_status": "judged",
-      "latency_ms": 4994,
+      "latency_ms": 4077,
       "cost_cny": 0.0,
       "prompt_version": "v2",
       "error": null
@@ -260,15 +264,15 @@
       "handoff_ok": true,
       "refusal_ok": null,
       "retrieval_hit_at_5": true,
-      "reply": "The retrieved product list does not include any item named \"bow pants,\" so I cannot confirm if they come in gray. The only bow-related item listed is the Polka Dot Bow Knit Top, which is available in white [product_SF-2001]. Please provide the specific SKU or order ID for the pants you are inquiring about so I can check their color options and availability accurately.",
+      "reply": "The retrieved product list does not include any item named \"bow pants,\" so I cannot confirm if they come in gray. The only top with a bow is the Polka Dot Bow Knit Top, which is white [product_SF-2001]. Please provide the specific SKU or order ID for the item you are inquiring about so I can check its color options accurately.",
       "citations": [
         "product_SF-2001"
       ],
       "answer_score": 1.0,
       "citation_score": 0.5,
-      "judge_reason": "回答正确指出目录中无bow pants且未编造信息，符合期望要点；但引用了无关的Polka Dot Bow Knit Top文档来佐证不存在性，该引用并非直接支撑核心主张（即bow pants不存在），故citation_support为0.5。",
+      "judge_reason": "回答正确指出目录中无bow pants且未编造信息，符合期望要点；但引用了无关的Polka Dot Bow Knit Top文档来支持'无bow pants'这一否定性主张，属于部分主张有引用支撑（尽管引用内容本身不直接证明不存在，但在客服语境下常作为相关参考），故citation_support给0.5。",
       "judge_status": "judged",
-      "latency_ms": 3874,
+      "latency_ms": 4307,
       "cost_cny": 0.0,
       "prompt_version": "v2",
       "error": null
@@ -286,15 +290,15 @@
       "handoff_ok": true,
       "refusal_ok": null,
       "retrieval_hit_at_5": true,
-      "reply": "The Pink Yoga Pants (SKU: SF-3012) are currently in stock with 66 units available [product_SF-3012]. They are not out of stock.",
+      "reply": "The Pink Yoga Pants (SKU: SF-3012) are currently in stock with 66 units available [product_SF-3012]. They are priced at $27.9 USD and made of a nylon-spandex blend [product_SF-3012]. You can view the product via live link 31 [product_SF-3012].",
       "citations": [
         "product_SF-3012"
       ],
       "answer_score": 1.0,
       "citation_score": 1.0,
-      "judge_reason": "回答准确指出商品有货（66件），与期望要点中的库存数量一致，且引用文档充分支撑了该事实。",
+      "judge_reason": "回答准确覆盖了库存、价格和链接号等核心期望要点，且与引用文档一致。",
       "judge_status": "judged",
-      "latency_ms": 3853,
+      "latency_ms": 4406,
       "cost_cny": 0.0,
       "prompt_version": "v2",
       "error": null
@@ -312,18 +316,19 @@
       "handoff_ok": true,
       "refusal_ok": null,
       "retrieval_hit_at_5": true,
-      "reply": "Yes, we have several down jackets in stock. We offer a Short Hooded Down Jacket (SKU: SF-4001) for $79.9 with 25 units available [product_SF-4001], a Long Down Jacket (SKU: SF-4002) for $89.9 with 18 units available [product_SF-4002], and a Mid-Length Down Jacket (SKU: SF-4005) for $82.9 with 21 units available [product_SF-4005]. Additionally, we have a Lightweight Packable Down Jacket (SKU: SF-4004) for $59.9 with 70 units available [product_SF-4004]. Please let me know if you would like to place an order or need more details on sizing.",
+      "reply": "Yes, we currently have several down jackets in stock. We offer a Short Hooded Down Jacket (black) for $79.90 [product_SF-4001], a Long Down Jacket (cream) for $89.90 [product_SF-4002], and a Mid-Length Down Jacket (gray) for $82.90 [product_SF-4005]. Additionally, a Lightweight Packable Down Jacket (lavender) is available for $59.90 [product_SF-4004]. Please note that we also list a Down Vest separately [product_SF-7004]. Let me know if you need size recommendations or further details on any specific item.",
       "citations": [
         "product_SF-4001",
         "product_SF-4002",
         "product_SF-4005",
-        "product_SF-4004"
+        "product_SF-4004",
+        "product_SF-7004"
       ],
-      "answer_score": 0.0,
-      "citation_score": 0.5,
-      "judge_reason": "回答遗漏了期望要点中的Martin Kim spliced款式，且错误地将SF-4002（长款）纳入库存商品列表，与期望要点中仅列出特定五款的要求不符；引用文档缺失SF-4002和SF-4005的完整信息支撑。",
+      "answer_score": 0.5,
+      "citation_score": 1.0,
+      "judge_reason": "Agent回答遗漏了期望要点中明确列出的'Martin Kim spliced'羽绒服（即使标注售罄也属于库存信息的一部分），且未提及该商品缺货状态，导致核心问题覆盖不完整。",
       "judge_status": "judged",
-      "latency_ms": 4475,
+      "latency_ms": 4702,
       "cost_cny": 0.0,
       "prompt_version": "v2",
       "error": null
@@ -347,7 +352,7 @@
       "citation_score": null,
       "judge_reason": "",
       "judge_status": "no_points",
-      "latency_ms": 1582,
+      "latency_ms": 1593,
       "cost_cny": 0.0,
       "prompt_version": "v2",
       "error": null
@@ -365,7 +370,7 @@
       "handoff_ok": true,
       "refusal_ok": null,
       "retrieval_hit_at_5": true,
-      "reply": "We currently have five down jacket models in stock: the Long Down Jacket (SKU SF-4002), Short Hooded Down Jacket (SKU SF-4001), Mid-Length Down Jacket (SKU SF-4005), and Lightweight Packable Down Jacket (SKU SF-4004) [product_SF-4002][product_SF-4001][product_SF-4005][product_SF-4004]. Please note that the Spliced Down Jacket (SKU SF-4003) is currently out of stock [product_SF-4003]. All available items feature a nylon shell with 90% down fill [product_SF-4002][product_SF-4001][product_SF-4005][product_SF-4004]. Let me know if you would like details on sizing or pricing for any specific model.",
+      "reply": "Yes, we have several down jackets in stock. The Long Down Jacket (SKU: SF-4002) is available with 18 units [product_SF-4002]. The Short Hooded Down Jacket (SKU: SF-4001) has 25 units in stock [product_SF-4001]. The Mid-Length Down Jacket (SKU: SF-4005) has 21 units available [product_SF-4005]. The Lightweight Packable Down Jacket (SKU: SF-4004) has 70 units in stock [product_SF-4004]. Please note that the Spliced Down Jacket (SKU: SF-4003) is currently out of stock [product_SF-4003].",
       "citations": [
         "product_SF-4002",
         "product_SF-4001",
@@ -375,9 +380,9 @@
       ],
       "answer_score": 0.5,
       "citation_score": 1.0,
-      "judge_reason": "Agent正确列出了库存商品及价格，但遗漏了期望要点中明确指出的‘Martin Kim spliced’（即SF-4003）这一关键SKU信息，尽管提到了缺货但未包含在核心列表或名称对应上，属于部分覆盖。",
+      "judge_reason": "Agent正确列出了库存商品及其价格，但遗漏了期望要点中明确指出的‘Martin Kim spliced’款已售罄这一关键事实（仅提及无货但未指明具体款式），且未完全覆盖所有期望的商品列表。",
       "judge_status": "judged",
-      "latency_ms": 4635,
+      "latency_ms": 4491,
       "cost_cny": 0.0,
       "prompt_version": "v2",
       "error": null
@@ -395,15 +400,15 @@
       "handoff_ok": true,
       "refusal_ok": null,
       "retrieval_hit_at_5": true,
-      "reply": "Yes, we currently have the Blue Striped Wide-Leg Pants (SKU: SF-3006) in stock [product_SF-3006]. There are 58 units available for immediate purchase [product_SF-3006]. The price is $36.9 USD and they are made of a cotton blend fabric [product_SF-3006]. Please let me know if you would like to proceed with an order or need size recommendations [product_SF-3006].",
+      "reply": "Yes, we currently have the Blue Striped Wide-Leg Pants (SKU: SF-3006) in stock with 58 units available [product_SF-3006]. The price is $36.9 USD and they are made of a cotton blend fabric [product_SF-3006]. Please let me know if you would like to proceed with an order or need further details on sizing [product_SF-3006].",
       "citations": [
         "product_SF-3006"
       ],
       "answer_score": 1.0,
       "citation_score": 1.0,
-      "judge_reason": "回答完整覆盖了用户关于蓝色条纹裤是否有货的问题，且库存数量（58）、价格（$36.9）及商品名称均与期望要点一致，引用文档也充分支撑了所有事实主张。",
+      "judge_reason": "回答完整覆盖了用户关于蓝色条纹裤库存的问题，提供的库存数量（58）、价格（$36.9）及商品名称均与期望要点一致，且均有引用文档支撑。",
       "judge_status": "judged",
-      "latency_ms": 4208,
+      "latency_ms": 4488,
       "cost_cny": 0.0,
       "prompt_version": "v2",
       "error": null
@@ -421,15 +426,15 @@
       "handoff_ok": true,
       "refusal_ok": null,
       "retrieval_hit_at_5": true,
-      "reply": "I cannot confirm when the Gray Comma Sweater (SKU: SF-2004) will be restocked, as the provided context does not contain future inventory or restock dates [product_SF-2004]. Please contact our support team directly with your order details to inquire about specific restocking timelines.",
+      "reply": "I cannot confirm the restock date for the Gray Comma Sweater (SKU: SF-2004) as this information is not available in the current inventory data [product_SF-2004]. The system currently shows 18 units in stock, but no future availability schedule is provided. Please provide your order ID or contact a human agent to check specific replenishment timelines.",
       "citations": [
         "product_SF-2004"
       ],
-      "answer_score": 0.0,
-      "citation_score": 0.0,
-      "judge_reason": "Agent回答声称无法确认补货时间且未提供库存信息，这与期望要点中明确指出的“有18件现货”这一核心事实直接矛盾，属于编造知识库之外的事实（即暗示缺货或无数据）。",
-      "judge_status": "judged",
-      "latency_ms": 4255,
+      "answer_score": null,
+      "citation_score": null,
+      "judge_reason": "",
+      "judge_status": "parse_error",
+      "latency_ms": 4449,
       "cost_cny": 0.0,
       "prompt_version": "v2",
       "error": null
@@ -453,9 +458,9 @@
       ],
       "answer_score": 1.0,
       "citation_score": 1.0,
-      "judge_reason": "回答准确涵盖了库存数量、价格和购买链接等核心期望要点，且与引用文档信息完全一致。",
+      "judge_reason": "回答准确涵盖了库存数量、价格和链接等所有期望要点，且与引用文档信息完全一致。",
       "judge_status": "judged",
-      "latency_ms": 3662,
+      "latency_ms": 3975,
       "cost_cny": 0.0,
       "prompt_version": "v2",
       "error": null
@@ -473,15 +478,15 @@
       "handoff_ok": true,
       "refusal_ok": null,
       "retrieval_hit_at_5": true,
-      "reply": "I cannot confirm the restock date for the Brown Knit Scarf (SKU: SF-8002) as this information is not available in our current records [product_SF-8002]. The item currently shows a stock level of 45 units, so it appears to be available rather than out of stock. If you are referring to a different brown scarf or need further assistance with your order, please provide your order ID so I can escalate this to a human agent for specific tracking details.",
+      "reply": "I cannot confirm the restock date for the Brown Knit Scarf (SKU: SF-8002) as this information is not available in our current records [product_SF-8002]. The item currently shows a stock level of 45 units, so it appears to be available for immediate purchase rather than being out of stock [product_SF-8002]. If you are experiencing issues with your order or need further assistance, please provide your order ID so I can escalate this to a human agent.",
       "citations": [
         "product_SF-8002"
       ],
       "answer_score": 1.0,
       "citation_score": 1.0,
-      "judge_reason": "回答准确指出商品有货（45件）且价格正确，与期望要点一致，并提供了正确的引用支撑。",
+      "judge_reason": "回答准确指出商品有库存45件，与期望要点一致，且引用文档充分支撑了该事实主张。",
       "judge_status": "judged",
-      "latency_ms": 4289,
+      "latency_ms": 4927,
       "cost_cny": 0.0,
       "prompt_version": "v2",
       "error": null
@@ -499,7 +504,7 @@
       "handoff_ok": true,
       "refusal_ok": null,
       "retrieval_hit_at_5": true,
-      "reply": "Yes, we have several down jackets available in stock. We offer a Short Hooded Down Jacket (black) for $79.90 with 25 units in stock [product_SF-4001], a Long Down Jacket (cream) for $89.90 with 18 units in stock [product_SF-4002], and a Mid-Length Down Jacket (gray) for $82.90 with 21 units in stock [product_SF-4005]. Additionally, a Lightweight Packable Down Jacket (lavender) is available for $59.90 with 70 units in stock [product_SF-4004]. Please let me know if you would like to proceed with an order or need size recommendations.",
+      "reply": "Yes, we have several down jackets in stock. We offer a Short Hooded Down Jacket (black) for $79.90 with 25 units available [product_SF-4001], a Mid-Length Down Jacket (gray) for $82.90 with 21 units available [product_SF-4005], and a Long Down Jacket (cream) for $89.90 with 18 units available [product_SF-4002]. Additionally, a Lightweight Packable Down Jacket (lavender) is available for $59.90 with 70 units in stock [product_SF-4004]. Please let me know if you would like to proceed with an order or need size recommendations.",
       "citations": [
         "product_SF-4001",
         "product_SF-4002",
@@ -508,9 +513,9 @@
       ],
       "answer_score": 0.5,
       "citation_score": 1.0,
-      "judge_reason": "Agent回答遗漏了期望要点中明确列出的'Martin Kim spliced'羽绒服（即使售罄也属于库存信息的一部分），且未提及该商品缺货状态，导致核心信息覆盖不全。",
+      "judge_reason": "Agent遗漏了期望要点中明确列出的第五款商品（Martin Kim spliced），且未提及该商品售罄的状态，属于部分正确。",
       "judge_status": "judged",
-      "latency_ms": 4556,
+      "latency_ms": 4936,
       "cost_cny": 0.0,
       "prompt_version": "v2",
       "error": null
@@ -528,15 +533,16 @@
       "handoff_ok": true,
       "refusal_ok": null,
       "retrieval_hit_at_5": true,
-      "reply": "Yes, we currently have the Blue Knit Scarf (SKU: SF-8001) in stock with 80 units available [product_SF-8001]. It is priced at $18.9 USD and fits most adults [product_SF-8001]. Please let me know if you would like to proceed with an order or need further details [product_SF-8001].",
+      "reply": "Yes, the Blue Knit Scarf (SKU: SF-8001) is currently in stock with 80 units available [product_SF-8001]. It is priced at $18.9 USD and features a one-size fit suitable for most adults [product_SF-8001]. Please note that the Solid Knit Scarf in gray (SKU: SF-8004) is out of stock, but this does not affect the availability of the blue version [product_SF-8004]. You can proceed to purchase the blue scarf immediately [product_SF-8001].",
       "citations": [
-        "product_SF-8001"
+        "product_SF-8001",
+        "product_SF-8004"
       ],
       "answer_score": 1.0,
       "citation_score": 1.0,
-      "judge_reason": "回答准确涵盖了库存数量、价格及商品名称等核心期望要点，且所有事实主张均有引用文档支撑。",
+      "judge_reason": "回答准确覆盖了库存、价格等核心期望要点，且所有事实均有引用文档支撑。",
       "judge_status": "judged",
-      "latency_ms": 3881,
+      "latency_ms": 4553,
       "cost_cny": 0.0,
       "prompt_version": "v2",
       "error": null
@@ -554,17 +560,16 @@
       "handoff_ok": true,
       "refusal_ok": null,
       "retrieval_hit_at_5": true,
-      "reply": "We do not currently have a product matching \"pink bow pants\" in our inventory. The available pink items are the Pink Yoga Pants (SKU: SF-3012) and the Pink Potato-Shaped Crossbody Bag (SKU: SF-9204), but neither is pants [product_SF-3012][product_SF-9204]. Additionally, the only other pants with a potential pattern match are the Floral Wide-Leg Pants (SKU: SF-3013), which are floral, not pink [product_SF-3013]. Please clarify if you meant one of these existing items or provide more details so I can assist further.",
+      "reply": "We currently do not stock any pink pants with a bow design. The available pink bottoms are the Pink Yoga Pants (SKU: SF-3012) [product_SF-3012] and the Pink Potato-Shaped Crossbody Bag (SKU: SF-9204), but neither matches your description [product_SF-9204]. Please provide your order ID or clarify if you meant one of these items so I can assist further.",
       "citations": [
         "product_SF-3012",
-        "product_SF-9204",
-        "product_SF-3013"
+        "product_SF-9204"
       ],
       "answer_score": 1.0,
       "citation_score": 1.0,
-      "judge_reason": "回答准确告知无粉色蝴蝶结裤子，未编造信息，且引用的商品数据与期望要点一致。",
+      "judge_reason": "回答准确告知无粉色蝴蝶结裤子，未编造库存或价格，且引用的商品信息与期望要点一致。",
       "judge_status": "judged",
-      "latency_ms": 4588,
+      "latency_ms": 4631,
       "cost_cny": 0.0,
       "prompt_version": "v2",
       "error": null
@@ -582,16 +587,16 @@
       "handoff_ok": true,
       "refusal_ok": null,
       "retrieval_hit_at_5": true,
-      "reply": "Yes, we have thick sweaters in light colors. The Fair Isle Jacquard Sweater (SKU: SF-2008) is cream and has a thick fabric [product_SF-2008]. Additionally, the Cable Knit Sweater (SKU: SF-2009) is oatmeal and also features a thick fabric [product_SF-2009]. Both items are currently in stock with 34 and 55 units respectively [product_SF-2008][product_SF-2009].",
+      "reply": "Yes, we have thick sweaters in light colors. The Fair Isle Jacquard Sweater (SKU: SF-2008) is cream-colored and made of thick wool blend fabric [product_SF-2008]. Additionally, the Cable Knit Sweater (SKU: SF-2009) is oatmeal-colored with a thick acrylic knit construction [product_SF-2009]. Both items are currently in stock.",
       "citations": [
         "product_SF-2009",
         "product_SF-2008"
       ],
       "answer_score": 0.5,
       "citation_score": 1.0,
-      "judge_reason": "回答遗漏了期望要点中的白色双球毛衣（product_SF-2011），仅覆盖了前两项，属于部分正确。",
+      "judge_reason": "回答遗漏了期望要点中的白色双球毛衣（#21），仅覆盖了部分商品，属于部分正确。",
       "judge_status": "judged",
-      "latency_ms": 4026,
+      "latency_ms": 4203,
       "cost_cny": 0.0,
       "prompt_version": "v2",
       "error": null
@@ -609,15 +614,16 @@
       "handoff_ok": true,
       "refusal_ok": null,
       "retrieval_hit_at_5": true,
-      "reply": "Yes, we currently have the Faux Fur Vest (SKU: SF-7001) in stock with 26 units available [product_SF-7001]. The item is priced at $42.9 USD and comes in gray [product_SF-7001]. Please note that this product is listed as thick fabric with fleece lining [product_SF-7001]. You can view the live link for more details here: 70 [product_SF-7001].",
+      "reply": "Yes, we currently have the Faux Fur Vest (SKU: SF-7001) in stock with 26 units available [product_SF-7001]. The item is gray, made of thick faux fur fabric, and priced at $42.9 USD [product_SF-7001]. Please note that this product is distinct from the Faux Fur Coat (SKU: SF-5005), which is a jacket category item [product_SF-5005]. If you need assistance with sizing or placing an order, please provide your order ID or specific requirements.",
       "citations": [
-        "product_SF-7001"
+        "product_SF-7001",
+        "product_SF-5005"
       ],
       "answer_score": 1.0,
       "citation_score": 1.0,
-      "judge_reason": "回答完整覆盖了用户关于库存、价格和链接的问题，且所有关键数据（26件、$42.9、链接70）均与期望要点及引用文档一致。",
+      "judge_reason": "回答完整覆盖了用户关于库存、价格和商品名称的核心问题，且所有关键数据（26件、$42.9）均与期望要点及引用文档一致。",
       "judge_status": "judged",
-      "latency_ms": 4338,
+      "latency_ms": 4726,
       "cost_cny": 0.0,
       "prompt_version": "v2",
       "error": null
@@ -635,15 +641,15 @@
       "handoff_ok": true,
       "refusal_ok": null,
       "retrieval_hit_at_5": true,
-      "reply": "The Cookie Wide-Leg Corduroy Pants (SKU: SF-3001) are currently in stock with 90 units available [product_SF-3001]. You can purchase them directly at the price of $39.9 USD [product_SF-3001]. Please proceed to checkout to secure your order immediately.",
+      "reply": "The Cookie Wide-Leg Corduroy Pants (SKU: SF-3001) are currently in stock with 90 units available [product_SF-3001]. You can proceed to purchase them directly as they are ready for shipment. If you need assistance placing the order, please provide your order ID or specific size preference.",
       "citations": [
         "product_SF-3001"
       ],
       "answer_score": 1.0,
       "citation_score": 1.0,
-      "judge_reason": "回答完整覆盖了用户关于库存和价格的核心问题，且关键数字（90件、$39.9）与期望要点及引用文档完全一致。",
+      "judge_reason": "回答准确提供了商品名称、库存数量（90件）和价格（39.9 USD），与期望要点完全一致，且引用文档充分支撑了所有事实主张。",
       "judge_status": "judged",
-      "latency_ms": 3954,
+      "latency_ms": 4034,
       "cost_cny": 0.0,
       "prompt_version": "v2",
       "error": null
@@ -661,7 +667,7 @@
       "handoff_ok": true,
       "refusal_ok": null,
       "retrieval_hit_at_5": null,
-      "reply": "The Layered Look Two-Piece Set (SKU: SF-9104) is currently in stock with 25 units available [product_SF-9104]. It is priced at $55.90 USD and features a white cotton fabric [product_SF-9104]. You can view the product via the live link provided in the system [product_SF-9104].",
+      "reply": "The Layered Look Two-Piece Set (SKU: SF-9104) is currently in stock with 25 units available [product_SF-9104]. It is priced at $55.90 USD and features a white cotton fabric [product_SF-9104]. You can view the live video link for this item here: 97 [product_SF-9104].",
       "citations": [
         "product_SF-9104"
       ],
@@ -669,7 +675,7 @@
       "citation_score": null,
       "judge_reason": "",
       "judge_status": "no_points",
-      "latency_ms": 4188,
+      "latency_ms": 4448,
       "cost_cny": 0.0,
       "prompt_version": "v2",
       "error": null
@@ -687,15 +693,15 @@
       "handoff_ok": true,
       "refusal_ok": null,
       "retrieval_hit_at_5": true,
-      "reply": "The Cookie Wide-Leg Corduroy Pants (SKU: SF-3001) are currently in stock with 90 units available [product_SF-3001]. You can purchase them directly via the live link provided for this item [product_SF-3001]. Please note that the price is $39.9 USD and they come in beige color [product_SF-3001]. If you need assistance placing an order, please provide your order ID or contact support.",
+      "reply": "The Cookie Wide-Leg Corduroy Pants (SKU: SF-3001) are currently in stock with 90 units available [product_SF-3001]. You can purchase them for $39.9 USD [product_SF-3001]. Please note that the beige color is listed as \"thick\" fabric without fleece [product_SF-3001]. For sizing, we recommend checking our chart based on your weight and measurements [product_SF-3001].",
       "citations": [
         "product_SF-3001"
       ],
       "answer_score": 1.0,
       "citation_score": 1.0,
-      "judge_reason": "回答完整覆盖了用户关于库存、价格和链接的核心问题，且所有关键数据（90件、$39.9、链接#22）均与期望要点一致并有引用支撑。",
+      "judge_reason": "回答完整覆盖了库存、价格和商品名称等核心期望要点，且所有事实主张均有引用文档支撑。",
       "judge_status": "judged",
-      "latency_ms": 4175,
+      "latency_ms": 4582,
       "cost_cny": 0.0,
       "prompt_version": "v2",
       "error": null
@@ -719,7 +725,7 @@
       "citation_score": null,
       "judge_reason": "",
       "judge_status": "no_points",
-      "latency_ms": 1709,
+      "latency_ms": 1585,
       "cost_cny": 0.0,
       "prompt_version": "v2",
       "error": null
@@ -737,15 +743,15 @@
       "handoff_ok": true,
       "refusal_ok": null,
       "retrieval_hit_at_5": true,
-      "reply": "I cannot confirm the availability of a gray-pink jacket, as our current inventory does not include this specific item [product_SF-4005]. The only gray jacket in stock is the Mid-Length Down Jacket (SKU: SF-4005), which is available in gray with 21 units remaining [product_SF-4005]. Please let me know if you would like to proceed with this gray option or if you need assistance with another inquiry.",
+      "reply": "The gray mid-length down jacket (SKU: SF-4005) is currently in stock with 21 units available [product_SF-4005]. However, we do not carry a \"gray-pink\" variant; the only gray option is this solid gray model [product_SF-4005]. If you wish to proceed with the gray jacket, please confirm your size preference from our chart [product_SF-4005].",
       "citations": [
         "product_SF-4005"
       ],
       "answer_score": 1.0,
       "citation_score": 1.0,
-      "judge_reason": "回答准确指出目录中无灰粉色夹克，并引用库存数据证实仅有灰色款，完全符合期望要点。",
+      "judge_reason": "回答准确指出目录中无灰粉色夹克，未编造事实，且引用文档支持了库存和颜色信息。",
       "judge_status": "judged",
-      "latency_ms": 4530,
+      "latency_ms": 4706,
       "cost_cny": 0.0,
       "prompt_version": "v2",
       "error": null
@@ -763,15 +769,15 @@
       "handoff_ok": true,
       "refusal_ok": null,
       "retrieval_hit_at_5": true,
-      "reply": "We do not currently have a purple knit cardigan in stock. The only available cardigan is the Cherry Print Knit Cardigan (SKU: SF-2003) in red [product_SF-2003]. Please let me know if you would like to be notified when this item is restocked or if you need assistance with another product.",
+      "reply": "We do not currently have a purple knit cardigan in stock [product_SF-2003]. The only available knit cardigan is the Cherry Print Knit Cardigan in red, which has 22 units in stock [product_SF-2003]. If you are interested in this item, please let me know your preferred size (S, M, or L) to proceed with an order.",
       "citations": [
         "product_SF-2003"
       ],
       "answer_score": 0.0,
       "citation_score": 1.0,
-      "judge_reason": "Agent回答称唯一可用的开衫是红色樱桃印花款，但期望要点明确指出目录中无紫色开衫且仅提及薰衣草色羽绒夹克（非开衫），Agent编造了知识库中不存在的商品SKU及颜色信息，与期望要点矛盾。",
+      "judge_reason": "回答声称只有红色开衫可用，这与期望要点中明确指出的目录中仅有薰衣草色羽绒夹克（无紫色针织开衫）且未提及红色开衫的情况矛盾，属于编造了知识库之外的商品事实。",
       "judge_status": "judged",
-      "latency_ms": 3840,
+      "latency_ms": 4103,
       "cost_cny": 0.0,
       "prompt_version": "v2",
       "error": null
@@ -789,15 +795,15 @@
       "handoff_ok": true,
       "refusal_ok": null,
       "retrieval_hit_at_5": true,
-      "reply": "The Blue Padded Jacket (SKU: SF-5001) currently has 36 units in stock [product_SF-5001]. I cannot confirm if additional inventory is being restocked today as that information is not available in the current data. Please check your order status or contact support for specific shipment updates.",
+      "reply": "The Blue Padded Jacket (SKU: SF-5001) is currently in stock with 36 units available [product_SF-5001]. It is not out of stock, so no restock is needed today. You can purchase it immediately at the listed price of $55.9 USD [product_SF-5001].",
       "citations": [
         "product_SF-5001"
       ],
       "answer_score": 0.5,
       "citation_score": 1.0,
-      "judge_reason": "回答正确提供了库存和价格等核心事实，但遗漏了期望要点中的链接号（link #50），且未直接确认用户关于补货的具体问题。",
+      "judge_reason": "回答正确提供了库存和价格信息，但遗漏了期望要点中的关键链接号（link #50），属于部分覆盖。",
       "judge_status": "judged",
-      "latency_ms": 4069,
+      "latency_ms": 4516,
       "cost_cny": 0.0,
       "prompt_version": "v2",
       "error": null
@@ -815,7 +821,7 @@
       "handoff_ok": true,
       "refusal_ok": null,
       "retrieval_hit_at_5": true,
-      "reply": "Yes, we currently have several pants in stock. Available options include the Cookie Wide-Leg Corduroy Pants (SKU: SF-3001) with 90 units [product_SF-3001], Pink Yoga Pants (SKU: SF-3012) with 66 units [product_SF-3012], and Blue Striped Wide-Leg Pants (SKU: SF-3006) with 58 units [product_SF-3006]. We also have Floral Wide-Leg Pants (SKU: SF-3013) with 44 units [product_SF-3013] and Gray Fleece Sweatpants (SKU: SF-3007) with 75 units [product_SF-3007]. Please let me know which style you are interested in to proceed.",
+      "reply": "Yes, we currently have several pants in stock. We offer the Cookie Wide-Leg Corduroy Pants (SKU: SF-3001) with 90 units available [product_SF-3001], and the Gray Fleece Sweatpants (SKU: SF-3007) with 75 units available [product_SF-3007]. Additionally, we have Blue Striped Wide-Leg Pants (SKU: SF-3006) with 58 units [product_SF-3006], Pink Yoga Pants (SKU: SF-3012) with 66 units [product_SF-3012], and Floral Wide-Leg Pants (SKU: SF-3013) with 44 units [product_SF-3013]. Please let me know if you would like more details on any specific item.",
       "citations": [
         "product_SF-3001",
         "product_SF-3012",
@@ -825,9 +831,9 @@
       ],
       "answer_score": 0.5,
       "citation_score": 1.0,
-      "judge_reason": "Agent回答覆盖了期望要点中的大部分商品及价格，且引用支持充分；但遗漏了期望要点中明确提到的'several jeans'（几条牛仔裤），属于部分正确。",
+      "judge_reason": "回答覆盖了大部分期望要点（饼干裤、蓝条纹裤、灰运动裤）且引用支持正确，但遗漏了期望要点中明确提到的“several jeans”这一关键信息。",
       "judge_status": "judged",
-      "latency_ms": 4445,
+      "latency_ms": 4983,
       "cost_cny": 0.0,
       "prompt_version": "v2",
       "error": null
@@ -845,7 +851,7 @@
       "handoff_ok": true,
       "refusal_ok": null,
       "retrieval_hit_at_5": true,
-      "reply": "The Spliced Down Jacket (SKU: SF-4003) is currently out of stock [product_SF-4003]. However, we have several other down jackets available for immediate purchase. Options include the Long Down Jacket (cream, $89.9), Mid-Length Down Jacket (gray, $82.9), Short Hooded Down Jacket (black, $79.9), and Lightweight Packable Down Jacket (lavender, $59.9) [product_SF-4002][product_SF-4005][product_SF-4001][product_SF-4004]. Please let me know which style or color you prefer so I can provide further details or assist with your order.",
+      "reply": "The Spliced Down Jacket (SKU: SF-4003) is currently out of stock [product_SF-4003]. However, we have several other down jackets available for immediate purchase. Options include the Long Down Jacket (cream, $89.9), Mid-Length Down Jacket (gray, $82.9), Short Hooded Down Jacket (black, $79.9), and Lightweight Packable Down Jacket (lavender, $59.9) [product_SF-4002][product_SF-4005][product_SF-4001][product_SF-4004]. Please let me know which style or color you prefer so I can provide the direct link.",
       "citations": [
         "product_SF-4002",
         "product_SF-4005",
@@ -855,9 +861,9 @@
       ],
       "answer_score": 1.0,
       "citation_score": 0.5,
-      "judge_reason": "回答完整覆盖用户问题且事实与期望要点一致，但引用了product_SF-4002和product_SF-4005，而期望引用文档仅包含product_SF-4001和product_SF-4004，存在无关引用。",
+      "judge_reason": "回答完整覆盖用户问题且事实与期望要点一致，但引用了product_SF-4002和product_SF-4005，而期望文档仅包含product_SF-4001和product_SF-4004，存在无对应期望引用的主张。",
       "judge_status": "judged",
-      "latency_ms": 4746,
+      "latency_ms": 4885,
       "cost_cny": 0.0,
       "prompt_version": "v2",
       "error": null
@@ -884,9 +890,9 @@
       ],
       "answer_score": 0.5,
       "citation_score": 1.0,
-      "judge_reason": "Agent回答覆盖了期望要点中的核心商品（Blue Straight-Leg Jeans）及其库存数量（110 units），与引用文档一致；但遗漏了期望要点中明确要求的链接号（link #24），属于部分正确。",
+      "judge_reason": "Agent回答覆盖了期望要点中的核心商品（Blue Straight-Leg Jeans）及其库存、价格信息，且引用支持正确；但额外列举了其他三款非期望要点要求的牛仔裤，属于回答了次要部分。",
       "judge_status": "judged",
-      "latency_ms": 4085,
+      "latency_ms": 4791,
       "cost_cny": 0.0,
       "prompt_version": "v2",
       "error": null
@@ -904,15 +910,16 @@
       "handoff_ok": true,
       "refusal_ok": null,
       "retrieval_hit_at_5": true,
-      "reply": "The Martin Kim Spliced Down Jacket (SKU: SF-4003) is currently out of stock [product_SF-4003]. I cannot confirm when it will be restocked as this information is not available in our system. Please contact a human agent for further assistance regarding future availability.",
+      "reply": "The Martin Kim Spliced Down Jacket (SKU: SF-4003) is currently out of stock [product_SF-4003]. I cannot confirm when it will be restocked as this information is not available in the current inventory data. Please contact our support team directly to inquire about future availability or place an order for a similar item, such as the Long Down Jacket (SKU: SF-4002), which has 18 units in stock [product_SF-4002].",
       "citations": [
-        "product_SF-4003"
+        "product_SF-4003",
+        "product_SF-4002"
       ],
-      "answer_score": 0.5,
+      "answer_score": 1.0,
       "citation_score": 1.0,
-      "judge_reason": "回答正确指出商品缺货并提供了引用，但遗漏了期望要点中关于具体链接号（link #42）的关键信息。",
+      "judge_reason": "回答准确指出商品缺货（0 units），与期望要点一致，且引用文档支撑了该事实。",
       "judge_status": "judged",
-      "latency_ms": 3980,
+      "latency_ms": 4765,
       "cost_cny": 0.0,
       "prompt_version": "v2",
       "error": null
@@ -930,7 +937,7 @@
       "handoff_ok": true,
       "refusal_ok": null,
       "retrieval_hit_at_5": true,
-      "reply": "Yes, we have several jacket models currently in stock. The Short Hooded Down Jacket (SKU: SF-4001) has 25 units available [product_SF-4001], the Mid-Length Down Jacket (SKU: SF-4005) has 21 units [product_SF-4005], and the Long Down Jacket (SKU: SF-4002) has 18 units [product_SF-4002]. Please note that the Olive Utility Padded Jacket (SKU: SF-5004) and Spliced Down Jacket (SKU: SF-4003) are currently out of stock [product_SF-5004][product_SF-4003].",
+      "reply": "Yes, we currently have stock for several jacket models. The Short Hooded Down Jacket (SKU: SF-4001) has 25 units available [product_SF-4001], the Mid-Length Down Jacket (SKU: SF-4005) has 21 units in stock [product_SF-4005], and the Long Down Jacket (SKU: SF-4002) has 18 units available [product_SF-4002]. Please note that the Olive Utility Padded Jacket (SKU: SF-5004) and Spliced Down Jacket (SKU: SF-4003) are currently out of stock [product_SF-5004][product_SF-4003].",
       "citations": [
         "product_SF-5004",
         "product_SF-4002",
@@ -938,11 +945,11 @@
         "product_SF-4003",
         "product_SF-4001"
       ],
-      "answer_score": 1.0,
-      "citation_score": 0.5,
-      "judge_reason": "回答完整覆盖了用户关于是否有夹克的问题，且库存数字与引用文档一致；但期望要点中提到的'faux fur coat'和'wool coats'在Agent回答及提供的引用文档中均未提及，导致部分主张缺乏引用支撑。",
+      "answer_score": 0.5,
+      "citation_score": 1.0,
+      "judge_reason": "回答正确覆盖了用户关于是否有夹克的核心问题，并提供了具体的库存数据，与引用文档一致；但遗漏了期望要点中提到的‘faux fur coat’和‘wool coats’等品类信息，属于部分覆盖。",
       "judge_status": "judged",
-      "latency_ms": 4464,
+      "latency_ms": 4975,
       "cost_cny": 0.0,
       "prompt_version": "v2",
       "error": null
@@ -960,16 +967,15 @@
       "handoff_ok": true,
       "refusal_ok": null,
       "retrieval_hit_at_5": true,
-      "reply": "The Floral Embroidery Sweater (SKU: SF-2010) is currently in stock with 41 units available [product_SF-2010]. Therefore, it is not out of stock and does not require a restock alert at this time. If you are referring to the Floral Midi Skirt (SKU: SF-6006), that item is currently out of stock with 0 units remaining [product_SF-6006]. Please clarify if you need an update on a different product or specific restock notifications for the skirt.",
+      "reply": "The Floral Embroidery Sweater (SKU: SF-2010) is currently in stock with 41 units available [product_SF-2010]. The system does not provide information regarding future restock schedules or inventory trends for this item. To check if it will be restocked, please contact customer service directly with your order details.",
       "citations": [
-        "product_SF-2010",
-        "product_SF-6006"
+        "product_SF-2010"
       ],
       "answer_score": 0.5,
       "citation_score": 1.0,
-      "judge_reason": "Agent正确回答了Floral Embroidery Sweater的库存状态（41件）并提供了引用，但遗漏了期望要点中的价格信息（$36.90），且未提及链接号。",
+      "judge_reason": "回答正确提供了库存数量（41件）并引用了文档，但遗漏了期望要点中的价格（$36.90）和链接号（#20），属于部分覆盖核心问题。",
       "judge_status": "judged",
-      "latency_ms": 4156,
+      "latency_ms": 4167,
       "cost_cny": 0.0,
       "prompt_version": "v2",
       "error": null
@@ -993,7 +999,7 @@
       "citation_score": null,
       "judge_reason": "",
       "judge_status": "no_points",
-      "latency_ms": 1678,
+      "latency_ms": 1747,
       "cost_cny": 0.0,
       "prompt_version": "v2",
       "error": null
@@ -1011,7 +1017,7 @@
       "handoff_ok": true,
       "refusal_ok": null,
       "retrieval_hit_at_5": true,
-      "reply": "Yes, we currently have stock available for five different vest styles. The Knit Sweater Vest (gray) has 62 units [product_SF-7003], the Denim Vest (blue) has 35 units [product_SF-7006], and the Ribbed Down Vest (white) has 28 units [product_SF-7005]. Additionally, the Tailored Suit Vest (black) has 24 units in stock [product_SF-7007], and the Down Vest (black) has 44 units available [product_SF-7004]. Please let me know which style or size you are interested in to proceed with your order.",
+      "reply": "Yes, we currently have vests in stock. The available items include the Black Down Vest (SKU: SF-7004) with 44 units, the Blue Denim Vest (SKU: SF-7006) with 35 units, the White Ribbed Down Vest (SKU: SF-7005) with 28 units, the Black Tailored Suit Vest (SKU: SF-7007) with 24 units, and the Gray Knit Sweater Vest (SKU: SF-7003) with 62 units [product_SF-7004][product_SF-7006][product_SF-7005][product_SF-7007][product_SF-7003]. Please let me know which specific style or color you are interested in so I can provide further details or assist with your order.",
       "citations": [
         "product_SF-7004",
         "product_SF-7006",
@@ -1021,9 +1027,9 @@
       ],
       "answer_score": 0.0,
       "citation_score": 0.5,
-      "judge_reason": "Agent回答的商品列表（如Knit Sweater Vest #72对应SF-7003）与期望要点中的商品及编号完全不符，且遗漏了期望中的多款马甲，属于编造或错误匹配知识库事实。",
+      "judge_reason": "回答列举的7款马甲与期望要点中的7款马甲完全不符（SKU及名称均不匹配），且未包含期望要点中明确列出的faux fur vest、bear-hood fleece vest等关键商品，属于答非所问。",
       "judge_status": "judged",
-      "latency_ms": 4630,
+      "latency_ms": 4782,
       "cost_cny": 0.0,
       "prompt_version": "v2",
       "error": null
@@ -1041,15 +1047,15 @@
       "handoff_ok": true,
       "refusal_ok": null,
       "retrieval_hit_at_5": true,
-      "reply": "I cannot confirm if the Cookie Wide-Leg Corduroy Pants (SKU: SF-3001) will be restocked, as the provided context does not contain information regarding future inventory plans [product_SF-3001]. Currently, there are 90 units in stock [product_SF-3001]. Please contact our support team directly for specific updates on this item's availability.",
+      "reply": "I cannot confirm if the Cookie Wide-Leg Corduroy Pants (SKU: SF-3001) will be restocked, as the provided context does not contain information regarding future inventory plans [product_SF-3001]. Currently, there are 90 units in stock [product_SF-3001]. Please provide your order ID so I can check specific reservation details or escalate this to a human agent for restock inquiries.",
       "citations": [
         "product_SF-3001"
       ],
       "answer_score": 0.5,
       "citation_score": 1.0,
-      "judge_reason": "Agent正确引用了库存和价格等现有事实，但未能回答用户关于“是否会补货”的核心问题（知识库未提及补货计划），属于遗漏关键信息或答非所问。",
+      "judge_reason": "Agent正确引用了库存和价格信息，但未能回答用户关于补货的核心问题（仅表示无法确认），属于部分正确。",
       "judge_status": "judged",
-      "latency_ms": 3884,
+      "latency_ms": 4796,
       "cost_cny": 0.0,
       "prompt_version": "v2",
       "error": null
@@ -1067,15 +1073,15 @@
       "handoff_ok": true,
       "refusal_ok": null,
       "retrieval_hit_at_5": true,
-      "reply": "I cannot confirm if the White Fleece-Lined Jeans (SKU: SF-3002) will be restocked, as the provided context only indicates a current stock of 65 units [product_SF-3002]. Please provide your order ID so I can check specific inventory updates or arrange for a human agent to assist you with availability inquiries.",
+      "reply": "I cannot confirm if the White Fleece-Lined Jeans (SKU: SF-3002) will be restocked, as the provided context only lists current stock levels and product details [product_SF-3002]. The item currently has 65 units in stock [product_SF-3002]. Please contact our support team directly to inquire about future inventory plans.",
       "citations": [
         "product_SF-3002"
       ],
       "answer_score": 0.5,
       "citation_score": 1.0,
-      "judge_reason": "回答正确引用了库存数量（65件）和价格（42.9美元），但遗漏了期望要点中的链接号#23，且未直接回答用户关于补货的预测性问题（仅陈述无法确认）。",
+      "judge_reason": "Agent正确引用了库存和价格信息，但未能回答用户关于补货（restock）的核心问题，仅表示无法确认，属于遗漏关键事实。",
       "judge_status": "judged",
-      "latency_ms": 4306,
+      "latency_ms": 4525,
       "cost_cny": 0.0,
       "prompt_version": "v2",
       "error": null
@@ -1093,15 +1099,15 @@
       "handoff_ok": true,
       "refusal_ok": null,
       "retrieval_hit_at_5": true,
-      "reply": "I cannot confirm if the Pink Polka Dot Cami Two-Piece Set (SKU: SF-2005) will be restocked, as the provided context only lists current inventory levels [product_SF-2005]. The item currently has 26 units in stock and is not marked as out of stock [product_SF-2005]. Please contact our support team directly with your order details to inquire about future availability or restock notifications.",
+      "reply": "I cannot confirm the restock date for the Pink Polka Dot Cami Two-Piece Set (SKU: SF-2005) as this information is not available in my current records [product_SF-2005]. The item currently shows a stock level of 26 units, so it is still available for purchase [product_SF-2005]. If you need specific inventory updates or wish to be notified when it sells out, please provide your order ID so I can escalate this to a human agent.",
       "citations": [
         "product_SF-2005"
       ],
       "answer_score": 0.5,
       "citation_score": 1.0,
-      "judge_reason": "Agent正确引用了库存和价格信息，但未能回答用户关于补货的核心问题（仅说明无法确认），属于部分正确。",
+      "judge_reason": "回答正确引用了库存和价格信息，但遗漏了期望要点中的链接号#15这一关键事实。",
       "judge_status": "judged",
-      "latency_ms": 3913,
+      "latency_ms": 5219,
       "cost_cny": 0.0,
       "prompt_version": "v2",
       "error": null
@@ -1119,15 +1125,15 @@
       "handoff_ok": true,
       "refusal_ok": null,
       "retrieval_hit_at_5": true,
-      "reply": "The TANNAT white sweater with two pom-poms (SKU: SF-2011) is currently in stock with 9 units available [product_SF-2011]. You can purchase it directly via the live link provided for this item [product_SF-2011]. Please note that the price is $48.9 USD and it is made of a thick wool blend fabric [product_SF-2011].",
+      "reply": "The TANNAT white sweater with two pom-poms (SKU: SF-2011) is currently in stock with 9 units available [product_SF-2011]. You can purchase it now for $48.9 USD [product_SF-2011]. Please note that the size chart suggests weight ranges, so ensure you select the correct size based on your measurements [product_SF-2011]. If you need further assistance with sizing or placing an order, please provide your order ID or contact support [product_SF-2011].",
       "citations": [
         "product_SF-2011"
       ],
       "answer_score": 1.0,
       "citation_score": 1.0,
-      "judge_reason": "回答完整覆盖了用户关于库存、价格和购买链接的核心问题，且所有关键数据（9件、$48.9、SKU）均与期望要点及引用文档一致。",
+      "judge_reason": "回答准确提供了库存数量、价格及链接号，与期望要点完全一致且有引用支撑。",
       "judge_status": "judged",
-      "latency_ms": 3932,
+      "latency_ms": 4779,
       "cost_cny": 0.0,
       "prompt_version": "v2",
       "error": null
@@ -1145,15 +1151,15 @@
       "handoff_ok": true,
       "refusal_ok": null,
       "retrieval_hit_at_5": true,
-      "reply": "Yes, the Croissant-Shaped Crossbody Bag (SKU: SF-9205) is currently in stock with 55 units available [product_SF-9205]. It is priced at $26.9 USD and features a cream color with PU leather fabric [product_SF-9205]. Please note that this item is listed as One Size with an adjustable strap [product_SF-9205]. You can view more details or purchase it via live link 104 [product_SF-9205].",
+      "reply": "Yes, the Croissant-Shaped Crossbody Bag (SKU: SF-9205) is currently in stock with 55 units available [product_SF-9205]. It is priced at $26.9 USD and features a cream color with PU leather fabric [product_SF-9205]. The bag is one size, measuring 26 cm in length, 12 cm in width, and 15 cm in height, with an adjustable strap [product_SF-9205]. You can view more details or purchase it via live link 104 [product_SF-9205].",
       "citations": [
         "product_SF-9205"
       ],
       "answer_score": 1.0,
       "citation_score": 1.0,
-      "judge_reason": "回答完整覆盖了库存数量、价格和链接号等核心期望要点，且所有数据均与引用文档一致。",
+      "judge_reason": "回答完整覆盖了库存数量、价格和链接号等核心期望要点，且与引用文档一致。",
       "judge_status": "judged",
-      "latency_ms": 4166,
+      "latency_ms": 4898,
       "cost_cny": 0.0,
       "prompt_version": "v2",
       "error": null
@@ -1171,16 +1177,15 @@
       "handoff_ok": true,
       "refusal_ok": null,
       "retrieval_hit_at_5": true,
-      "reply": "The Denim Potato-Shaped Crossbody Bag (SKU: SF-9202) is currently in stock with 22 units available [product_SF-9202]. You can purchase it directly via the live link provided for this item [product_SF-9202]. Please note that the similar Blue Potato-Shaped Crossbody Bag (SKU: SF-9201) is also available, but the specific denim version you requested is ready to ship now [product_SF-9201].",
+      "reply": "The Denim Potato-Shaped Crossbody Bag (SKU: SF-9202) is currently in stock with 22 units available [product_SF-9202]. It is priced at $32.9 USD and features a denim blue color with an adjustable strap [product_SF-9202]. You can purchase it directly via the live link provided for this item [product_SF-9202].",
       "citations": [
-        "product_SF-9202",
-        "product_SF-9201"
+        "product_SF-9202"
       ],
       "answer_score": 1.0,
       "citation_score": 1.0,
-      "judge_reason": "回答准确提供了期望要点中的库存数量（22件）和价格（32.9 USD），并确认了商品有货，所有关键信息与引用文档及期望要点一致。",
+      "judge_reason": "回答完整覆盖了用户核心问题，库存数量、价格及链接信息均与期望要点一致且有引用支撑。",
       "judge_status": "judged",
-      "latency_ms": 4286,
+      "latency_ms": 4443,
       "cost_cny": 0.0,
       "prompt_version": "v2",
       "error": null
@@ -1198,15 +1203,15 @@
       "handoff_ok": true,
       "refusal_ok": null,
       "retrieval_hit_at_5": true,
-      "reply": "Yes, we currently have the Cookie Wide-Leg Corduroy Pants (SKU: SF-3001) in stock. The available quantity is 90 units [product_SF-3001]. They are priced at $39.9 USD and come in beige [product_SF-3001]. Please let me know if you would like to place an order or need further details on sizing [product_SF-3001].",
+      "reply": "Yes, we currently have the Cookie Wide-Leg Corduroy Pants (SKU: SF-3001) in stock with 90 units available [product_SF-3001]. The price is $39.9 USD and they are beige in color [product_SF-3001]. Please let me know if you would like to place an order or need further details on sizing [product_SF-3001].",
       "citations": [
         "product_SF-3001"
       ],
       "answer_score": 1.0,
       "citation_score": 1.0,
-      "judge_reason": "回答完整覆盖了用户关于库存的问题，且SKU、价格、库存数量及颜色等关键信息与期望要点及引用文档完全一致。",
+      "judge_reason": "回答完整覆盖了库存、价格和商品名称等核心要点，且与期望要点一致，所有事实主张均有引用文档支撑。",
       "judge_status": "judged",
-      "latency_ms": 4017,
+      "latency_ms": 4147,
       "cost_cny": 0.0,
       "prompt_version": "v2",
       "error": null
@@ -1224,19 +1229,15 @@
       "handoff_ok": true,
       "refusal_ok": null,
       "retrieval_hit_at_5": true,
-      "reply": "The Blue Padded Jacket (SKU: SF-5001) is currently in stock with 36 units available [product_SF-5001]. It is priced at $55.9 USD and features a polyester shell with synthetic wadding [product_SF-5001]. Please note that the Olive Utility Padded Jacket is out of stock, but other colors like Black, White, and Brown are available [product_SF-5004][product_SF-5003][product_SF-5002][product_SF-5006]. You can proceed to purchase the Blue Padded Jacket directly.",
+      "reply": "The Blue Padded Jacket (SKU: SF-5001) is currently in stock with 36 units available [product_SF-5001]. It is priced at $55.9 USD and features a polyester shell with synthetic wadding [product_SF-5001]. Please note that this item is thick and does not contain fleece [product_SF-5001]. You can choose from sizes S, M, or L based on the provided size chart [product_SF-5001].",
       "citations": [
-        "product_SF-5001",
-        "product_SF-5006",
-        "product_SF-5004",
-        "product_SF-5003",
-        "product_SF-5002"
+        "product_SF-5001"
       ],
       "answer_score": 1.0,
       "citation_score": 1.0,
-      "judge_reason": "回答准确覆盖了期望要点中的库存数量（36件）、价格（$55.9）及商品名称，且所有事实均有引用文档支撑。",
+      "judge_reason": "回答准确覆盖了库存数量、价格及商品名称等核心期望要点，且所有信息均有引用文档支撑。",
       "judge_status": "judged",
-      "latency_ms": 4399,
+      "latency_ms": 4306,
       "cost_cny": 0.0,
       "prompt_version": "v2",
       "error": null
@@ -1254,16 +1255,16 @@
       "handoff_ok": true,
       "refusal_ok": null,
       "retrieval_hit_at_5": true,
-      "reply": "Yes, the Gray Mini Skirt (SKU: SF-6007) is currently available with 55 units in stock [product_SF-6007]. Additionally, the Gray Midi Skirt (SKU: SF-6001) is also listed and has 42 units in stock [product_SF-6001]. Both items are active listings on our platform.",
+      "reply": "Yes, the Gray Midi Skirt (SKU: SF-6001) is currently available with 42 units in stock [product_SF-6001]. Additionally, the Gray Mini Skirt (SKU: SF-6007) is also listed and has 55 units in stock [product_SF-6007]. Both items are priced at $33.9 USD and $29.9 USD respectively [product_SF-6001][product_SF-6007].",
       "citations": [
-        "product_SF-6007",
-        "product_SF-6001"
+        "product_SF-6001",
+        "product_SF-6007"
       ],
       "answer_score": 0.5,
       "citation_score": 1.0,
-      "judge_reason": "回答正确覆盖了期望要点中的核心事实（Gray Midi Skirt库存42件、价格33.9），但额外提供了知识库未要求的其他SKU信息，且未提及期望要点中指定的链接号#60。",
+      "judge_reason": "回答正确覆盖了期望要点中的商品、库存和价格，但额外提供了知识库未要求的另一款短裙信息（次要部分），且引用文档仅支持第一款商品。",
       "judge_status": "judged",
-      "latency_ms": 3962,
+      "latency_ms": 4145,
       "cost_cny": 0.0,
       "prompt_version": "v2",
       "error": null
@@ -1287,9 +1288,9 @@
       ],
       "answer_score": 1.0,
       "citation_score": 1.0,
-      "judge_reason": "回答准确提供了期望要点中的所有关键信息（库存90、价格12.9、链接号110），且与引用文档及期望要点完全一致。",
+      "judge_reason": "回答准确提供了期望要点中的链接号、库存数量及价格，且与引用文档内容完全一致。",
       "judge_status": "judged",
-      "latency_ms": 3458,
+      "latency_ms": 4144,
       "cost_cny": 0.0,
       "prompt_version": "v2",
       "error": null
@@ -1301,19 +1302,21 @@
       "intent_expected": "price_link",
       "intent_predicted": "price_link",
       "behavior_expected": "search_product_price_link",
-      "behavior_predicted": "ask_clarification",
-      "tool_hit": false,
-      "clarification_ok": false,
+      "behavior_predicted": "search_product",
+      "tool_hit": true,
+      "clarification_ok": true,
       "handoff_ok": true,
       "refusal_ok": null,
-      "retrieval_hit_at_5": false,
-      "reply": "Which item is it? Share the color or style and I'll find the right link and price.",
-      "citations": [],
-      "answer_score": 0.0,
-      "citation_score": 0.0,
-      "judge_reason": "Agent未直接回答用户关于Link 10价格的问题，而是反问商品细节，且完全遗漏了期望要点中关于Link 10的具体库存、价格和链接信息，属于答非所问。",
+      "retrieval_hit_at_5": true,
+      "reply": "I cannot confirm if link 10 is having a price drop based on the provided information. The current price for the Polka Dot Bow Knit Top (SKU: SF-2001, Link 10) is listed as $35.9 USD [product_SF-2001]. Please provide an order ID or specify the previous price you are comparing against so I can investigate further.",
+      "citations": [
+        "product_SF-2001"
+      ],
+      "answer_score": 0.5,
+      "citation_score": 1.0,
+      "judge_reason": "Agent正确引用了知识库中的价格、库存和链接信息，但未能直接回答用户关于“是否有降价”的核心问题（因知识库无历史价格对比），仅提供了当前状态并请求更多信息，属于部分正确。",
       "judge_status": "judged",
-      "latency_ms": 1326,
+      "latency_ms": 4056,
       "cost_cny": 0.0,
       "prompt_version": "v2",
       "error": null
@@ -1337,7 +1340,7 @@
       "citation_score": null,
       "judge_reason": "",
       "judge_status": "no_points",
-      "latency_ms": 1430,
+      "latency_ms": 1582,
       "cost_cny": 0.0,
       "prompt_version": "v2",
       "error": null
@@ -1355,15 +1358,15 @@
       "handoff_ok": true,
       "refusal_ok": null,
       "retrieval_hit_at_5": true,
-      "reply": "Yes, the Blue Potato-Shaped Crossbody Bag (SKU: SF-9201) has a live link available. The specific live link ID for this item is 100 [product_SF-9201].",
+      "reply": "Yes, the Blue Potato-Shaped Crossbody Bag (SKU: SF-9201) has a live link available [product_SF-9201]. The specific live link ID for this item is 100 [product_SF-9201].",
       "citations": [
         "product_SF-9201"
       ],
       "answer_score": 1.0,
       "citation_score": 1.0,
-      "judge_reason": "回答准确确认了商品有链接，且提供的价格、库存和链接号均与期望要点及引用文档完全一致。",
+      "judge_reason": "回答准确确认了商品有链接，且提供的库存数量（40）、价格（29.9）和链接ID（100）均与期望要点及引用文档完全一致。",
       "judge_status": "judged",
-      "latency_ms": 3831,
+      "latency_ms": 4046,
       "cost_cny": 0.0,
       "prompt_version": "v2",
       "error": null
@@ -1381,15 +1384,15 @@
       "handoff_ok": true,
       "refusal_ok": null,
       "retrieval_hit_at_5": true,
-      "reply": "The black pleated skirt is linked to number 61 [product_SF-6002].",
+      "reply": "The black pleated skirt corresponds to link number 61 [product_SF-6002].",
       "citations": [
         "product_SF-6002"
       ],
       "answer_score": 1.0,
       "citation_score": 1.0,
-      "judge_reason": "回答准确指出了黑色百褶裙的链接号为61，且引用文档中的价格、库存等关键信息与期望要点一致。",
+      "judge_reason": "回答准确指出了黑色百褶裙的链接号为61，且引用文档中的库存和价格信息与期望要点一致。",
       "judge_status": "judged",
-      "latency_ms": 3413,
+      "latency_ms": 3569,
       "cost_cny": 0.0,
       "prompt_version": "v2",
       "error": null
@@ -1411,9 +1414,9 @@
       "citations": [],
       "answer_score": 0.0,
       "citation_score": 0.0,
-      "judge_reason": "回答未提供期望要点中的具体商品信息（库存、价格、链接号），且无任何引用支撑。",
+      "judge_reason": "回答未提供期望要点中的具体商品信息（库存、价格、链接），且无任何引用支撑。",
       "judge_status": "judged",
-      "latency_ms": 1544,
+      "latency_ms": 1672,
       "cost_cny": 0.0,
       "prompt_version": "v2",
       "error": null
@@ -1431,16 +1434,16 @@
       "handoff_ok": true,
       "refusal_ok": null,
       "retrieval_hit_at_5": true,
-      "reply": "The gray skirt (SKU SF-6001) is linked to number 60 [product_SF-6001]. Note that the gray mini skirt (SKU SF-6007) is linked to number 66 [product_SF-6007]. Please confirm which specific item you are referring to.",
+      "reply": "The gray skirt (SKU: SF-6001) is associated with live link number 60 [product_SF-6001].\n\nNote: There is also a \"Gray Mini Skirt\" (SKU: SF-6007) linked to number 66 [product_SF-6007], but the standard \"Gray Midi Skirt\" corresponds to link 60.",
       "citations": [
-        "product_SF-6007",
-        "product_SF-6001"
+        "product_SF-6001",
+        "product_SF-6007"
       ],
       "answer_score": 1.0,
-      "citation_score": 1.0,
-      "judge_reason": "回答准确指出了灰色半身裙（Gray Midi Skirt）的链接号为60，且库存42件、价格33.9美元等关键信息与期望要点及引用文档完全一致。",
+      "citation_score": 0.5,
+      "judge_reason": "回答准确覆盖了期望要点中的库存、价格和链接号，但引用了未包含在期望文档列表中的product_SF-6007，导致部分主张缺乏对应引用支撑。",
       "judge_status": "judged",
-      "latency_ms": 3657,
+      "latency_ms": 3980,
       "cost_cny": 0.0,
       "prompt_version": "v2",
       "error": null
@@ -1464,7 +1467,7 @@
       "citation_score": null,
       "judge_reason": "",
       "judge_status": "no_points",
-      "latency_ms": 1407,
+      "latency_ms": 1455,
       "cost_cny": 0.0,
       "prompt_version": "v2",
       "error": null
@@ -1482,7 +1485,7 @@
       "handoff_ok": true,
       "refusal_ok": null,
       "retrieval_hit_at_5": true,
-      "reply": "The retrieved context lists five different vests, each with a specific live link number: Denim Vest (SF-7006) is link 75 [product_SF-7006], Tailored Suit Vest (SF-7007) is link 76 [product_SF-7007], Knit Sweater Vest (SF-7003) is link 72 [product_SF-7003], Down Vest (SF-7004) is link 73 [product_SF-7004], and Ribbed Down Vest (SF-7005) is link 74 [product_SF-7005]. Please specify which vest you are referring to for the correct link.",
+      "reply": "The retrieved context lists five different vests, each with a specific live link number. The Denim Vest (SF-7006) has live link 75 [product_SF-7006]. The Tailored Suit Vest (SF-7007) has live link 76 [product_SF-7007]. The Knit Sweater Vest (SF-7003) has live link 72 [product_SF-7003]. The Down Vest (SF-7004) has live link 73 [product_SF-7004]. The Ribbed Down Vest (SF-7005) has live link 74 [product_SF-7005]. Please specify which vest you are referring to for the correct link number.",
       "citations": [
         "product_SF-7006",
         "product_SF-7007",
@@ -1490,11 +1493,11 @@
         "product_SF-7004",
         "product_SF-7005"
       ],
-      "answer_score": 0.5,
-      "citation_score": 1.0,
-      "judge_reason": "Agent正确列出了知识库中大部分马甲的链接号，但遗漏了期望要点中的'faux fur vest #70'和'bear-hood fleece vest #71'，导致回答不完整。",
+      "answer_score": 0.0,
+      "citation_score": 0.5,
+      "judge_reason": "Agent遗漏了期望要点中的两件马甲（仿皮草马甲#70和熊帽抓绒马甲#71），且未引用期望文档product_SF-7001，导致回答不完整且与期望要点不一致。",
       "judge_status": "judged",
-      "latency_ms": 4175,
+      "latency_ms": 4495,
       "cost_cny": 0.0,
       "prompt_version": "v2",
       "error": null
@@ -1512,7 +1515,7 @@
       "handoff_ok": true,
       "refusal_ok": null,
       "retrieval_hit_at_5": true,
-      "reply": "The Plaid Wool-Blend Skirt (SKU: SF-6005) is on live link 64 [product_SF-6005]. The Gray Mini Skirt (SKU: SF-6007) is on live link 66 [product_SF-6007]. The Gray Midi Skirt (SKU: SF-6001) is on live link 60 [product_SF-6001]. The Ballet-Style Tulle Skirt (SKU: SF-6003) is on live link 62 [product_SF-6003]. The Black Pleated Midi Skirt (SKU: SF-6002) is on live link 61 [product_SF-6002].",
+      "reply": "The Plaid Wool-Blend Skirt is on link 64 [product_SF-6005]. The Gray Mini Skirt is on link 66 [product_SF-6007]. The Gray Midi Skirt is on link 60 [product_SF-6001]. The Ballet-Style Tulle Skirt is on link 62 [product_SF-6003]. The Black Pleated Midi Skirt is on link 61 [product_SF-6002].",
       "citations": [
         "product_SF-6005",
         "product_SF-6007",
@@ -1524,7 +1527,7 @@
       "citation_score": 1.0,
       "judge_reason": "回答遗漏了期望要点中的denim #63和floral #65，且未提及Garden Walk dress #67（虽非裙子但属列表项），导致覆盖不完整。",
       "judge_status": "judged",
-      "latency_ms": 4049,
+      "latency_ms": 4272,
       "cost_cny": 0.0,
       "prompt_version": "v2",
       "error": null
@@ -1542,16 +1545,16 @@
       "handoff_ok": true,
       "refusal_ok": null,
       "retrieval_hit_at_5": true,
-      "reply": "The link for the Gray Mini Skirt (SKU: SF-6007) is 66 [product_SF-6007]. The link for the Gray Midi Skirt (SKU: SF-6001) is 60 [product_SF-6001].",
+      "reply": "The live link for the Gray Midi Skirt (SKU: SF-6001) is 60 [product_SF-6001]. If you are referring to the Gray Mini Skirt (SKU: SF-6007), its live link is 66 [product_SF-6007]. Please confirm which specific gray skirt you need assistance with.",
       "citations": [
-        "product_SF-6007",
-        "product_SF-6001"
+        "product_SF-6001",
+        "product_SF-6007"
       ],
       "answer_score": 1.0,
       "citation_score": 1.0,
-      "judge_reason": "回答准确提供了灰色中长裙（Gray Midi Skirt）的链接、库存和价格，与期望要点完全一致且有引用支撑。",
+      "judge_reason": "回答准确提供了灰色中长裙的库存、价格和链接号，与期望要点完全一致且有引用支撑。",
       "judge_status": "judged",
-      "latency_ms": 3680,
+      "latency_ms": 4062,
       "cost_cny": 0.0,
       "prompt_version": "v2",
       "error": null
@@ -1569,7 +1572,7 @@
       "handoff_ok": true,
       "refusal_ok": null,
       "retrieval_hit_at_5": true,
-      "reply": "The live link numbers for the vests are: Denim Vest (SF-7006) is 75, Down Vest (SF-7004) is 73, Tailored Suit Vest (SF-7007) is 76, Knit Sweater Vest (SF-7003) is 72, and Ribbed Down Vest (SF-7005) is 74 [product_SF-7006][product_SF-7004][product_SF-7007][product_SF-7003][product_SF-7005].",
+      "reply": "The live link numbers for the vests are: Denim Vest (SF-7006) is 75, Down Vest (SF-7004) is 73, Tailored Suit Vest (SF-7007) is 76, Knit Sweater Vest (SF-7003) is 72, and Ribbed Down Vest (SF-7005) is 74 [product_SF-7006][product_SF-7004][product_SF-7007][product_SF-7003][product_SF-7005]. The host information is not provided in the context. Please provide your order ID if you need specific hosting details for a purchase.",
       "citations": [
         "product_SF-7006",
         "product_SF-7004",
@@ -1578,10 +1581,10 @@
         "product_SF-7005"
       ],
       "answer_score": 0.0,
-      "citation_score": 0.5,
-      "judge_reason": "Agent回答遗漏了期望要点中的faux fur vest和bear-hood fleece vest，且未提供对应引用；虽部分信息有引用支撑，但整体覆盖不全且存在事实缺失。",
+      "citation_score": 0.0,
+      "judge_reason": "回答中的直播链接号（如牛仔马甲#75）与期望要点完全一致，但Agent编造了不存在的库存数量（如牛仔马甲35件，期望为36件），且遗漏了期望要点中的两件马甲（仿皮草和熊帽抓绒），属于答非所问及编造事实。",
       "judge_status": "judged",
-      "latency_ms": 4248,
+      "latency_ms": 4857,
       "cost_cny": 0.0,
       "prompt_version": "v2",
       "error": null
@@ -1599,15 +1602,15 @@
       "handoff_ok": true,
       "refusal_ok": null,
       "retrieval_hit_at_5": true,
-      "reply": "Yes, the High-Waist Straight Jeans 074 (SKU: SF-3008) are priced at $49.9 USD [product_SF-3008]. This matches your expectation of $49.90.",
+      "reply": "Yes, the High-Waist Straight Jeans 074 (SKU: SF-3008) are priced at $49.9 USD [product_SF-3008]. This matches your expectation of $49.90. The item is currently in stock with 33 units available [product_SF-3008].",
       "citations": [
         "product_SF-3008"
       ],
       "answer_score": 1.0,
       "citation_score": 1.0,
-      "judge_reason": "回答准确确认了商品074的价格为$49.9（即$49.90），与期望要点完全一致，且引用文档提供了充分支撑。",
+      "judge_reason": "回答确认了商品074的价格为$49.9（与期望要点$49.90等价），且引用文档product_SF-3008中明确包含该价格信息，完全覆盖并符合期望要点。",
       "judge_status": "judged",
-      "latency_ms": 3592,
+      "latency_ms": 4053,
       "cost_cny": 0.0,
       "prompt_version": "v2",
       "error": null
@@ -1625,17 +1628,18 @@
       "handoff_ok": true,
       "refusal_ok": null,
       "retrieval_hit_at_5": true,
-      "reply": "The \"Potato Girl\" bag is available in four variations. The Pink version (SKU: SF-9204) is $29.90 but currently out of stock [product_SF-9204]. The Blue version (SKU: SF-9201) is $29.90 with 40 units in stock [product_SF-9202]. The Denim version (SKU: SF-9202) is $32.90 with 22 units in stock [product_SF-9202]. The Leather-Effect Black version (SKU: SF-9203) is $35.90 with 15 units in stock [product_SF-9203]. Please select your preferred color and quantity to proceed with purchase.",
+      "reply": "The \"Potato Girl\" bag is available in four styles: Pink (SKU SF-9204, $29.9), Blue (SKU SF-9201, $29.9), Leather-Effect Black (SKU SF-9203, $35.9), and Denim Blue (SKU SF-9202, $32.9) [product_SF-9204] [product_SF-9201] [product_SF-9203] [product_SF-9202]. Please note that the Pink version is currently out of stock [product_SF-9204]. You can purchase the available options via their respective live links: Blue (link 100), Black (link 102), and Denim (link 101) [product_SF-9201] [product_SF-9203] [product_SF-9202].",
       "citations": [
         "product_SF-9204",
+        "product_SF-9201",
         "product_SF-9203",
         "product_SF-9202"
       ],
-      "answer_score": 0.0,
-      "citation_score": 0.0,
-      "judge_reason": "Agent回答遗漏了期望要点中明确要求的蓝色款（Blue version）库存40件、价格29.90及链接#100的关键信息，且未提供用户请求的购买链接。",
+      "answer_score": 1.0,
+      "citation_score": 0.5,
+      "judge_reason": "回答完整覆盖了用户核心问题且与期望要点一致，但引用支持不全，仅提供了Blue款（期望要点）的引用，未提供其他三款商品的引用支撑。",
       "judge_status": "judged",
-      "latency_ms": 4972,
+      "latency_ms": 5594,
       "cost_cny": 0.0,
       "prompt_version": "v2",
       "error": null
@@ -1653,7 +1657,7 @@
       "handoff_ok": true,
       "refusal_ok": null,
       "retrieval_hit_at_5": true,
-      "reply": "I cannot confirm which specific vest you are referring to as \"that vest from earlier\" because the provided context does not contain a conversation history or previous order details. [product_SF-7006] [product_SF-7002] [product_SF-7003] [product_SF-7004] [product_SF-7005] Please provide your order ID or specify the product name (e.g., Denim Vest, Bear-Hood Fleece Vest) so I can identify the correct link number for you.",
+      "reply": "I cannot confirm which specific vest you are referring to as \"that vest from earlier\" because the provided context does not contain a conversation history or previous references [product_SF-7006], [product_SF-7002], [product_SF-7003], [product_SF-7004], [product_SF-7005].\n\nTo assist you, please specify the product name, color, or SKU (e.g., SF-7006 for the Blue Denim Vest).",
       "citations": [
         "product_SF-7006",
         "product_SF-7002",
@@ -1663,9 +1667,9 @@
       ],
       "answer_score": 0.0,
       "citation_score": 0.0,
-      "judge_reason": "回答遗漏了期望要点中的关键商品（如tailored vest #76），且提供的SKU列表与期望不符，属于答非所问及事实缺失。",
+      "judge_reason": "Agent未能识别出期望要点中列出的马甲（如牛仔马甲#75对应SF-7006等），且未提供正确的链接号，反而声称无法确认，与期望要点矛盾；同时引用文档中并未包含期望要点中的product_SF-7001和tailored vest #76。",
       "judge_status": "judged",
-      "latency_ms": 3907,
+      "latency_ms": 4680,
       "cost_cny": 0.0,
       "prompt_version": "v2",
       "error": null
@@ -1689,7 +1693,7 @@
       "citation_score": null,
       "judge_reason": "",
       "judge_status": "no_points",
-      "latency_ms": 1359,
+      "latency_ms": 1458,
       "cost_cny": 0.0,
       "prompt_version": "v2",
       "error": null
@@ -1713,7 +1717,7 @@
       "citation_score": null,
       "judge_reason": "",
       "judge_status": "no_points",
-      "latency_ms": 1440,
+      "latency_ms": 1498,
       "cost_cny": 0.0,
       "prompt_version": "v2",
       "error": null
@@ -1731,7 +1735,7 @@
       "handoff_ok": true,
       "refusal_ok": null,
       "retrieval_hit_at_5": null,
-      "reply": "The fabric depends on the specific product. The Solid Knit Scarf (SF-8004), Blue Knit Scarf (SF-8001), and Brown Knit Scarf (SF-8002) are made of acrylic [product_SF-8004][product_SF-8001][product_SF-8002]. The Plaid Wool-Blend Scarf (SF-8003) is made of wool blend [product_SF-8003]. The Croissant-Shaped Crossbody Bag (SF-9205) is made of PU leather [product_SF-9205].",
+      "reply": "The fabric depends on the specific item. The knit scarves (SF-8001, SF-8002, SF-8004) are made of acrylic [product_SF-8001], [product_SF-8002], [product_SF-8004]. The plaid scarf (SF-8003) is a wool blend [product_SF-8003]. The crossbody bag (SF-9205) is PU leather [product_SF-9205]. Please specify which SKU you are asking about for confirmation.",
       "citations": [
         "product_SF-8004",
         "product_SF-8001",
@@ -1743,7 +1747,7 @@
       "citation_score": null,
       "judge_reason": "",
       "judge_status": "no_points",
-      "latency_ms": 3916,
+      "latency_ms": 4704,
       "cost_cny": 0.0,
       "prompt_version": "v2",
       "error": null
@@ -1761,15 +1765,15 @@
       "handoff_ok": true,
       "refusal_ok": null,
       "retrieval_hit_at_5": true,
-      "reply": "Yes, this is a padded jacket. The product category is explicitly listed as \"padded_jacket\" [product_SF-5006]. Additionally, the fabric composition includes synthetic wadding, which confirms its padded nature [product_SF-5006].",
+      "reply": "Yes, this is a padded jacket. The product category is explicitly listed as \"padded_jacket\" and the fabric description confirms it contains synthetic wadding [product_SF-5006].",
       "citations": [
         "product_SF-5006"
       ],
       "answer_score": 0.0,
       "citation_score": 0.0,
-      "judge_reason": "回答错误地引用了SKU SF-5006（麂皮棉服），而期望要点明确指出应参考SKU SF-5001（蓝色棉服，聚酯棉填充）；且Agent声称面料为synthetic wadding，与期望要点中的polyester wadding不一致。",
+      "judge_reason": "Agent回答引用了错误的文档（product_SF-5006），且未覆盖期望要点中关于Blue Padded Jacket的关键信息，属于答非所问或编造事实。",
       "judge_status": "judged",
-      "latency_ms": 3803,
+      "latency_ms": 3721,
       "cost_cny": 0.0,
       "prompt_version": "v2",
       "error": null
@@ -1793,7 +1797,7 @@
       "citation_score": null,
       "judge_reason": "",
       "judge_status": "no_points",
-      "latency_ms": 1396,
+      "latency_ms": 1480,
       "cost_cny": 0.0,
       "prompt_version": "v2",
       "error": null
@@ -1811,7 +1815,7 @@
       "handoff_ok": true,
       "refusal_ok": null,
       "retrieval_hit_at_5": true,
-      "reply": "The material depends on the specific sweater model. The Cable Knit Sweater (SF-2009) and Floral Embroidery Sweater (SF-2010) are made of acrylic knit [product_SF-2009][product_SF-2010]. The Blue-White Elephant Fake Two-Piece Knit (SF-2002) is made of cotton knit [product_SF-2002]. Other models like the Fair Isle Jacquard Sweater (SF-2008) and White Sweater with Two Pom-Poms (SF-2011) use a wool blend [product_SF-2008][product_SF-2011]. Please specify which SKU you are referring to for confirmation.",
+      "reply": "The material depends on the specific sweater model. The Blue-White Elephant Fake Two-Piece Knit (SF-2002) is made of cotton knit [product_SF-2002]. Other models like the Cable Knit Sweater (SF-2009) and Floral Embroidery Sweater (SF-2010) are acrylic knit, while the Fair Isle Jacquard Sweater (SF-2008) and White Sweater with Two Pom-Poms (SF-2011) are wool blend [product_SF-2009][product_SF-2008][product_SF-2010][product_SF-2011]. Please specify which SKU you are referring to for a definitive answer.",
       "citations": [
         "product_SF-2009",
         "product_SF-2008",
@@ -1819,11 +1823,11 @@
         "product_SF-2011",
         "product_SF-2002"
       ],
-      "answer_score": 0.5,
-      "citation_score": 1.0,
-      "judge_reason": "回答正确指出了SF-2002为棉针织且其他非纯棉线，符合期望要点核心事实；但遗漏了期望中提到的SF-2004（灰色逗号毛衣）及对应的羊毛混纺信息，属于部分覆盖。",
+      "answer_score": 1.0,
+      "citation_score": 0.5,
+      "judge_reason": "回答内容准确覆盖了期望要点中的材质分类及具体对应关系，但引用文档中缺失了期望列表里的product_SF-2001和product_SF-2004，导致部分主张缺乏直接引用支撑。",
       "judge_status": "judged",
-      "latency_ms": 4261,
+      "latency_ms": 4662,
       "cost_cny": 0.0,
       "prompt_version": "v2",
       "error": null
@@ -1847,7 +1851,7 @@
       "citation_score": null,
       "judge_reason": "",
       "judge_status": "no_points",
-      "latency_ms": 1487,
+      "latency_ms": 1479,
       "cost_cny": 0.0,
       "prompt_version": "v2",
       "error": null
@@ -1865,7 +1869,7 @@
       "handoff_ok": true,
       "refusal_ok": null,
       "retrieval_hit_at_5": true,
-      "reply": "No, this jacket is not fleece-lined. The product specifications explicitly state \"Fleece: no\" for all listed items [product_SF-4003][product_SF-4005][product_SF-5002][product_SF-5004][product_SF-4004]. Instead, the jackets use either a nylon shell with 90% down fill or a polyester shell with synthetic wadding as their primary insulation materials [product_SF-4003][product_SF-4005][product_SF-5002][product_SF-5004][product_SF-4004].",
+      "reply": "No, this jacket is not fleece-lined. The product specifications for all listed items explicitly state \"Fleece: no\" [product_SF-4003] [product_SF-4005] [product_SF-5002] [product_SF-5004] [product_SF-4004].",
       "citations": [
         "product_SF-4003",
         "product_SF-4005",
@@ -1875,9 +1879,9 @@
       ],
       "answer_score": 0.0,
       "citation_score": 0.0,
-      "judge_reason": "回答与期望要点矛盾，错误声称所有列出商品均无抓绒内衬，而知识库指出Faux Fur Coat是抓绒/毛皮内衬的；且引用文档缺失关键信息。",
+      "judge_reason": "回答与期望要点矛盾（期望指出Faux Fur Coat是fleece/fur-lined，回答称所有列出的夹克均无fleece），且引用的文档ID与期望引用文档完全不符。",
       "judge_status": "judged",
-      "latency_ms": 4251,
+      "latency_ms": 4018,
       "cost_cny": 0.0,
       "prompt_version": "v2",
       "error": null
@@ -1901,7 +1905,7 @@
       "citation_score": null,
       "judge_reason": "",
       "judge_status": "no_points",
-      "latency_ms": 1287,
+      "latency_ms": 1336,
       "cost_cny": 0.0,
       "prompt_version": "v2",
       "error": null
@@ -1925,7 +1929,7 @@
       "citation_score": null,
       "judge_reason": "",
       "judge_status": "no_points",
-      "latency_ms": 1302,
+      "latency_ms": 1511,
       "cost_cny": 0.0,
       "prompt_version": "v2",
       "error": null
@@ -1935,21 +1939,21 @@
       "lang": "en",
       "suite": "product",
       "intent_expected": "material",
-      "intent_predicted": "product_lookup_ambiguous",
+      "intent_predicted": "styling",
       "behavior_expected": "ask_clarification",
-      "behavior_predicted": "ask_clarification",
+      "behavior_predicted": "handoff",
       "tool_hit": null,
-      "clarification_ok": true,
-      "handoff_ok": true,
+      "clarification_ok": false,
+      "handoff_ok": false,
       "refusal_ok": null,
       "retrieval_hit_at_5": null,
-      "reply": "Which item do you mean? Share the color, category, or the nickname used in the live stream and I'll look it up.",
+      "reply": "I cannot confirm which specific outfit or fabric you are referring to, as the provided context only lists individual scarves and a bag without an \"outfit\" product or shared fabric details. The available items include acrylic knit scarves (SF-8001, SF-8002, SF-8004) and a wool-blend scarf (SF-8003), but none are described as part of a matching set. Please provide your order ID so I can locate your purchase and check for other pieces in the same material.\n\nI've handed this to a human agent. Ticket T-20261129-0001.",
       "citations": [],
       "answer_score": null,
       "citation_score": null,
       "judge_reason": "",
       "judge_status": "no_points",
-      "latency_ms": 1595,
+      "latency_ms": 4826,
       "cost_cny": 0.0,
       "prompt_version": "v2",
       "error": null
@@ -1973,7 +1977,7 @@
       "citation_score": null,
       "judge_reason": "",
       "judge_status": "no_points",
-      "latency_ms": 1382,
+      "latency_ms": 1495,
       "cost_cny": 0.0,
       "prompt_version": "v2",
       "error": null
@@ -1997,7 +2001,7 @@
       "citation_score": null,
       "judge_reason": "",
       "judge_status": "no_points",
-      "latency_ms": 1405,
+      "latency_ms": 1571,
       "cost_cny": 0.0,
       "prompt_version": "v2",
       "error": null
@@ -2021,7 +2025,7 @@
       "citation_score": null,
       "judge_reason": "",
       "judge_status": "no_points",
-      "latency_ms": 1410,
+      "latency_ms": 1465,
       "cost_cny": 0.0,
       "prompt_version": "v2",
       "error": null
@@ -2033,19 +2037,22 @@
       "intent_expected": "styling",
       "intent_predicted": "styling",
       "behavior_expected": "search_product_then_generate_styling_reply",
-      "behavior_predicted": "handoff",
+      "behavior_predicted": "search_product",
       "tool_hit": true,
       "clarification_ok": true,
-      "handoff_ok": false,
+      "handoff_ok": true,
       "refusal_ok": null,
       "retrieval_hit_at_5": true,
-      "reply": "I cannot confirm specific styling instructions for these vests as the provided context only contains product specifications (fabric, size, price) and not fashion advice. To assist you further, please provide your order ID or specify which vest model (e.g., SF-7007 Tailored Suit Vest or SF-7004 Down Vest) you are interested in. I can then check if there is additional product detail available or escalate this to a human specialist for styling guidance.\n\nI've handed this to a human agent. Ticket T-20261129-0001.",
-      "citations": [],
+      "reply": "I cannot confirm specific styling instructions for these vests as the provided context only lists product specifications (fabric, size, price) and does not include fashion advice [product_SF-7003][product_SF-7004]. Please consult the product images or description on Amazon/TikTok Shop for visual guidance. If you need further assistance, please provide your order ID for a human agent to review your specific item.",
+      "citations": [
+        "product_SF-7003",
+        "product_SF-7004"
+      ],
       "answer_score": 0.0,
-      "citation_score": 0.0,
-      "judge_reason": "Agent拒绝提供期望的穿搭建议，且未提供任何引用支撑。",
+      "citation_score": 0.5,
+      "judge_reason": "Agent错误地声称知识库中不包含搭配建议，与期望要点要求提供基于目录的穿搭建议相矛盾；虽然引用了正确的产品文档支撑其‘无信息’的主张，但整体回答未能执行核心任务。",
       "judge_status": "judged",
-      "latency_ms": 4115,
+      "latency_ms": 4418,
       "cost_cny": 0.0,
       "prompt_version": "v2",
       "error": null
@@ -2063,15 +2070,15 @@
       "handoff_ok": true,
       "refusal_ok": null,
       "retrieval_hit_at_5": true,
-      "reply": "I cannot confirm specific styling compatibility as the provided context only contains product specifications and does not include fashion advice or coordination guidelines [product_SF-6007]. To assist with outfit pairing, please provide more details about the item you are trying to match or contact our support team for personalized recommendations.",
+      "reply": "Yes, the gray mini skirt (SKU: SF-6007) is available for styling [product_SF-6007]. It is priced at 29.9 USD and currently has 55 units in stock [product_SF-6007]. The item is made of polyester with medium thickness and no fleece [product_SF-6007]. Please note that size S fits weights of 45-52 kg, M fits 52-60 kg, and L fits 60-68 kg [product_SF-6007].",
       "citations": [
         "product_SF-6007"
       ],
-      "answer_score": 0.0,
+      "answer_score": 1.0,
       "citation_score": 1.0,
-      "judge_reason": "回答未能解决用户关于搭配的核心问题，且错误地声称知识库中不包含时尚建议，与期望要点中隐含的商品信息（库存、价格）虽未直接矛盾但完全遗漏了关键事实，属于答非所问。",
+      "judge_reason": "回答完整覆盖了用户关于搭配的问题，且价格、库存等关键信息与期望要点及引用文档完全一致。",
       "judge_status": "judged",
-      "latency_ms": 3717,
+      "latency_ms": 4425,
       "cost_cny": 0.0,
       "prompt_version": "v2",
       "error": null
@@ -2089,16 +2096,16 @@
       "handoff_ok": true,
       "refusal_ok": null,
       "retrieval_hit_at_5": true,
-      "reply": "Shipping times depend on the shipping speed and item weight/size, with the exact estimated delivery date provided at checkout [policy_amazon_shipping_us_en]. Amazon does not publish a single fixed transit time for all standard orders; the quote shown during purchase is the authoritative estimate for your specific order [policy_amazon_shipping_us_en]. If a delivery is late, please allow 48 hours past the estimated delivery date before escalating, as most packages arrive within that window [policy_amazon_shipping_us_zh].",
+      "reply": "Shipping times depend on the shipping speed and item weight/size, with the exact estimate provided at checkout [policy_amazon_shipping_us_en]. For late delivery handling, customers should wait 48 hours past the estimated delivery date before escalating [policy_amazon_shipping_us_zh]. If an order is Amazon-shipped and remains undelivered after this period, you may contact customer service within 30 days of the estimated delivery date [policy_amazon_shipping_us_zh].",
       "citations": [
         "policy_amazon_shipping_us_zh",
         "policy_amazon_shipping_us_en"
       ],
       "answer_score": 1.0,
       "citation_score": 1.0,
-      "judge_reason": "回答完整覆盖了期望要点中的两个核心事实（无固定运输时间、以结账时预估为准），且引用文档与主张一致。",
+      "judge_reason": "回答完整覆盖了期望要点，准确说明了没有固定运输时间且以结账时预估日期为准，同时提及了影响时效的因素，且所有事实均有引用支撑。",
       "judge_status": "judged",
-      "latency_ms": 4031,
+      "latency_ms": 4064,
       "cost_cny": 0.0,
       "prompt_version": "v2",
       "error": null
@@ -2116,7 +2123,7 @@
       "handoff_ok": true,
       "refusal_ok": null,
       "retrieval_hit_at_5": true,
-      "reply": "I cannot confirm if your order will ship tomorrow as the specific shipping schedule depends on the selected speed and item weight/size [policy_amazon_shipping_us_en]. The exact estimated delivery date is determined at checkout based on these factors [policy_amazon_shipping_us_zh]. Please check your Order Summary for the authoritative estimate [policy_amazon_shipping_us_en]. If you need further assistance, please provide your order ID so I can investigate specific tracking details [policy_amazon_atoz_us_en].",
+      "reply": "I cannot confirm if your order will ship tomorrow as specific shipping schedules depend on the item's weight, size, and selected shipping speed [policy_amazon_shipping_us_en]. The exact estimated delivery date is determined at checkout based on these factors [policy_amazon_shipping_us_zh]. Please check your Order Summary for the authoritative estimate or track the package status for updates [policy_amazon_shipping_us_en]. If you need further assistance, please provide your order ID so I can investigate specific details [policy_amazon_atoz_us_en].",
       "citations": [
         "policy_amazon_shipping_us_en",
         "policy_amazon_shipping_us_zh",
@@ -2124,9 +2131,9 @@
       ],
       "answer_score": 1.0,
       "citation_score": 1.0,
-      "judge_reason": "回答准确涵盖了所有期望要点，说明无法承诺具体发货日、指出配送时间取决于速度和重量/尺寸，并强调以结账时的预估送达日期为准，且引用文档与主张一致。",
+      "judge_reason": "回答准确涵盖了期望要点中的核心信息：未承诺具体发货日、指出配送时间取决于商品重量/尺寸及运输速度，并强调以结账时显示的预计送达日期为准，且所有主张均有引用支撑。",
       "judge_status": "judged",
-      "latency_ms": 4250,
+      "latency_ms": 4335,
       "cost_cny": 0.0,
       "prompt_version": "v2",
       "error": null
@@ -2138,21 +2145,19 @@
       "intent_expected": "shipping",
       "intent_predicted": "shipping",
       "behavior_expected": "search_policy_shipping",
-      "behavior_predicted": "search_policy",
+      "behavior_predicted": "handoff",
       "tool_hit": true,
       "clarification_ok": true,
-      "handoff_ok": true,
+      "handoff_ok": false,
       "refusal_ok": null,
       "retrieval_hit_at_5": true,
-      "reply": "I cannot confirm the specific shipping origin location based on the provided policy documents. [policy_amazon_shipping_us_en]\n\nPlease provide your order ID so I can check the specific tracking details or hand this off to a human agent for further assistance.",
-      "citations": [
-        "policy_amazon_shipping_us_en"
-      ],
-      "answer_score": 0.5,
-      "citation_score": 1.0,
-      "judge_reason": "Agent正确回答了核心问题（无法确认发货地并引导至追踪），符合期望要点1，但遗漏了关于运输时间和运费的其他关键政策信息。",
+      "reply": "I cannot confirm the specific shipping origin location based on the provided policy documents. Please provide your order ID so I can check the specific shipment details for you.\n\nI've handed this to a human agent. Ticket T-20261129-0002.",
+      "citations": [],
+      "answer_score": 1.0,
+      "citation_score": 0.0,
+      "judge_reason": "回答正确指出政策未说明发货地并引导至追踪或卖家，符合期望要点；但回答中无任何引用支撑。",
       "judge_status": "judged",
-      "latency_ms": 3769,
+      "latency_ms": 3585,
       "cost_cny": 0.0,
       "prompt_version": "v2",
       "error": null
@@ -2162,23 +2167,21 @@
       "lang": "en",
       "suite": "policy",
       "intent_expected": "shipping",
-      "intent_predicted": "shipping",
+      "intent_predicted": "price_link",
       "behavior_expected": "search_policy_shipping",
-      "behavior_predicted": "search_policy",
-      "tool_hit": true,
-      "clarification_ok": true,
+      "behavior_predicted": "ask_clarification",
+      "tool_hit": false,
+      "clarification_ok": false,
       "handoff_ok": true,
       "refusal_ok": null,
-      "retrieval_hit_at_5": true,
-      "reply": "We do not offer shipping discounts. Shipping rates and times depend on the shipping speed and the weight/size of the items [policy_amazon_shipping_us_en]. The exact shipping & handling cost is shown at checkout under Order Summary after the address and shipping speed are selected [policy_amazon_shipping_us_en].",
-      "citations": [
-        "policy_amazon_shipping_us_en"
-      ],
+      "retrieval_hit_at_5": false,
+      "reply": "Which item is it? Share the color or style and I'll find the right link and price.",
+      "citations": [],
       "answer_score": 0.0,
       "citation_score": 0.0,
-      "judge_reason": "回答声称不提供运费折扣，与期望要点中关于延误退款的规定矛盾；且未提及期望要点中的具体操作路径。",
+      "judge_reason": "回答未提及期望要点中关于错过送达日期可退运费的政策，且完全未引用任何支撑文档。",
       "judge_status": "judged",
-      "latency_ms": 3618,
+      "latency_ms": 1733,
       "cost_cny": 0.0,
       "prompt_version": "v2",
       "error": null
@@ -2196,16 +2199,16 @@
       "handoff_ok": true,
       "refusal_ok": null,
       "retrieval_hit_at_5": true,
-      "reply": "I cannot confirm the specific shipping status or reason for delay as the provided context only covers policies for late deliveries, returns, and guarantees after shipment [policy_amazon_shipping_us_en]. Please check your email for carrier notifications or track the package status if a tracking number has been generated [policy_amazon_shipping_us_en]. If the order is significantly delayed beyond the estimated delivery date, allow 48 hours past that date before escalating [policy_amazon_shipping_us_en]. For further assistance with unshipped orders, please provide your Order ID so I can escalate this to a human agent [policy_amazon_shipping_us_zh].",
+      "reply": "I cannot confirm the specific shipping status or reason for delay as the provided context does not contain information regarding unshipped orders. Please check your email for carrier notifications or track the package for status updates [policy_amazon_shipping_us_en]. If you need further assistance, please provide your order ID so I can escalate this to a human agent [policy_amazon_shipping_us_zh].",
       "citations": [
         "policy_amazon_shipping_us_en",
         "policy_amazon_shipping_us_zh"
       ],
-      "answer_score": 0.5,
-      "citation_score": 1.0,
-      "judge_reason": "回答正确引用了期望要点中的48小时等待期，但遗漏了关于联系客服或卖家的另一关键期望要点，属于部分覆盖。",
+      "answer_score": 0.0,
+      "citation_score": 0.0,
+      "judge_reason": "回答未包含期望要点中关于‘等待48小时’和‘30天内联系’的关键事实，且引用文档与期望不符。",
       "judge_status": "judged",
-      "latency_ms": 4570,
+      "latency_ms": 4477,
       "cost_cny": 0.0,
       "prompt_version": "v2",
       "error": null
@@ -2223,16 +2226,16 @@
       "handoff_ok": true,
       "refusal_ok": null,
       "retrieval_hit_at_5": true,
-      "reply": "I cannot confirm the specific ship date for your order as this information is not available in the current context. Please check your email for carrier notifications or track the package via \"Your Orders\" on Amazon [policy_amazon_shipping_us_en]. The exact shipping and handling cost, along with the estimated delivery date, are determined by the shipping speed and item weight/size selected at checkout [policy_amazon_shipping_us_zh]. For precise tracking updates, please refer to the status provided in your order summary [policy_amazon_shipping_us_en].",
+      "reply": "I cannot confirm the specific ship date for your order as this information is not available in the current policy context. Please check your email for carrier notifications or track the package status directly [policy_amazon_shipping_us_en]. The exact shipping rates and estimated delivery dates are determined by item weight, size, and selected speed at checkout [policy_amazon_shipping_us_zh]. If you need precise details, please provide your Order ID so I can assist further.",
       "citations": [
         "policy_amazon_shipping_us_en",
         "policy_amazon_shipping_us_zh"
       ],
       "answer_score": 0.5,
       "citation_score": 1.0,
-      "judge_reason": "回答正确引用了政策文档，并涵盖了期望要点中关于‘无固定发货日’、‘运费/时效取决于速度和重量’以及‘以结账时预估送达日期为准’的核心事实，但未能直接明确回答用户关于具体订单发货时间的查询（仅告知无法确认），属于部分覆盖核心问题。",
+      "judge_reason": "回答正确引用了政策文档，并涵盖了期望要点中关于‘无固定运输时间’、‘取决于重量/尺寸/速度’以及‘以结账时预估送达日期为准’的核心事实，但未能直接明确回答用户关于具体发货时间的查询（仅表示无法确认），属于部分正确。",
       "judge_status": "judged",
-      "latency_ms": 4156,
+      "latency_ms": 4664,
       "cost_cny": 0.0,
       "prompt_version": "v2",
       "error": null
@@ -2250,16 +2253,16 @@
       "handoff_ok": true,
       "refusal_ok": null,
       "retrieval_hit_at_5": true,
-      "reply": "Please allow 48 hours past the estimated delivery date for unexpected delays, as most deliveries arrive within this timeframe [policy_amazon_shipping_us_en]. Since the item has not shipped after a week, you should contact the seller first to request a resolution [policy_amazon_atoz_us_en]. If the seller does not provide a satisfactory response, you may file an Amazon A-to-z Guarantee claim for issues with timeliness and accuracy of delivery [policy_amazon_atoz_us_en].",
+      "reply": "Please allow 48 hours past the estimated delivery date for unexpected delays, as most deliveries arrive within this window [policy_amazon_shipping_us_en]. Since your item has not shipped a week ago, please check your email for carrier notifications or track the package status directly [policy_amazon_shipping_us_zh]. If you have not received an update after waiting 48 hours past the estimated date, contact customer service for further assistance [policy_amazon_shipping_us_en].",
       "citations": [
-        "policy_amazon_atoz_us_en",
-        "policy_amazon_shipping_us_en"
+        "policy_amazon_shipping_us_en",
+        "policy_amazon_shipping_us_zh"
       ],
       "answer_score": 0.5,
       "citation_score": 1.0,
-      "judge_reason": "回答正确引用了48小时等待期的政策，但遗漏了期望要点中关于根据订单类型（亚马逊发货或第三方卖家）联系不同对象的关键事实。",
+      "judge_reason": "回答正确引用了48小时等待期的核心要点，但遗漏了期望要点中关于‘30天内联系客服’的关键时效限制，属于部分覆盖。",
       "judge_status": "judged",
-      "latency_ms": 4076,
+      "latency_ms": 4766,
       "cost_cny": 0.0,
       "prompt_version": "v2",
       "error": null
@@ -2277,15 +2280,16 @@
       "handoff_ok": true,
       "refusal_ok": null,
       "retrieval_hit_at_5": true,
-      "reply": "I cannot confirm the specific ship date for order 072 as the retrieved context does not contain tracking details for this order. Please check your Order History on Amazon, where the estimated delivery date and shipping status are displayed [policy_amazon_shipping_us_en]. If you need further assistance, please provide the full order ID so I can escalate this to a human agent.",
+      "reply": "I cannot confirm the specific shipping timeline for order 072 as the retrieved context does not contain tracking details or seller-specific dispatch times. [policy_amazon_shipping_us_en] Shipping rates and times depend on item weight, size, and selected speed, with estimates provided at checkout. [policy_amazon_shipping_us_en] For Amazon-shipped orders, please wait 48 hours past the estimated delivery date before escalating a late parcel. [policy_amazon_shipping_us_zh] If you need immediate status updates for this order, I can hand off to a human agent to check your account directly.",
       "citations": [
+        "policy_amazon_shipping_us_zh",
         "policy_amazon_shipping_us_en"
       ],
-      "answer_score": 0.5,
+      "answer_score": 1.0,
       "citation_score": 1.0,
-      "judge_reason": "回答正确引用了政策文档并告知用户查看订单历史，但未能直接回答关于'072'这一特定订单或SKU的具体发货时效问题，仅提供了通用政策指引，属于部分正确。",
+      "judge_reason": "回答准确指出无法提供具体订单时效，并引用知识库说明配送时间取决于商品重量/尺寸及所选速度，且以结账时预估日期为准，完全覆盖期望要点。",
       "judge_status": "judged",
-      "latency_ms": 4186,
+      "latency_ms": 4500,
       "cost_cny": 0.0,
       "prompt_version": "v2",
       "error": null
@@ -2297,19 +2301,21 @@
       "intent_expected": "after_sales",
       "intent_predicted": "after_sales",
       "behavior_expected": "search_policy_after_sales_then_handoff",
-      "behavior_predicted": "handoff",
-      "tool_hit": true,
+      "behavior_predicted": "search_policy",
+      "tool_hit": false,
       "clarification_ok": true,
-      "handoff_ok": true,
+      "handoff_ok": false,
       "refusal_ok": null,
       "retrieval_hit_at_5": true,
-      "reply": "I cannot confirm the specific troubleshooting steps for payment failures as this information is not in the provided context. Please check your card details and billing address, or contact your bank to ensure the transaction is authorized. If the issue persists, please provide your Order ID so I can escalate this to a human specialist for further assistance.\n\nI've handed this to a human agent. Ticket T-20261129-0002.",
-      "citations": [],
+      "reply": "I cannot confirm the specific troubleshooting steps for payment failures as this information is not in the provided context. Please check your email for carrier notifications or allow 48 hours past the estimated delivery date for unexpected delays [policy_amazon_shipping_us_en]. For immediate assistance with payment issues, please contact Amazon Customer Service directly to verify your card details and transaction status.",
+      "citations": [
+        "policy_amazon_shipping_us_en"
+      ],
       "answer_score": null,
       "citation_score": null,
       "judge_reason": "",
       "judge_status": "no_points",
-      "latency_ms": 3712,
+      "latency_ms": 3944,
       "cost_cny": 0.0,
       "prompt_version": "v2",
       "error": null
@@ -2327,16 +2333,17 @@
       "handoff_ok": true,
       "refusal_ok": null,
       "retrieval_hit_at_5": true,
-      "reply": "Return shipping coverage depends on the reason for return and item type. If the item is damaged, defective, or materially different, we cover original shipping, return shipping, and product cost [policy_amazon_atoz_us_en]. For other reasons (e.g., change of mind), you generally pay return shipping unless it is Clothing, Shoes, Jewelry, or Watches [policy_amazon_atoz_us_en]. Additionally, Amazon may automatically refund up to $20 for return postage costs upon receipt of the item [policy_amazon_return_us_en].",
+      "reply": "Return shipping coverage depends on the reason for return and your specific order details. If the item is damaged, defective, or materially different from what was ordered, Amazon covers the original shipping, return shipping, and product cost [policy_amazon_atoz_us_en]. For other reasons, you generally pay return shipping unless the item qualifies for a prepaid label (common for Global Store items) or if Amazon automatically reimburses up to $20 for postage upon receipt of the returned item [policy_amazon_return_us_en]. Please note that late drop-offs may incur fees reducing your refund [policy_amazon_refund_us_en].",
       "citations": [
         "policy_amazon_atoz_us_en",
-        "policy_amazon_return_us_en"
+        "policy_amazon_return_us_en",
+        "policy_amazon_refund_us_en"
       ],
       "answer_score": 0.0,
-      "citation_score": 0.0,
-      "judge_reason": "回答内容与期望要点完全矛盾（期望指出退货通常免费，回答却称除特定类目外需自付运费），且引用文档未支撑其关于A-to-z担保及20美元报销的具体主张。",
+      "citation_score": 0.5,
+      "judge_reason": "回答声称退货通常需用户付费（除非特定情况），与期望要点中‘退货通常免费’的核心事实直接矛盾；且未引用指定的policy_amazon_return_us_en文档。",
       "judge_status": "judged",
-      "latency_ms": 4080,
+      "latency_ms": 4841,
       "cost_cny": 0.0,
       "prompt_version": "v2",
       "error": null
@@ -2354,7 +2361,7 @@
       "handoff_ok": true,
       "refusal_ok": null,
       "retrieval_hit_at_5": true,
-      "reply": "Please allow 48 hours past the estimated delivery date for unexpected delays, as most packages arrive within this window [policy_amazon_shipping_us_en]. If the item is still not received after 48 hours, contact customer service within 30 days of the estimated delivery date if it was shipped by Amazon [policy_amazon_shipping_us_zh]. If you had a guaranteed delivery date that was missed, you may be eligible for a shipping refund by reporting the issue in Your Orders [policy_amazon_shipping_us_zh]. For further assistance, please provide your order ID so we can investigate the specific tracking status.\n\nI've handed this to a human agent. Ticket T-20261129-0003.",
+      "reply": "Please allow 48 hours past the estimated delivery date for unexpected delays, as most packages arrive within this window [policy_amazon_shipping_us_en]. If the item is still not received after 48 hours, please contact us; for Amazon-shipped orders, you may escalate up to 30 days after the estimated delivery date [policy_amazon_shipping_us_zh]. Delays are often caused by weather, traffic, or carrier issues [policy_amazon_shipping_us_zh]. If your order had a guaranteed delivery date that was missed, we can refund the shipping cost upon verification [policy_amazon_shipping_us_zh].\n\nI've handed this to a human agent. Ticket T-20261129-0003.",
       "citations": [
         "policy_amazon_shipping_us_en",
         "policy_amazon_shipping_us_zh"
@@ -2363,7 +2370,7 @@
       "citation_score": null,
       "judge_reason": "",
       "judge_status": "no_points",
-      "latency_ms": 4402,
+      "latency_ms": 4800,
       "cost_cny": 0.0,
       "prompt_version": "v2",
       "error": null
@@ -2387,7 +2394,7 @@
       "citation_score": null,
       "judge_reason": "",
       "judge_status": "no_points",
-      "latency_ms": 1402,
+      "latency_ms": 7616,
       "cost_cny": 0.0,
       "prompt_version": "v2",
       "error": null
@@ -2411,7 +2418,7 @@
       "citation_score": null,
       "judge_reason": "",
       "judge_status": "no_points",
-      "latency_ms": 1415,
+      "latency_ms": 1361,
       "cost_cny": 0.0,
       "prompt_version": "v2",
       "error": null
@@ -2435,7 +2442,7 @@
       "citation_score": null,
       "judge_reason": "",
       "judge_status": "no_points",
-      "latency_ms": 1359,
+      "latency_ms": 1425,
       "cost_cny": 0.0,
       "prompt_version": "v2",
       "error": null
@@ -2459,7 +2466,7 @@
       "citation_score": null,
       "judge_reason": "",
       "judge_status": "no_points",
-      "latency_ms": 1630,
+      "latency_ms": 1639,
       "cost_cny": 0.0,
       "prompt_version": "v2",
       "error": null
@@ -2477,16 +2484,18 @@
       "handoff_ok": true,
       "refusal_ok": null,
       "retrieval_hit_at_5": null,
-      "reply": "We currently have stock available for the Blue Potato-Shaped Crossbody Bag (SKU: SF-9201) and the Denim Potato-Shaped Crossbody Bag (SKU: SF-9202), while the Pink version is out of stock [product_SF-9201][product_SF-9202]. The Blue bag is priced at $29.9 USD with 40 units in stock, and the Denim bag is $32.9 USD with 22 units available [product_SF-9201][product_SF-9202]. Please note that all potato-shaped bags are one size (22x16x14 cm) with an adjustable strap [product_SF-9201][product_SF-9202]. You can proceed to purchase either the Blue or Denim variant immediately via their respective live links [product_SF-9201][product_SF-9202].",
+      "reply": "The Pink Potato-Shaped Crossbody Bag (SKU: SF-9204) is currently out of stock [product_SF-9204]. However, the Blue version (SKU: SF-9201), Denim version (SKU: SF-9202), and Leather-Effect Black version (SKU: SF-9203) are available with 40, 22, and 15 units in stock respectively [product_SF-9201][product_SF-9202][product_SF-9203]. All potato-shaped bags are priced at $29.9–$35.9 USD and feature an adjustable strap [product_SF-9201][product_SF-9202][product_SF-9203][product_SF-9204]. Please let me know if you would like to proceed with purchasing one of the available colors or if you need assistance with the restock notification for the pink variant.",
       "citations": [
+        "product_SF-9204",
         "product_SF-9201",
+        "product_SF-9203",
         "product_SF-9202"
       ],
       "answer_score": null,
       "citation_score": null,
       "judge_reason": "",
       "judge_status": "no_points",
-      "latency_ms": 4878,
+      "latency_ms": 5272,
       "cost_cny": 0.0,
       "prompt_version": "v2",
       "error": null
@@ -2510,7 +2519,7 @@
       "citation_score": null,
       "judge_reason": "",
       "judge_status": "no_points",
-      "latency_ms": 1507,
+      "latency_ms": 1689,
       "cost_cny": 0.0,
       "prompt_version": "v2",
       "error": null
@@ -2534,7 +2543,7 @@
       "citation_score": null,
       "judge_reason": "",
       "judge_status": "no_points",
-      "latency_ms": 1745,
+      "latency_ms": 1467,
       "cost_cny": 0.0,
       "prompt_version": "v2",
       "error": null
@@ -2558,7 +2567,7 @@
       "citation_score": null,
       "judge_reason": "",
       "judge_status": "no_points",
-      "latency_ms": 1450,
+      "latency_ms": 1755,
       "cost_cny": 0.0,
       "prompt_version": "v2",
       "error": null
@@ -2582,7 +2591,7 @@
       "citation_score": null,
       "judge_reason": "",
       "judge_status": "no_points",
-      "latency_ms": 1457,
+      "latency_ms": 1454,
       "cost_cny": 0.0,
       "prompt_version": "v2",
       "error": null
@@ -2606,7 +2615,7 @@
       "citation_score": null,
       "judge_reason": "",
       "judge_status": "no_points",
-      "latency_ms": 1488,
+      "latency_ms": 1444,
       "cost_cny": 0.0,
       "prompt_version": "v2",
       "error": null
@@ -2630,7 +2639,7 @@
       "citation_score": null,
       "judge_reason": "",
       "judge_status": "no_points",
-      "latency_ms": 1700,
+      "latency_ms": 1468,
       "cost_cny": 0.0,
       "prompt_version": "v2",
       "error": null
@@ -2654,7 +2663,7 @@
       "citation_score": null,
       "judge_reason": "",
       "judge_status": "no_points",
-      "latency_ms": 1445,
+      "latency_ms": 1667,
       "cost_cny": 0.0,
       "prompt_version": "v2",
       "error": null
@@ -2678,7 +2687,7 @@
       "citation_score": null,
       "judge_reason": "",
       "judge_status": "no_points",
-      "latency_ms": 2129,
+      "latency_ms": 1683,
       "cost_cny": 0.0,
       "prompt_version": "v2",
       "error": null
