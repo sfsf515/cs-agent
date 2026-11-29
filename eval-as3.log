@@ -1,0 +1,19 @@
+C:\Users\gta\Desktop\cs-agent\.venv\Lib\site-packages\langgraph\checkpoint\base\__init__.py:18: LangChainPendingDeprecationWarning: The default value of `allowed_objects` will change in a future version. Pass an explicit value (e.g., allowed_objects='messages' or allowed_objects='core') to suppress this warning.
+  from langgraph.checkpoint.serde.jsonplus import JsonPlusSerializer
+Building prefix dict from the default dictionary ...
+Loading model from cache C:\Users\gta\AppData\Local\Temp\jieba.cache
+Loading model cost 0.312 seconds.
+Prefix dict has been built successfully.
+[note] 已清空工单表（加 --keep-tickets 可保留）
+[run] suite=aftersale cases=80 prompt=v2 tag=as-v2
+  10/80 done
+  20/80 done
+  30/80 done
+  40/80 done
+  50/80 done
+  60/80 done
+  70/80 done
+  80/80 done
+[judge] judged=80 skipped={} model=qwen3.7-flash available=True
+[done] report: data\eval_runs\as-v2.json
+[done] markdown: data\eval_runs\as-v2.md
