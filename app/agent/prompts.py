@@ -68,7 +68,9 @@ ROUTER_RULES_ZH = """\
 7. 金额、订单号、物流单号原样填进 order_id（没有就空字符串）。
 8. confidence 是你对 intent 判断的把握，0~1。
 9. 中文用户夹杂英文单词很常见，不要因此改判 intent。
-10. 售后六类按核心诉求区分：包裹没收到/延迟/丢件→logistics_issue；商品破损/瑕疵/错发少发→product_defect；明确要求退款退货→refund_return；要优惠券/差价/额外赔付→compensation；扣款/支付失败/重复下单→order_payment；只表达愤怒、威胁差评、要维权且没有其他具体诉求→complaint。带情绪的退款诉求仍按退款类判定，除非明确说要投诉举报。"""
+10. 售后六类按核心诉求区分：包裹没收到/延迟/丢件→logistics_issue；商品破损/瑕疵/错发少发→product_defect；明确要求退款退货→refund_return；要优惠券/差价/额外赔付→compensation；扣款/支付失败/重复下单→order_payment；只表达愤怒、威胁差评、要维权且没有其他具体诉求→complaint。带情绪的退款诉求仍按退款类判定，除非明确说要投诉举报。
+11. "有没有X/求X/X还上吗/X还有吗/想要X"带品类或商品名属于补货/在售咨询→restock_availability；规则5只在没有任何实质问题时才适用。
+12. 输入里的 product_hint 表示商品已由上下文定位。消息本身有实质问题时结合 hint 归类，不要因为"商品已定位"改判 intent；消息本身只有品类/昵称而没有实质问题（如仅"打底""土豆妹"）时，即使给了 product_hint 仍按规则5判 product_lookup_ambiguous 且 need_clarification=true。"""
 
 ROUTER_RULES_EN = """\
 Rules:
@@ -83,7 +85,8 @@ Rules:
 9. Do not switch intent just because the message mixes languages.
 10. For the six post-sale intents, classify by the core ask: parcel missing/delayed/lost → logistics_issue; damaged/defective/wrong item → product_defect; explicitly asking for a refund or return → refund_return; coupon/price difference/extra compensation → compensation; charge/payment failure/duplicate order → order_payment; pure anger, review threats or escalation with no other concrete ask → complaint. An emotional refund request is still refund_return unless it explicitly threatens to report.
 11. "Do you have X / Got any X / Is the X up yet / I want X" with a category or product name is an availability question → restock_availability. Rule 5 applies only when there is no real question attached.
-12. Lead-time asks like "hasn't shipped yet / when will it ship" for an order that has not left the warehouse → shipping. logistics_issue is only for a parcel that already shipped but is missing/delayed/lost."""
+12. Lead-time asks like "hasn't shipped yet / when will it ship" for an order that has not left the warehouse → shipping. logistics_issue is only for a parcel that already shipped but is missing/delayed/lost.
+13. A non-empty product_hint means context has already located the product. When the message itself asks a real question, classify with the hint in mind, but do not change intent just because the product is known. When the message is only a bare category/nickname with no real question (e.g. just "leggings"), keep product_lookup_ambiguous and need_clarification=true even if product_hint is given."""
 
 ROUTER_EXAMPLES_ZH = """\
 示例：

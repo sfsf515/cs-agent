@@ -206,6 +206,7 @@ def run_turn(
     lang: str | None = None,
     platform: str = "amazon",
     market: str = "US",
+    product_hint: str = "",
 ) -> tuple[ChatResponse, dict | None]:
     """Return (response, approval_request). approval_request is set when paused."""
     graph = get_graph()
@@ -217,6 +218,7 @@ def run_turn(
             "lang": lang or "",
             "platform": platform,
             "market": market,
+            "product_hint": product_hint,
         },
         _config(session_id),
     )

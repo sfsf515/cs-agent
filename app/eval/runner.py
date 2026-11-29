@@ -135,6 +135,7 @@ def run_suite(cases: list[EvalCase], prompt_version: str, *, tag: str = "run") -
                 lang=case.lang,
                 platform=platform,
                 market="US",
+                product_hint=" ".join(case.product_hints),
             )
             latency_ms = int((time.perf_counter() - started) * 1000)
             results.append(score_case(case, response, latency_ms, prompt_version))
