@@ -41,7 +41,7 @@ ORDER_REQUIRED = {"logistics_issue"}
 ORDER_AWARE = {"logistics_issue", "order_payment", "refund_return", "compensation"}
 AUTO_HANDOFF = {"complaint", "product_defect"}
 ORDER_AWARE = {"logistics_issue", "order_payment", "refund_return", "compensation"}
-MAX_EVIDENCE_CHARS = 700
+MAX_EVIDENCE_CHARS = 1400
 
 CITATION_RE = re.compile(r"\[([A-Za-z0-9_\-:.]+)\]")
 ORDER_ID_RE = re.compile(r"\b(?:[A-Z]{2,4}-?)?\d{8,}\b")

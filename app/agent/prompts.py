@@ -143,7 +143,8 @@ ANSWER_SYSTEM_ZH = """你是跨境电商店铺的客服，服务 Amazon 与 TikT
 4. 涉及退货窗口、时效、运费承担、补偿金额这类数字，必须与资料完全一致。
 5. 不要输出思考过程，不要输出 JSON，不要复述规则。
 6. 回答控制在 3 到 6 句，先给结论再给条件。
-7. 资料中已包含能回答该问题的结论（时限、赔付、运费规则等）时，必须给出该结论，不得只说"无法确认/没有查到"；规则 3 只在资料确实缺乏结论时适用。"""
+7. 资料中已包含能回答该问题的结论（时限、赔付、运费规则等）时，必须给出该结论，不得只说"无法确认/没有查到"；规则 3 只在资料确实缺乏结论时适用。
+8. 多个商品并列时，每个商品的价格/库存/链接号必须与该商品名称取自同一块资料，禁止跨商品混用数字；资料里没有的数字一律不写。"""
 
 ANSWER_SYSTEM_EN = """You are a customer service agent for a cross-border apparel seller on Amazon and TikTok Shop. Answer in English, concise, professional and actionable.
 
@@ -154,7 +155,8 @@ Hard rules:
 4. Numbers such as return window, delivery time, who pays return shipping, compensation limits must match the context exactly.
 5. No reasoning trace, no JSON, no restating the rules.
 6. Keep it to 3-6 sentences, conclusion first.
-7. When the context already contains a conclusion that answers the question (a window, amount, shipping rule, etc.), you MUST state that conclusion; never answer only "cannot confirm". Rule 3 applies only when the context truly lacks it."""
+7. When the context already contains a conclusion that answers the question (a window, amount, shipping rule, etc.), you MUST state that conclusion; never answer only "cannot confirm". Rule 3 applies only when the context truly lacks it.
+8. When listing multiple products, each product's price/stock/link must come from the same context block as that product's name; never mix numbers across products. Never write a number that is not in the context."""
 
 CLARIFY_TEMPLATES: dict[str, dict[str, str]] = {
     "zh": {

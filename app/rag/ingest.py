@@ -9,7 +9,7 @@ from app.core.lang import ZH, resolve
 from app.rag.chunker import chunk_doc
 from app.rag.embedder import Embedder
 from app.rag.store import BaseVectorStore, LocalVectorStore, default_store_path
-from app.schemas.kb import IngestReport, KBDoc
+from app.schemas.kb import IngestReport, KBChunk, KBDoc
 
 _HEADING_RE = re.compile(r"^#{1,6}[ \t]+(.+?)[ \t]*$", re.MULTILINE)
 _CJK_RE = re.compile(r"[一-鿿]")
@@ -170,7 +170,27 @@ def ingest(
         report.errors.append(f"catalog not found: {catalog}")
 
     for doc in docs:
-        chunks = chunk_doc(doc)
+        if doc.type == "product":
+            # 商品规格短文档整条入库：价格/库存/链接号与商品绑定在同一chunk，
+            # 避免块边界截断导致生成阶段跨商品混用数字
+            chunks = [
+                KBChunk(
+                    chunk_id=f"{doc.doc_id}#1",
+                    doc_id=doc.doc_id,
+                    type=doc.type,
+                    platform=doc.platform,
+                    market=doc.market,
+                    lang=doc.lang,
+                    title=doc.title,
+                    section="",
+                    text=doc.text,
+                    source_url=doc.source_url,
+                    effective_date=doc.effective_date,
+                    version=doc.version,
+                )
+            ]
+        else:
+            chunks = chunk_doc(doc)
         if not chunks:
             report.skipped += 1
             report.errors.append(f"{doc.doc_id}: empty document")

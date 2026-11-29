@@ -29,9 +29,9 @@ TOOLS = [
 
 
 @lru_cache(maxsize=1)
-def _alias_map() -> dict[str, str]:
+def _alias_map() -> dict[str, tuple[str, float]]:
     path: Path = get_settings().kb_dir / "product" / "alias_map.jsonl"
-    mapping: dict[str, str] = {}
+    mapping: dict[str, tuple[str, float]] = {}
     if not path.exists():
         return mapping
     with path.open("r", encoding="utf-8") as fh:
@@ -45,14 +45,28 @@ def _alias_map() -> dict[str, str]:
                 continue
             alias, sku = row.get("alias"), row.get("sku")
             if alias and sku:
-                mapping[str(alias).lower()] = str(sku)
+                try:
+                    confidence = float(row.get("confidence") or 0.0)
+                except (TypeError, ValueError):
+                    confidence = 0.0
+                mapping[str(alias).lower()] = (str(sku), confidence)
     return mapping
+
+
+def _match_aliases(query: str) -> list[tuple[str, str, float]]:
+    """(alias, sku, confidence) for every alias present in the query."""
+    lowered = (query or "").lower()
+    matched = []
+    for alias, (sku, confidence) in _alias_map().items():
+        if alias and alias in lowered:
+            matched.append((alias, sku, confidence))
+    matched.sort(key=lambda item: (-item[2], -len(item[0])))
+    return matched
 
 
 def expand_query(query: str) -> tuple[str, list[str]]:
     """Append alias hits so '加绒白牛' also matches 'Fleece Lined Jeans'."""
-    lowered = (query or "").lower()
-    matched = [alias for alias in _alias_map() if alias and alias in lowered]
+    matched = [alias for alias, _sku, _conf in _match_aliases(query)]
     if not matched:
         return query, []
     return query + " " + " ".join(matched), matched
@@ -65,6 +79,14 @@ def search_product(
 
     expanded, aliases = expand_query(query)
     hits = get_retriever().search(expanded, top_k=limit, types=["product"])
+    matched_skus = {sku for _alias, sku, _conf in _match_aliases(query)}
+    if matched_skus:
+        # 别名命中的SKU置顶（按置信度），其余按检索分，
+        # 避免"毛毛马甲"被沾边商品（如毛毛外套）盖过
+        def _rank(hit) -> tuple:
+            sku = hit.chunk.doc_id.removeprefix("product_")
+            return (sku not in matched_skus, -hit.score)
+        hits = sorted(hits, key=_rank)
     if category:
         hits = [h for h in hits if category in (h.chunk.text + h.chunk.title)]
     if color:
